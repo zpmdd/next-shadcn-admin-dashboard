@@ -118,6 +118,7 @@ export function SearchDialog() {
               disabled={item.disabled}
               key={`${group}-${item.id}`}
               value={`${item.group} ${item.label}`}
+              keywords={[item.id.replaceAll("-", " ")]}
               onSelect={() => handleSelect(item)}
             >
               <span className="flex min-w-0 items-center gap-2">
@@ -138,16 +139,21 @@ export function SearchDialog() {
         className="text-muted-foreground px-0! font-normal hover:no-underline"
       >
         <Search data-icon="inline-start" />
-        Search
+        搜索
         <kbd className="bg-muted inline-flex h-5 items-center gap-1 rounded border px-1.5 text-[10px] font-medium select-none">
           <span className="text-xs">⌘</span>J
         </kbd>
       </Button>
-      <CommandDialog open={open} onOpenChange={handleOpenChange}>
+      <CommandDialog
+        title="全局搜索"
+        description="搜索并打开看板和管理页面。"
+        open={open}
+        onOpenChange={handleOpenChange}
+      >
         <Command>
-          <CommandInput placeholder="Search dashboards, users, and more…" value={query} onValueChange={setQuery} />
+          <CommandInput placeholder="搜索看板、用户及其他页面…" value={query} onValueChange={setQuery} />
           <CommandList>
-            <CommandEmpty>No results found.</CommandEmpty>
+            <CommandEmpty>未找到结果。</CommandEmpty>
             {query ? renderGroups(searchItems) : renderGroups(recommendations)}
           </CommandList>
         </Command>

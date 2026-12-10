@@ -1,29 +1,14 @@
 import type React from "react";
 
-import type { OrderFilter } from "./schema";
+import { type OrderFilter, orderFilterLabels } from "./schema";
 
 export function formatOrderCount(filter: OrderFilter, count: number) {
-  const orderLabel = count === 1 ? "order" : "orders";
-
-  if (filter === "All") {
-    return `${count.toLocaleString()} ${orderLabel}`;
-  }
-
-  if (filter === "Needs action") {
-    return `${count.toLocaleString()} ${orderLabel} need action`;
-  }
-
-  if (filter === "Returns") {
-    return `${count.toLocaleString()} ${count === 1 ? "return" : "returns"}`;
-  }
-
-  return `${count.toLocaleString()} ${filter.toLowerCase()} ${orderLabel}`;
+  const orderCount = count.toLocaleString("zh-CN");
+  return filter === "All" ? `共 ${orderCount} 笔订单` : `${orderFilterLabels[filter]} · ${orderCount} 笔订单`;
 }
 
 export function formatSelectedOrderCount(count: number) {
-  const orderLabel = count === 1 ? "order" : "orders";
-
-  return `${count.toLocaleString()} ${orderLabel} selected`;
+  return `已选择 ${count.toLocaleString("zh-CN")} 笔订单`;
 }
 
 export function preventPaginationNavigation(event: React.MouseEvent<HTMLAnchorElement>) {

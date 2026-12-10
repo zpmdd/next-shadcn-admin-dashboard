@@ -38,32 +38,32 @@ const gaugeSegments = Array.from({ length: gaugeSegmentCount }, (_, index) => {
 const inventorySummary = [
   {
     icon: PackageCheck,
-    label: "In stock",
+    label: "有货",
     value: chartData[0]["in-stock"],
   },
   {
     icon: TriangleAlert,
-    label: "Low stock",
+    label: "库存不足",
     value: chartData[0]["low-stock"],
   },
   {
     icon: PackageX,
-    label: "Out",
+    label: "缺货",
     value: chartData[0]["out-of-stock"],
   },
 ] as const;
 
 const chartConfig = {
   "in-stock": {
-    label: "In stock",
+    label: "有货",
     color: "var(--chart-2)",
   },
   "low-stock": {
-    label: "Low stock",
+    label: "库存不足",
     color: "var(--chart-1)",
   },
   "out-of-stock": {
-    label: "Out of stock",
+    label: "缺货",
     color: "var(--destructive)",
   },
 } satisfies ChartConfig;
@@ -72,9 +72,9 @@ export function Inventory() {
   return (
     <Card className="h-full">
       <CardHeader>
-        <CardTitle className="text-muted-foreground text-sm font-normal">Inventory</CardTitle>
+        <CardTitle className="text-muted-foreground text-sm font-normal">库存</CardTitle>
         <CardDescription className="text-foreground text-xl leading-none tracking-tight tabular-nums">
-          {availablePercent}% available
+          {availablePercent}% 有货
         </CardDescription>
         <CardAction>
           <ArrowUpRight className="size-4" />
@@ -110,7 +110,7 @@ export function Inventory() {
                           {availablePercent}%
                         </tspan>
                         <tspan className="fill-muted-foreground text-xs" x={viewBox.cx} y={(viewBox.cy || 0) + 38}>
-                          Available
+                          可用
                         </tspan>
                       </text>
                     );
@@ -130,7 +130,7 @@ export function Inventory() {
               </div>
               <div>
                 <div className="text-muted-foreground text-xs leading-none">{item.label}</div>
-                <div className="text-sm font-medium tabular-nums">{item.value.toLocaleString()}</div>
+                <div className="text-sm font-medium tabular-nums">{item.value.toLocaleString("zh-CN")}</div>
               </div>
             </div>
           ))}

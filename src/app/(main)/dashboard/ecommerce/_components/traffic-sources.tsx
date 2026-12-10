@@ -48,7 +48,7 @@ const trafficSources = [
 
 const trafficSourcesConfig = {
   share: {
-    label: "Visits",
+    label: "访问量",
     color: "var(--chart-1)",
   },
 } satisfies ChartConfig;
@@ -160,9 +160,9 @@ export function TrafficSources() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-muted-foreground text-sm font-normal">Traffic Sources</CardTitle>
+        <CardTitle className="text-muted-foreground text-sm font-normal">流量来源</CardTitle>
         <CardDescription className="text-foreground text-xl leading-none tracking-tight tabular-nums">
-          14.8K visits
+          1.48 万次访问
         </CardDescription>
         <CardAction>
           <ArrowUpRight className="size-4" />

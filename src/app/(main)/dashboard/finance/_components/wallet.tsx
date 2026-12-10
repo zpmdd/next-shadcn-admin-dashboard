@@ -35,7 +35,7 @@ const walletCards = [
 const cryptoAssets = [
   {
     id: 1,
-    name: "Bitcoin",
+    name: "比特币",
     vault: "Binance",
     balance: "0.42 BTC",
     usdValue: "$24,150.00",
@@ -43,7 +43,7 @@ const cryptoAssets = [
   },
   {
     id: 2,
-    name: "Ethereum",
+    name: "以太坊",
     vault: "MetaMask",
     balance: "4.85 ETH",
     usdValue: "$12,420.10",
@@ -55,7 +55,7 @@ export function Wallet() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-normal">Wallet</CardTitle>
+        <CardTitle className="font-normal">钱包</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <div className="flex flex-col gap-4">
@@ -101,12 +101,12 @@ export function Wallet() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             <span className="text-muted-foreground text-[10px] font-medium">
-              Physical Vault: <span className="text-foreground">Ledger Nano X</span>
+              实体托管设备 <span className="text-foreground">Ledger Nano X</span>
             </span>
           </div>
           <div className="flex items-center gap-1.5">
             <div className="size-1 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.5)]" />
-            <span className="text-[9px] font-bold tracking-widest text-green-500 uppercase">Air-Gapped</span>
+            <span className="text-[9px] font-bold tracking-widest text-green-500 uppercase">离线隔离</span>
           </div>
         </div>
       </CardContent>

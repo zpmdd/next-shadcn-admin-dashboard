@@ -14,6 +14,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { displayLabel } from "@/lib/display-labels";
 import { getInitials } from "@/lib/utils";
 
 export function AccountSwitcher({
@@ -35,7 +36,10 @@ export function AccountSwitcher({
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
+      <DropdownMenuTrigger
+        aria-label={`切换账号，当前为 ${activeUser.name}`}
+        className="rounded-lg focus-visible:outline-ring"
+      >
         <Avatar className="size-8 rounded-lg">
           <AvatarImage src={activeUser.avatar || undefined} alt={activeUser.name} />
           <AvatarFallback>{getInitials(activeUser.name)}</AvatarFallback>
@@ -56,7 +60,7 @@ export function AccountSwitcher({
               </Avatar>
               <div className="grid min-w-0 flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-semibold">{user.name}</span>
-                <span className="truncate text-xs capitalize">{user.role}</span>
+                <span className="truncate text-xs capitalize">{displayLabel(user.role)}</span>
               </div>
               <span
                 className={cn(
@@ -73,21 +77,21 @@ export function AccountSwitcher({
         <DropdownMenuGroup>
           <DropdownMenuItem>
             <BadgeCheck />
-            Account
+            账号
           </DropdownMenuItem>
           <DropdownMenuItem>
             <CreditCard />
-            Billing
+            账单
           </DropdownMenuItem>
           <DropdownMenuItem>
             <Bell />
-            Notifications
+            通知
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem>
           <LogOut />
-          Log out
+          退出登录
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

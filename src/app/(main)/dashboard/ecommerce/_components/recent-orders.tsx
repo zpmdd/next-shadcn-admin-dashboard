@@ -26,7 +26,7 @@ import {
   formatSelectedOrderCount,
   preventPaginationNavigation,
 } from "./recent-orders-table/formatters";
-import { type OrderFilter, type OrderRow, orderFilters } from "./recent-orders-table/schema";
+import { type OrderFilter, type OrderRow, orderFilterLabels, orderFilters } from "./recent-orders-table/schema";
 
 const recentOrders = recentOrdersData as OrderRow[];
 
@@ -79,18 +79,18 @@ export function RecentOrders() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-muted-foreground text-sm font-normal">Recent Orders</CardTitle>
+        <CardTitle className="text-muted-foreground text-sm font-normal">近期订单</CardTitle>
         <CardDescription className="text-foreground text-xl leading-none tracking-tight tabular-nums">
           {orderCountDescription}
         </CardDescription>
         <CardAction className="flex items-center gap-1">
-          <Button aria-label="Open orders" size="icon-sm" variant="outline">
+          <Button aria-label="查看订单" size="icon-sm" variant="outline">
             <ArrowUpRight />
           </Button>
-          <Button aria-label="Download orders" size="icon-sm" variant="outline">
+          <Button aria-label="下载订单" size="icon-sm" variant="outline">
             <Download />
           </Button>
-          <Button size="icon-sm" variant="outline">
+          <Button size="icon-sm" variant="outline" aria-label="更多订单操作">
             <MoreHorizontal />
           </Button>
         </CardAction>
@@ -99,6 +99,7 @@ export function RecentOrders() {
       <CardContent className="flex flex-col gap-4 px-0">
         <div className="flex items-center justify-between px-4">
           <ToggleGroup
+            aria-label="订单状态筛选"
             className="bg-muted text-muted-foreground **:data-[slot=toggle-group-item]:text-foreground/60 **:data-[slot=toggle-group-item]:hover:text-foreground [&_[data-slot=toggle-group-item][data-state=on]]:bg-background [&_[data-slot=toggle-group-item][data-state=on]]:text-foreground dark:[&_[data-slot=toggle-group-item][data-state=on]]:border-input dark:[&_[data-slot=toggle-group-item][data-state=on]]:bg-input/30 p-0.75 **:data-[slot=toggle-group-item]:rounded-md **:data-[slot=toggle-group-item]:border **:data-[slot=toggle-group-item]:border-transparent [&_[data-slot=toggle-group-item][data-state=on]]:shadow-sm"
             onValueChange={(value) => {
               if (!value) return;
@@ -112,7 +113,7 @@ export function RecentOrders() {
           >
             {orderFilters.map((filter) => (
               <ToggleGroupItem key={filter} value={filter}>
-                {filter}
+                {orderFilterLabels[filter]}
               </ToggleGroupItem>
             ))}
           </ToggleGroup>
@@ -120,6 +121,7 @@ export function RecentOrders() {
           <Button
             size="icon-sm"
             variant="outline"
+            aria-label="按日期排序"
             onClick={() => table.getColumn("date")?.toggleSorting(table.getColumn("date")?.getIsSorted() === "asc")}
           >
             <ArrowUpDown />
@@ -153,7 +155,7 @@ export function RecentOrders() {
               ) : (
                 <TableRow>
                   <TableCell className="h-24 text-center" colSpan={table.getVisibleLeafColumns().length}>
-                    No orders found.
+                    未找到订单。
                   </TableCell>
                 </TableRow>
               )}
@@ -163,13 +165,15 @@ export function RecentOrders() {
 
         <div className="flex items-center justify-between gap-4 px-4 pb-1">
           <p className="text-muted-foreground text-sm">
-            Viewing {visibleOrderCount} out of {orderCount.toLocaleString()} orders
+            显示 {visibleOrderCount} 笔，共 {orderCount.toLocaleString("zh-CN")} 笔订单
           </p>
 
-          <Pagination className="mx-0 w-auto justify-end">
+          <Pagination aria-label="分页" className="mx-0 w-auto justify-end">
             <PaginationContent className="gap-1.5">
               <PaginationItem>
                 <PaginationPrevious
+                  aria-label="前往上一页"
+                  text="上一页"
                   className={!table.getCanPreviousPage() ? "pointer-events-none opacity-50" : undefined}
                   href="#"
                   onClick={(event) => {
@@ -204,6 +208,8 @@ export function RecentOrders() {
               ) : null}
               <PaginationItem>
                 <PaginationNext
+                  aria-label="前往下一页"
+                  text="下一页"
                   className={!table.getCanNextPage() ? "pointer-events-none opacity-50" : undefined}
                   href="#"
                   onClick={(event) => {

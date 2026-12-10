@@ -108,11 +108,11 @@ export function NavMain({ items }: NavMainProps) {
           <SidebarMenu>
             <SidebarMenuItem className="flex items-center gap-2">
               <SidebarMenuButton
-                tooltip="Quick Create"
+                tooltip="快速创建"
                 className="bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 active:text-primary-foreground min-w-8 duration-200 ease-linear"
               >
                 <PlusCircleIcon />
-                <span>Quick Create</span>
+                <span>快速创建</span>
               </SidebarMenuButton>
               <Button
                 size="icon"
@@ -120,7 +120,7 @@ export function NavMain({ items }: NavMainProps) {
                 variant="outline"
               >
                 <MailIcon />
-                <span className="sr-only">Inbox</span>
+                <span className="sr-only">收件箱</span>
               </Button>
             </SidebarMenuItem>
           </SidebarMenu>
@@ -295,6 +295,8 @@ function NavCollapsibleItem({ item, isActive, defaultOpen, isSubItemActive }: Na
   );
 }
 
+const navBadgeLabels: Record<NavBadge, string> = { new: "新", updated: "已更新", soon: "即将上线" };
+
 function NavItemBadge({ badge }: { badge?: NavBadge }) {
   if (!badge) {
     return null;
@@ -312,7 +314,7 @@ function NavItemBadge({ badge }: { badge?: NavBadge }) {
           "border-blue-600/20 bg-blue-500/10 text-blue-700 peer-hover/menu-button:text-blue-700 peer-data-active/menu-button:text-blue-700 dark:border-blue-400/25 dark:bg-blue-400/10 dark:text-blue-300 dark:peer-hover/menu-button:text-blue-300 dark:peer-data-active/menu-button:text-blue-300",
       )}
     >
-      {badge}
+      {navBadgeLabels[badge]}
     </SidebarMenuBadge>
   );
 }

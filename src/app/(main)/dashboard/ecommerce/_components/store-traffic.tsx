@@ -128,17 +128,17 @@ function getTrafficData() {
 
 const trafficConfig = {
   visitors: {
-    label: "Visitors",
+    label: "访客",
     color: "var(--chart-3)",
   },
   anomalies: {
-    label: "Anomalies",
+    label: "异常",
     color: "var(--destructive)",
   },
 } satisfies ChartConfig;
 
 function formatTrafficTooltipLabel(value: string) {
-  return format(new Date(value), "h:mm a, do MMMM yyyy");
+  return format(new Date(value), "yyyy年M月d日 HH:mm");
 }
 
 export function StoreTraffic() {
@@ -157,9 +157,9 @@ export function StoreTraffic() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-muted-foreground text-sm font-normal">Store Traffic</CardTitle>
+        <CardTitle className="text-muted-foreground text-sm font-normal">店铺流量</CardTitle>
         <CardDescription className="text-foreground text-xl leading-none tracking-tight tabular-nums">
-          12.9K visits
+          1.29 万次访问
         </CardDescription>
         <CardAction>
           <ArrowUpRight className="size-4" />

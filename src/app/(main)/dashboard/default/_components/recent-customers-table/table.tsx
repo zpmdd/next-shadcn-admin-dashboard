@@ -38,28 +38,28 @@ import { recentCustomersColumns } from "./columns";
 import type { RecentCustomerRow } from "./schema";
 
 const statusOptions = [
-  { value: "all", label: "All" },
-  { value: "Subscribed", label: "Subscribed" },
-  { value: "Inactive", label: "Inactive" },
-  { value: "Unsubscribed", label: "Unsubscribed" },
+  { value: "all", label: "全部" },
+  { value: "Subscribed", label: "已订阅" },
+  { value: "Inactive", label: "未激活" },
+  { value: "Unsubscribed", label: "已取消订阅" },
 ] as const;
 const billingOptions = [
-  { value: "all", label: "All" },
-  { value: "Paid", label: "Paid" },
-  { value: "Pending", label: "Pending" },
-  { value: "Overdue", label: "Overdue" },
-  { value: "Trial", label: "Trial" },
+  { value: "all", label: "全部" },
+  { value: "Paid", label: "付费" },
+  { value: "Pending", label: "待处理" },
+  { value: "Overdue", label: "已逾期" },
+  { value: "Trial", label: "试用中" },
 ] as const;
 const joinedDateOptions = [
-  { value: "all", label: "All time" },
-  { value: "30", label: "Last 30 days" },
-  { value: "90", label: "Last 90 days" },
+  { value: "all", label: "全部时间" },
+  { value: "30", label: "最近 30 天" },
+  { value: "90", label: "最近 90 天" },
 ] as const;
 const sortOptions = [
-  { value: "newest", label: "Newest first" },
-  { value: "oldest", label: "Oldest first" },
-  { value: "name-asc", label: "Name A-Z" },
-  { value: "name-desc", label: "Name Z-A" },
+  { value: "newest", label: "从新到旧" },
+  { value: "oldest", label: "从旧到新" },
+  { value: "name-asc", label: "名称 A–Z" },
+  { value: "name-desc", label: "名称 Z–A" },
 ] as const;
 const sortOptionState = {
   newest: [{ id: "joined", desc: true }],
@@ -124,7 +124,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
             <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
             <Input
               className="h-7 rounded-[min(var(--radius-md),12px)] pl-8"
-              placeholder="Search customers..."
+              placeholder="搜索客户…"
               value={searchQuery}
               onChange={(event) => {
                 table.getColumn("search")?.setFilterValue(event.target.value || undefined);
@@ -136,7 +136,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm">
                 <UsersRound />
-                Status
+                状态
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-35" align="start">
@@ -159,7 +159,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm">
                 <CalendarDays />
-                Joined date
+                注册日期
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-40" align="start">
@@ -184,7 +184,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm">
                 <CreditCard />
-                Billing
+                账单
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -207,7 +207,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm">
                 <ArrowUpDown />
-                Sort
+                排序
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -256,7 +256,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
             ) : (
               <TableRow>
                 <TableCell colSpan={table.getVisibleLeafColumns().length} className="h-24 text-center">
-                  No results.
+                  未找到结果。
                 </TableCell>
               </TableRow>
             )}
@@ -266,13 +266,12 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
 
       <div className="flex items-center justify-between px-1">
         <div className="text-muted-foreground hidden flex-1 text-sm lg:flex">
-          {table.getFilteredSelectedRowModel().rows.length} of {table.getFilteredRowModel().rows.length} row(s)
-          selected.
+          已选中 {table.getFilteredSelectedRowModel().rows.length} 行，共 {table.getFilteredRowModel().rows.length} 行。
         </div>
         <div className="flex w-full items-center gap-8 lg:w-fit">
           <div className="hidden items-center gap-2 lg:flex">
             <Label htmlFor="recent-customers-rows-per-page" className="text-sm font-medium">
-              Rows per page
+              每页行数
             </Label>
             <Select
               value={`${table.state.pagination.pageSize}`}
@@ -295,7 +294,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
             </Select>
           </div>
           <div className="flex w-fit items-center justify-center text-sm font-medium">
-            Page {table.state.pagination.pageIndex + 1} of {table.getPageCount()}
+            第 {table.state.pagination.pageIndex + 1} 页，共 {table.getPageCount()} 页
           </div>
           <div className="ml-auto flex items-center gap-2 lg:ml-0">
             <Button
@@ -305,7 +304,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
               onClick={() => table.setPageIndex(0)}
               disabled={!table.getCanPreviousPage()}
             >
-              <span className="sr-only">Go to first page</span>
+              <span className="sr-only">前往第一页</span>
               <ChevronsLeft className="size-4" />
             </Button>
             <Button
@@ -315,7 +314,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
               onClick={() => table.previousPage()}
               disabled={!table.getCanPreviousPage()}
             >
-              <span className="sr-only">Go to previous page</span>
+              <span className="sr-only">前往上一页</span>
               <ChevronLeft className="size-4" />
             </Button>
             <Button
@@ -325,7 +324,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
               onClick={() => table.nextPage()}
               disabled={!table.getCanNextPage()}
             >
-              <span className="sr-only">Go to next page</span>
+              <span className="sr-only">前往下一页</span>
               <ChevronRight className="size-4" />
             </Button>
             <Button
@@ -335,7 +334,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
               onClick={() => table.setPageIndex(table.getPageCount() - 1)}
               disabled={!table.getCanNextPage()}
             >
-              <span className="sr-only">Go to last page</span>
+              <span className="sr-only">前往最后一页</span>
               <ChevronsRight className="size-4" />
             </Button>
           </div>

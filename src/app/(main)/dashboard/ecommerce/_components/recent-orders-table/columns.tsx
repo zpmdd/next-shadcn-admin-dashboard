@@ -19,7 +19,7 @@ import type { DataTableFeatures } from "@/lib/data-table-features";
 import type { OrderRow } from "./schema";
 
 function formatOrderDate(date: string) {
-  return format(parseISO(date), "h:mm a, d MMM yyyy");
+  return format(parseISO(date), "yyyy年M月d日 HH:mm");
 }
 
 function PaymentBadge({ status }: { status: OrderRow["payment"] }) {
@@ -30,7 +30,7 @@ function PaymentBadge({ status }: { status: OrderRow["payment"] }) {
         variant="outline"
       >
         <span className="size-1.5 rounded-full bg-current" />
-        Paid
+        已付款
       </Badge>
     );
   }
@@ -39,7 +39,7 @@ function PaymentBadge({ status }: { status: OrderRow["payment"] }) {
     return (
       <Badge variant="destructive">
         <span className="size-1.5 rounded-full bg-current" />
-        Refunded
+        已退款
       </Badge>
     );
   }
@@ -50,7 +50,7 @@ function PaymentBadge({ status }: { status: OrderRow["payment"] }) {
       variant="outline"
     >
       <span className="size-1.5 rounded-full bg-current" />
-      Pending
+      待付款
     </Badge>
   );
 }
@@ -63,7 +63,7 @@ function FulfillmentBadge({ status }: { status: OrderRow["fulfillment"] }) {
         variant="outline"
       >
         <span className="size-1.5 rounded-full bg-current" />
-        Fulfilled
+        已履约
       </Badge>
     );
   }
@@ -72,7 +72,7 @@ function FulfillmentBadge({ status }: { status: OrderRow["fulfillment"] }) {
     return (
       <Badge variant="destructive">
         <span className="size-1.5 rounded-full bg-current" />
-        Returned
+        已退货
       </Badge>
     );
   }
@@ -80,7 +80,7 @@ function FulfillmentBadge({ status }: { status: OrderRow["fulfillment"] }) {
   return (
     <Badge variant="destructive">
       <span className="size-1.5 rounded-full bg-current" />
-      Unfulfilled
+      待履约
     </Badge>
   );
 }
@@ -99,7 +99,7 @@ export const recentOrdersColumns: ColumnDef<DataTableFeatures, OrderRow>[] = [
         >
           {(checked) => (
             <Checkbox
-              aria-label="Select all orders"
+              aria-label="选择所有订单"
               checked={checked}
               onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
             />
@@ -112,7 +112,7 @@ export const recentOrdersColumns: ColumnDef<DataTableFeatures, OrderRow>[] = [
         <Subscribe source={row.table.atoms.rowSelection} selector={(selection) => Boolean(selection?.[row.id])}>
           {(checked) => (
             <Checkbox
-              aria-label={`Select order ${row.original.id}`}
+              aria-label={`选择订单 ${row.original.id}`}
               checked={checked}
               onCheckedChange={(value) => row.toggleSelected(!!value)}
             />
@@ -125,22 +125,22 @@ export const recentOrdersColumns: ColumnDef<DataTableFeatures, OrderRow>[] = [
   },
   {
     accessorKey: "id",
-    header: "Order",
+    header: "订单",
     cell: ({ row }) => (
       <div className="flex flex-col gap-0.5">
         <div className="leading-none font-medium">{row.original.id}</div>
-        <div className="text-muted-foreground text-xs">{row.original.items}</div>
+        <div className="text-muted-foreground text-xs">{row.original.items.replace(/ items?$/, " 件商品")}</div>
       </div>
     ),
     enableHiding: false,
   },
   {
     accessorKey: "customer",
-    header: "Customer",
+    header: "客户",
   },
   {
     id: "statusSummary",
-    header: "Status",
+    header: "状态",
     cell: ({ row }) => (
       <div className="flex items-center gap-2">
         <PaymentBadge status={row.original.payment} />
@@ -174,32 +174,32 @@ export const recentOrdersColumns: ColumnDef<DataTableFeatures, OrderRow>[] = [
   },
   {
     accessorKey: "total",
-    header: () => <div className="w-28">Total</div>,
+    header: () => <div className="w-28">总计</div>,
     cell: ({ row }) => <div className="w-28 tabular-nums">{row.original.total}</div>,
   },
   {
     accessorKey: "date",
-    header: () => <div className="w-44">Date</div>,
+    header: () => <div className="w-44">日期</div>,
     cell: ({ row }) => <div className="text-muted-foreground w-44">{formatOrderDate(row.original.date)}</div>,
   },
   {
     id: "actions",
-    header: () => <div className="flex w-full justify-end">Actions</div>,
+    header: () => <div className="flex w-full justify-end">操作</div>,
     cell: () => (
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <div className="flex w-full justify-end">
-            <Button aria-label="Open order actions" size="icon-sm" variant="ghost">
+            <Button aria-label="打开订单操作" size="icon-sm" variant="ghost">
               <MoreHorizontal />
             </Button>
           </div>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-40">
-          <DropdownMenuLabel>Order Actions</DropdownMenuLabel>
+          <DropdownMenuLabel>订单操作</DropdownMenuLabel>
           <DropdownMenuGroup>
-            <DropdownMenuItem>View order</DropdownMenuItem>
-            <DropdownMenuItem>Contact customer</DropdownMenuItem>
-            <DropdownMenuItem>Copy order ID</DropdownMenuItem>
+            <DropdownMenuItem>查看订单</DropdownMenuItem>
+            <DropdownMenuItem>联系客户</DropdownMenuItem>
+            <DropdownMenuItem>复制订单编号</DropdownMenuItem>
           </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>

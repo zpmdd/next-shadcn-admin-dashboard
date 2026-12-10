@@ -50,7 +50,7 @@ const chartData = [
 
 const weekdayTicks = Array.from({ length: 7 }, (_, index) => weekStart + (index + 0.5) * DAY_MS);
 
-const weekdayFormatter = new Intl.DateTimeFormat("en-US", {
+const weekdayFormatter = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "UTC",
   weekday: "long",
 });
@@ -63,11 +63,11 @@ const formatTooltipCurrency = (value: number | string) => formatCurrency(Number(
 const chartConfig = {
   expense: {
     color: "var(--chart-4)",
-    label: "Expense",
+    label: "支出",
   },
   income: {
     color: "var(--chart-2)",
-    label: "Income",
+    label: "收入",
   },
 } satisfies ChartConfig;
 
@@ -75,7 +75,7 @@ export function TransactionsOverviewCard() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-normal">Spending Overview</CardTitle>
+        <CardTitle className="font-normal">收支总览</CardTitle>
         <CardAction>
           <Select defaultValue="weekly">
             <SelectTrigger className="w-28" size="sm">
@@ -83,9 +83,9 @@ export function TransactionsOverviewCard() {
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
-                <SelectItem value="weekly">Weekly</SelectItem>
-                <SelectItem value="monthly">Monthly</SelectItem>
-                <SelectItem value="yearly">Yearly</SelectItem>
+                <SelectItem value="weekly">每周</SelectItem>
+                <SelectItem value="monthly">每月</SelectItem>
+                <SelectItem value="yearly">每年</SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>

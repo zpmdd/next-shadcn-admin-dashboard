@@ -5,7 +5,7 @@ export function IncomeBreakdown() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-normal">Income sources</CardTitle>
+        <CardTitle className="font-normal">收入来源</CardTitle>
       </CardHeader>
 
       <CardContent className="grid grid-cols-1 gap-1 md:grid-cols-3">
@@ -16,7 +16,7 @@ export function IncomeBreakdown() {
           />
           <div className="flex min-h-24 flex-1 flex-col justify-between">
             <div className="flex min-w-0 flex-col gap-1 px-1">
-              <p className="text-muted-foreground text-xs leading-none wrap-break-word">Primary salary · 68%</p>
+              <p className="text-muted-foreground text-xs leading-none wrap-break-word">主要工资 · 68%</p>
               <div className="text-lg leading-none tracking-tight">$4,560.00</div>
             </div>
             <div className="bg-chart-3 -ml-0.5 h-5 rounded-sm" />
@@ -30,7 +30,7 @@ export function IncomeBreakdown() {
           />
           <div className="flex min-h-24 flex-1 flex-col justify-between">
             <div className="flex min-w-0 flex-col gap-1 px-1">
-              <p className="text-muted-foreground text-xs leading-none wrap-break-word">Freelance projects · 21%</p>
+              <p className="text-muted-foreground text-xs leading-none wrap-break-word">自由职业项目 · 21%</p>
               <div className="text-lg leading-none tracking-tight">$1,412.00</div>
             </div>
             <div className="bg-chart-3/75 -ml-0.5 h-5 rounded-sm" />
@@ -44,7 +44,7 @@ export function IncomeBreakdown() {
           />
           <div className="flex min-h-24 flex-1 flex-col justify-between">
             <div className="flex min-w-0 flex-col gap-1 px-1">
-              <p className="text-muted-foreground text-xs leading-none wrap-break-word">Dividends and interest · 11%</p>
+              <p className="text-muted-foreground text-xs leading-none wrap-break-word">股息与利息 · 11%</p>
               <div className="text-lg leading-none tracking-tight">$765.00</div>
             </div>
             <div className="bg-chart-3/50 -ml-0.5 h-5 rounded-sm" />

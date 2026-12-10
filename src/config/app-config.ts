@@ -9,8 +9,8 @@ export const APP_CONFIG = {
   version: packageJson.version,
   copyright: `© ${currentYear}, Studio Admin.`,
   meta: {
-    title: "Studio Admin: Open Source shadcn/ui Admin Dashboard",
+    title: "Studio Admin 开源后台看板",
     description:
-      "Free, MIT-licensed shadcn/ui admin dashboard with 25+ screens and editions for Radix UI, Base UI, React Aria, and TanStack Start.",
+      "采用 MIT 许可的 shadcn/ui 后台模板，内含 25 个以上的页面，提供 Radix UI、Base UI、React Aria 和 TanStack Start 版本。",
   },
 };

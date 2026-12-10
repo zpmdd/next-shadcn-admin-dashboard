@@ -7,6 +7,7 @@ import { CircleAlertIcon, CircleCheckIcon, Clock3Icon, LoaderIcon, UserRound } f
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import type { DataTableFeatures } from "@/lib/data-table-features";
+import { displayLabel } from "@/lib/display-labels";
 
 import type { RecentCustomerRow } from "./schema";
 
@@ -41,7 +42,7 @@ export const recentCustomersColumns: ColumnDef<DataTableFeatures, RecentCustomer
             <Checkbox
               checked={checked}
               onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-              aria-label="Select all customers on this page"
+              aria-label="选择本页所有客户"
             />
           )}
         </Subscribe>
@@ -54,7 +55,7 @@ export const recentCustomersColumns: ColumnDef<DataTableFeatures, RecentCustomer
             <Checkbox
               checked={checked}
               onCheckedChange={(value) => row.toggleSelected(!!value)}
-              aria-label={`Select ${row.original.name}`}
+              aria-label={`选择 ${row.original.name}`}
             />
           )}
         </Subscribe>
@@ -64,7 +65,7 @@ export const recentCustomersColumns: ColumnDef<DataTableFeatures, RecentCustomer
   },
   {
     accessorKey: "name",
-    header: "Customer",
+    header: "客户",
     cell: ({ row }) => (
       <div className="flex items-center gap-2">
         <span className="bg-muted flex size-8 items-center justify-center rounded-md border">
@@ -90,29 +91,29 @@ export const recentCustomersColumns: ColumnDef<DataTableFeatures, RecentCustomer
   },
   {
     accessorKey: "status",
-    header: "Status",
+    header: "状态",
     filterFn: "equalsString",
     cell: ({ row }) => (
       <Badge variant="outline" className="text-muted-foreground px-1.5">
-        {row.original.status}
+        {displayLabel(row.original.status)}
       </Badge>
     ),
   },
   {
     accessorKey: "billing",
-    header: "Billing",
+    header: "账单",
     filterFn: "equalsString",
     cell: ({ row }) => (
       <Badge variant="outline" className="text-muted-foreground px-1.5">
         {billingIcon(row.original.billing)}
-        {row.original.billing}
+        {displayLabel(row.original.billing)}
       </Badge>
     ),
   },
   {
     accessorKey: "plan",
-    header: "Plan",
-    cell: ({ row }) => <span className="text-sm">{row.original.plan}</span>,
+    header: "套餐",
+    cell: ({ row }) => <span className="text-sm">{displayLabel(row.original.plan)}</span>,
   },
   {
     id: "joinedWindow",
@@ -128,15 +129,15 @@ export const recentCustomersColumns: ColumnDef<DataTableFeatures, RecentCustomer
   },
   {
     accessorKey: "joined",
-    header: "Joined",
+    header: "注册时间",
     cell: ({ row }) => {
       const baseDate = parseISO(row.original.joined);
       const joinedAt = addMinutes(baseDate, 9 * 60 + (Number(row.original.id) % 12) * 17);
 
       return (
         <div className="grid gap-0.5">
-          <span className="text-sm">{format(joinedAt, "do MMMM yyyy")}</span>
-          <span className="text-muted-foreground text-xs">at {format(joinedAt, "h:mm a")}</span>
+          <span className="text-sm">{format(joinedAt, "yyyy年M月d日")}</span>
+          <span className="text-muted-foreground text-xs">{format(joinedAt, "HH:mm")}</span>
         </div>
       );
     },

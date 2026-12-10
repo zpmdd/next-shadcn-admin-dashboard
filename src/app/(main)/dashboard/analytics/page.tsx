@@ -13,9 +13,8 @@ import { TrafficQuality } from "./_components/traffic-quality";
 import "@/styles/flag-icons/flags.css";
 
 export const metadata: Metadata = {
-  title: "Open Source Analytics Dashboard with shadcn/ui",
-  description:
-    "Explore an open source analytics dashboard with traffic metrics, realtime visitors, page performance, and conversion insights.",
+  title: "数据分析 · Studio Admin",
+  description: "查看流量、实时访客、页面表现和转化情况。",
   alternates: {
     canonical: "/dashboard/analytics",
   },
@@ -25,20 +24,18 @@ export default function Page() {
   return (
     <div className="flex flex-col gap-4">
       <div className="space-y-1">
-        <h1 className="text-3xl tracking-tight">Hello, Aiy</h1>
-        <p className="text-muted-foreground text-sm">
-          Monitor traffic, engagement, and conversion performance in one view.
-        </p>
+        <h1 className="text-3xl tracking-tight">你好，Aiy</h1>
+        <p className="text-muted-foreground text-sm">在一个页面上查看流量、互动和转化表现。</p>
       </div>
 
       <Tabs defaultValue="overview" className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <TabsList className="gap-1">
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="audience">Audience</TabsTrigger>
-            <TabsTrigger value="acquisition">Acquisition</TabsTrigger>
-            <TabsTrigger value="engagement">Engagement</TabsTrigger>
-            <TabsTrigger value="conversions">Conversions</TabsTrigger>
+            <TabsTrigger value="overview">总览</TabsTrigger>
+            <TabsTrigger value="audience">受众</TabsTrigger>
+            <TabsTrigger value="acquisition">获客</TabsTrigger>
+            <TabsTrigger value="engagement">互动</TabsTrigger>
+            <TabsTrigger value="conversions">转化</TabsTrigger>
           </TabsList>
 
           <AnalyticsToolbar />
@@ -68,25 +65,25 @@ export default function Page() {
 
         <TabsContent value="audience">
           <div className="border-border text-muted-foreground flex h-64 items-center justify-center rounded-xl border border-dashed">
-            Audience view coming soon.
+            受众视图即将上线。
           </div>
         </TabsContent>
 
         <TabsContent value="acquisition">
           <div className="border-border text-muted-foreground flex h-64 items-center justify-center rounded-xl border border-dashed">
-            Acquisition view coming soon.
+            获客视图即将上线。
           </div>
         </TabsContent>
 
         <TabsContent value="engagement">
           <div className="border-border text-muted-foreground flex h-64 items-center justify-center rounded-xl border border-dashed">
-            Engagement view coming soon.
+            互动视图即将上线。
           </div>
         </TabsContent>
 
         <TabsContent value="conversions">
           <div className="border-border text-muted-foreground flex h-64 items-center justify-center rounded-xl border border-dashed">
-            Conversions view coming soon.
+            转化视图即将上线。
           </div>
         </TabsContent>
       </Tabs>

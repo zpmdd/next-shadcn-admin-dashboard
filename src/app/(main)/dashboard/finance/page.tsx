@@ -1,4 +1,5 @@
 import { format } from "date-fns";
+import { zhCN } from "date-fns/locale";
 import { Download, RotateCw, Settings2 } from "lucide-react";
 import type { Metadata } from "next";
 
@@ -15,44 +16,43 @@ import { UpcomingTransactions } from "./_components/upcoming-transactions";
 import { Wallet } from "./_components/wallet";
 
 export const metadata: Metadata = {
-  title: "Open Source Finance Dashboard with shadcn/ui",
-  description:
-    "Explore an open source personal finance dashboard with net worth, spending, income sources, account allocation, transactions, and wallets.",
+  title: "财务看板 · Studio Admin",
+  description: "查看净资产、支出、收入来源、账户分布、交易和钱包。",
   alternates: {
     canonical: "/dashboard/finance",
   },
 };
 
 export default function Page() {
-  const formattedDate = format(new Date(), "EEEE, do MMMM yyyy");
+  const formattedDate = format(new Date(), "yyyy年M月d日 EEEE", { locale: zhCN });
 
   return (
     <div className="flex flex-col gap-4">
       <div className="space-y-1">
-        <h1 className="text-3xl tracking-tight">Personal Finances</h1>
+        <h1 className="text-3xl tracking-tight">个人财务</h1>
         <p className="text-muted-foreground text-sm">{formattedDate}</p>
       </div>
 
       <Tabs defaultValue="30-days" className="flex flex-col gap-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <TabsList variant="line">
-            <TabsTrigger value="30-days">Dashboard</TabsTrigger>
-            <TabsTrigger value="12-months">Accounts</TabsTrigger>
-            <TabsTrigger value="custom">Transactions</TabsTrigger>
+            <TabsTrigger value="30-days">概览</TabsTrigger>
+            <TabsTrigger value="12-months">账户</TabsTrigger>
+            <TabsTrigger value="custom">交易</TabsTrigger>
           </TabsList>
 
           <div className="flex flex-wrap items-center gap-3">
             <div className="text-muted-foreground flex items-center gap-1.5 text-xs">
               <RotateCw className="size-4" />
-              <span>Updated 5 min ago</span>
+              <span>更新于 5 分钟前</span>
             </div>
             <Button size="sm" variant="outline">
               <Settings2 />
-              Settings
+              设置
             </Button>
             <Button size="sm" variant="outline">
               <Download data-icon="inline-start" />
-              Export
+              导出
             </Button>
           </div>
         </div>
@@ -93,13 +93,13 @@ export default function Page() {
 
         <TabsContent value="12-months">
           <div className="border-border text-muted-foreground flex h-64 items-center justify-center rounded-xl border border-dashed">
-            Accounts view coming soon.
+            账户视图即将上线。
           </div>
         </TabsContent>
 
         <TabsContent value="custom">
           <div className="border-border text-muted-foreground flex h-64 items-center justify-center rounded-xl border border-dashed">
-            Transactions view coming soon.
+            交易视图即将上线。
           </div>
         </TabsContent>
       </Tabs>

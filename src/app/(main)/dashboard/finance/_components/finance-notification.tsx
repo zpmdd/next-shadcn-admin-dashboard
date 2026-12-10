@@ -10,12 +10,12 @@ export function FinanceNotification() {
         <TrendingUp />
       </ItemMedia>
       <ItemContent>
-        <ItemTitle>Credit score updated</ItemTitle>
-        <ItemDescription>Your score increased by 14 points to 782.</ItemDescription>
+        <ItemTitle>信用评分已更新</ItemTitle>
+        <ItemDescription>信用评分上升 14 分，现为 782 分。</ItemDescription>
       </ItemContent>
       <ItemActions>
         <Button size="sm" variant="outline">
-          View details
+          查看详情
         </Button>
       </ItemActions>
     </Item>

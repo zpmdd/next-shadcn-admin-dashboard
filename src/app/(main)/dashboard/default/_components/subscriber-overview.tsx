@@ -15,12 +15,12 @@ export function SubscriberOverview() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="leading-none">18,426 Customers</CardTitle>
-        <CardDescription>Recent customer records with plan, billing, status, and signup activity.</CardDescription>
+        <CardTitle className="leading-none">18,426 位客户</CardTitle>
+        <CardDescription>近期客户的套餐、账单、状态及注册信息。</CardDescription>
         <CardAction>
           <Button variant="outline" size="sm">
             <Download />
-            Export
+            导出
           </Button>
         </CardAction>
       </CardHeader>

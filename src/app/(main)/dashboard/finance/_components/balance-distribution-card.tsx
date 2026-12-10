@@ -45,35 +45,35 @@ const balanceData: {
 
 const chartConfig = {
   amount: {
-    label: "Balance",
+    label: "余额",
   },
   investment: {
     color: "var(--chart-1)",
-    label: "Investment Account",
+    label: "投资账户",
   },
   main: {
     color: "var(--chart-2)",
-    label: "Main Wallet",
+    label: "主钱包",
   },
   reserve: {
     color: "var(--chart-3)",
-    label: "Reserve Account",
+    label: "备用账户",
   },
   savings: {
     color: "var(--chart-4)",
-    label: "Savings Account",
+    label: "储蓄账户",
   },
 } satisfies ChartConfig;
 
 const currencies = {
   EUR: {
-    label: "Euro Balance",
+    label: "欧元余额",
   },
   GBP: {
-    label: "GBP Balance",
+    label: "英镑余额",
   },
   USD: {
-    label: "USD Balance",
+    label: "美元余额",
   },
 } as const;
 
@@ -97,7 +97,7 @@ export function BalanceDistributionCard() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-normal">Account Allocation</CardTitle>
+        <CardTitle className="font-normal">账户分布</CardTitle>
         <CardAction>
           <Select onValueChange={(value) => setCurrency(value as Currency)} value={currency}>
             <SelectTrigger className="w-36" size="sm">
@@ -142,7 +142,7 @@ export function BalanceDistributionCard() {
                   return (
                     <text dominantBaseline="middle" textAnchor="middle" x={viewBox.cx} y={viewBox.cy}>
                       <tspan className="fill-muted-foreground text-xs" x={viewBox.cx} y={(viewBox.cy ?? 0) - 8}>
-                        Total
+                        总计
                       </tspan>
                       <tspan
                         className="fill-foreground text-lg font-medium tabular-nums"

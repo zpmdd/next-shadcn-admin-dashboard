@@ -9,7 +9,7 @@ export function AnalyticsKpiStrip() {
       <div className="grid divide-y *:data-[slot=card]:rounded-none *:data-[slot=card]:ring-0 md:grid-cols-2 md:divide-x md:divide-y-0 xl:grid-cols-5">
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-normal">Unique Visitors</CardTitle>
+            <CardTitle className="text-sm font-normal">独立访客</CardTitle>
             <CardAction>
               <Ellipsis className="size-4" />
             </CardAction>
@@ -25,17 +25,17 @@ export function AnalyticsKpiStrip() {
 
             <div className="text-muted-foreground flex items-center gap-2 text-xs">
               <span>
-                from <span className="text-foreground">207.3k</span>
+                上一周期为 <span className="text-foreground">207.3k</span>
               </span>
               <span>•</span>
-              <span>last 4 weeks</span>
+              <span>最近 4 周</span>
             </div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-normal">Sessions</CardTitle>
+            <CardTitle className="text-sm font-normal">会话数</CardTitle>
             <CardAction>
               <Ellipsis className="size-4" />
             </CardAction>
@@ -51,17 +51,17 @@ export function AnalyticsKpiStrip() {
 
             <div className="text-muted-foreground flex items-center gap-2 text-xs">
               <span>
-                from <span className="text-foreground">243.5k</span>
+                上一周期为 <span className="text-foreground">243.5k</span>
               </span>
               <span>•</span>
-              <span>last 4 weeks</span>
+              <span>最近 4 周</span>
             </div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-normal">Pageviews</CardTitle>
+            <CardTitle className="text-sm font-normal">浏览量</CardTitle>
             <CardAction>
               <Ellipsis className="size-4" />
             </CardAction>
@@ -77,17 +77,17 @@ export function AnalyticsKpiStrip() {
 
             <div className="text-muted-foreground flex items-center gap-2 text-xs">
               <span>
-                from <span className="text-foreground">566.8k</span>
+                上一周期为 <span className="text-foreground">566.8k</span>
               </span>
               <span>•</span>
-              <span>last 4 weeks</span>
+              <span>最近 4 周</span>
             </div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-normal">Engagement Rate</CardTitle>
+            <CardTitle className="text-sm font-normal">互动率</CardTitle>
             <CardAction>
               <Ellipsis className="size-4" />
             </CardAction>
@@ -103,17 +103,17 @@ export function AnalyticsKpiStrip() {
 
             <div className="text-muted-foreground flex items-center gap-2 text-xs">
               <span>
-                from <span className="text-foreground">58.9%</span>
+                上一周期为 <span className="text-foreground">58.9%</span>
               </span>
               <span>•</span>
-              <span>last 4 weeks</span>
+              <span>最近 4 周</span>
             </div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-normal">Conversion Rate</CardTitle>
+            <CardTitle className="text-sm font-normal">转化率</CardTitle>
             <CardAction>
               <Ellipsis className="size-4" />
             </CardAction>
@@ -129,10 +129,10 @@ export function AnalyticsKpiStrip() {
 
             <div className="text-muted-foreground flex items-center gap-2 text-xs">
               <span>
-                from <span className="text-foreground">8.9%</span>
+                上一周期为 <span className="text-foreground">8.9%</span>
               </span>
               <span>•</span>
-              <span>last 4 weeks</span>
+              <span>最近 4 周</span>
             </div>
           </CardContent>
         </Card>

@@ -1,4 +1,5 @@
 import { format } from "date-fns";
+import { zhCN } from "date-fns/locale";
 import { Settings2 } from "lucide-react";
 import type { Metadata } from "next";
 
@@ -15,51 +16,50 @@ import { TopProducts } from "./_components/top-products";
 import { TrafficSources } from "./_components/traffic-sources";
 
 export const metadata: Metadata = {
-  title: "Open Source E-commerce Dashboard with shadcn/ui",
-  description:
-    "Explore an open source e-commerce dashboard with sales metrics, orders, store traffic, inventory, products, and reviews.",
+  title: "电商看板 · Studio Admin",
+  description: "查看销售、订单、店铺流量、库存、商品和评价。",
   alternates: {
     canonical: "/dashboard/ecommerce",
   },
 };
 
 export default function Page() {
-  const formattedDate = format(new Date(), "EEEE, do MMMM yyyy");
+  const formattedDate = format(new Date(), "yyyy年M月d日 EEEE", { locale: zhCN });
 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="flex flex-col gap-1">
-          <h1 className="text-3xl leading-none tracking-tight">Store Overview</h1>
+          <h1 className="text-3xl leading-none tracking-tight">店铺总览</h1>
           <p className="text-muted-foreground text-sm">{formattedDate}</p>
         </div>
 
         <div className="flex flex-wrap items-end justify-end gap-2 lg:w-fit">
           <Select defaultValue="this-month">
             <SelectTrigger className="w-34" id="ecommerce-period" size="sm">
-              <SelectValue placeholder="This Month" />
+              <SelectValue placeholder="本月" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
-                <SelectItem value="this-month">This Month</SelectItem>
-                <SelectItem value="last-month">Last Month</SelectItem>
-                <SelectItem value="last-30-days">Last 30 Days</SelectItem>
-                <SelectItem value="year-to-date">Year to Date</SelectItem>
+                <SelectItem value="this-month">本月</SelectItem>
+                <SelectItem value="last-month">上月</SelectItem>
+                <SelectItem value="last-30-days">最近 30 天</SelectItem>
+                <SelectItem value="year-to-date">今年至今</SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>
 
           <Select defaultValue="all-channels">
             <SelectTrigger className="w-40" id="ecommerce-channel" size="sm">
-              <SelectValue placeholder="All Channels" />
+              <SelectValue placeholder="全部渠道" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
-                <SelectItem value="all-channels">All Channels</SelectItem>
-                <SelectItem value="online-store">Online Store</SelectItem>
-                <SelectItem value="marketplace">Marketplace</SelectItem>
-                <SelectItem value="social">Social</SelectItem>
-                <SelectItem value="retail">Retail</SelectItem>
+                <SelectItem value="all-channels">全部渠道</SelectItem>
+                <SelectItem value="online-store">网店</SelectItem>
+                <SelectItem value="marketplace">电商平台</SelectItem>
+                <SelectItem value="social">社交媒体</SelectItem>
+                <SelectItem value="retail">零售门店</SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>
