@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 
-import { users } from "./_components/data";
+import { pageUser } from "@/server/auth";
+import { listUsers } from "@/server/directory";
+
+import { RestrictedAccess } from "../_components/restricted-access";
 import { Users } from "./_components/users";
 
 export const metadata: Metadata = {
@@ -11,6 +14,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Page() {
+export default async function Page() {
+  const user = await pageUser("/dashboard/users");
+  if (!user.viewDirectory) return <RestrictedAccess />;
+  const users = await listUsers();
   return <Users users={users} />;
 }

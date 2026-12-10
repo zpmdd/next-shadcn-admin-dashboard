@@ -1,18 +1,8 @@
 "use client";
 import type { ColumnDef } from "@tanstack/react-table";
 import { format, parse } from "date-fns";
-import { MoreVertical } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import type { DataTableFeatures } from "@/lib/data-table-features";
 import { displayLabel } from "@/lib/display-labels";
 
@@ -112,44 +102,5 @@ export const rolesColumns: ColumnDef<DataTableFeatures, Role>[] = [
         {displayLabel(row.original.status)}
       </Badge>
     ),
-  },
-  {
-    id: "actions",
-    header: "",
-    size: 70,
-    cell: ({ row }) => {
-      const isSystemRole = row.original.group === "System roles";
-      const needsReview = row.original.status === "Needs review";
-
-      return (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon-sm" aria-label={`「${displayLabel(row.original.role)}」的角色操作`}>
-              <MoreVertical />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-48" align="end">
-            <DropdownMenuGroup>
-              {needsReview ? <DropdownMenuItem>审查变更</DropdownMenuItem> : null}
-              <DropdownMenuItem>查看详情</DropdownMenuItem>
-              <DropdownMenuItem disabled={isSystemRole}>编辑角色</DropdownMenuItem>
-              <DropdownMenuItem disabled={isSystemRole}>复制角色</DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem>审查权限</DropdownMenuItem>
-              <DropdownMenuItem>管理成员</DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem disabled={isSystemRole} variant="destructive">
-                归档角色
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      );
-    },
-    enableColumnFilter: false,
   },
 ];

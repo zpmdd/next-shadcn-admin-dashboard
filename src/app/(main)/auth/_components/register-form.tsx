@@ -2,33 +2,23 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
-import { toast } from "sonner";
 import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { apiRequest, jsonRequest } from "@/lib/api-client";
 
 const formSchema = z
   .object({
     email: z.email({ message: "请输入有效的电子邮件地址。" }),
-    password: z.string().min(6, { message: "密码至少需要 6 个字符。" }),
-    confirmPassword: z.string().min(6, { message: "确认密码至少需要 6 个字符。" }),
+    password: z.string().max(128).min(10, { message: "密码至少需要 10 个字符。" }),
+    confirmPassword: z.string().max(128).min(10, { message: "确认密码至少需要 10 个字符。" }),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "两次输入的密码不一致。",
     path: ["confirmPassword"],
   });
-
-function onSubmit(data: z.infer<typeof formSchema>) {
-  toast("你已提交以下信息", {
-    description: (
-      <pre className="mt-2 w-[320px] rounded-md bg-neutral-950 p-4">
-        <code className="text-white">{JSON.stringify(data, null, 2)}</code>
-      </pre>
-    ),
-  });
-}
 
 export function RegisterForm() {
   const form = useForm<z.infer<typeof formSchema>>({
@@ -39,6 +29,16 @@ export function RegisterForm() {
       confirmPassword: "",
     },
   });
+
+  async function onSubmit(data: z.infer<typeof formSchema>) {
+    try {
+      await apiRequest("/api/auth/register", jsonRequest("POST", { email: data.email, password: data.password }));
+      const next = new URLSearchParams(window.location.search).get("next") ?? "";
+      window.location.assign(/^\/dashboard(?:\/[a-z0-9-]+)*$/.test(next) ? next : "/dashboard/products");
+    } catch (err) {
+      form.setError("root", { message: err instanceof Error ? err.message : "请求失败。" });
+    }
+  }
 
   return (
     <form noValidate onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4">
@@ -71,7 +71,7 @@ export function RegisterForm() {
                 {...field}
                 id="register-password"
                 type="password"
-                placeholder="••••••••"
+                placeholder="至少 10 个字符"
                 autoComplete="new-password"
                 aria-invalid={fieldState.invalid}
               />
@@ -89,7 +89,7 @@ export function RegisterForm() {
                 {...field}
                 id="register-confirm-password"
                 type="password"
-                placeholder="••••••••"
+                placeholder="至少 10 个字符"
                 autoComplete="new-password"
                 aria-invalid={fieldState.invalid}
               />
@@ -98,7 +98,8 @@ export function RegisterForm() {
           )}
         />
       </FieldGroup>
-      <Button className="w-full" type="submit">
+      {form.formState.errors.root && <FieldError role="alert">{form.formState.errors.root.message}</FieldError>}
+      <Button className="w-full" type="submit" disabled={form.formState.isSubmitting}>
         注册
       </Button>
     </form>

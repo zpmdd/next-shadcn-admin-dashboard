@@ -20,7 +20,7 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { DataTableFeatures } from "@/lib/data-table-features";
 
-import type { Product } from "./data";
+import type { StoredProduct } from "./data";
 
 const headerIcons: Record<string, typeof Package> = {
   name: Package,
@@ -35,12 +35,14 @@ const headerIcons: Record<string, typeof Package> = {
 export function ProductsTable({
   table,
   onReset,
+  loading,
 }: {
-  table: ReactTable<DataTableFeatures, Product>;
+  table: ReactTable<DataTableFeatures, StoredProduct>;
   onReset: () => void;
+  loading: boolean;
 }) {
   const { pageIndex, pageSize } = table.state.pagination;
-  const total = table.getFilteredRowModel().rows.length;
+  const total = table.getRowCount();
   const selected = table.getSelectedRowModel().rows.length;
   const pageCount = Math.max(1, table.getPageCount());
   const pageStart = Math.max(0, Math.min(pageIndex - 2, pageCount - 5));
@@ -48,7 +50,11 @@ export function ProductsTable({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col *:data-[slot=table-container]:min-h-0 *:data-[slot=table-container]:flex-1 *:data-[slot=table-container]:overflow-auto">
-      <Table aria-label="商品" className="border-border/60 min-w-280 border-separate border-spacing-0 border-b">
+      <Table
+        aria-busy={loading}
+        aria-label="商品"
+        className="border-border/60 min-w-280 border-separate border-spacing-0 border-b"
+      >
         <TableHeader className="bg-background sticky top-0 z-10">
           {table.getHeaderGroups().map((group) => (
             <TableRow key={group.id} className="border-border/60 hover:bg-transparent">
@@ -117,15 +123,19 @@ export function ProductsTable({
           {!table.getRowModel().rows.length && (
             <TableRow>
               <TableCell colSpan={table.getVisibleLeafColumns().length}>
-                <Empty>
-                  <EmptyHeader>
-                    <EmptyTitle>未找到商品</EmptyTitle>
-                    <EmptyDescription>请尝试其他搜索词或清除筛选。</EmptyDescription>
-                  </EmptyHeader>
-                  <Button variant="outline" size="sm" onClick={onReset}>
-                    清除筛选
-                  </Button>
-                </Empty>
+                {loading ? (
+                  <span role="status">正在加载商品…</span>
+                ) : (
+                  <Empty>
+                    <EmptyHeader>
+                      <EmptyTitle>未找到商品</EmptyTitle>
+                      <EmptyDescription>请尝试其他搜索词或清除筛选。</EmptyDescription>
+                    </EmptyHeader>
+                    <Button variant="outline" size="sm" onClick={onReset}>
+                      清除筛选
+                    </Button>
+                  </Empty>
+                )}
               </TableCell>
             </TableRow>
           )}
@@ -135,7 +145,7 @@ export function ProductsTable({
         <div className="text-muted-foreground flex flex-wrap items-center gap-4">
           <span className="tabular-nums" aria-live="polite">
             {total ? pageIndex * pageSize + 1 : 0} – {Math.min((pageIndex + 1) * pageSize, total)}，共 {total} 件商品
-            {selected > 0 && ` · ${selected} selected`}
+            {selected > 0 && ` · 已选 ${selected} 件`}
           </span>
           <div className="flex items-center gap-2">
             <label htmlFor="products-page-size">每页行数</label>

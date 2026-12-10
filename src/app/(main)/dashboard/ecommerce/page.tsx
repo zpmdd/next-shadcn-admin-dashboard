@@ -1,15 +1,14 @@
-import { format } from "date-fns";
-import { zhCN } from "date-fns/locale";
-import { Settings2 } from "lucide-react";
 import type { Metadata } from "next";
 
-import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Separator } from "@/components/ui/separator";
+import { pageUser } from "@/server/auth";
+import { catalogSummary } from "@/server/catalog-summary";
+import { ecommerceMetrics, listOrders, periodSchema } from "@/server/orders";
 
+import { RestrictedAccess } from "../_components/restricted-access";
 import { CustomerReviews } from "./_components/customer-reviews";
 import { Inventory } from "./_components/inventory";
 import { KpiStrip } from "./_components/kpi-strip";
+import { PeriodSelect } from "./_components/period-select";
 import { RecentOrders } from "./_components/recent-orders";
 import { StoreTraffic } from "./_components/store-traffic";
 import { TopProducts } from "./_components/top-products";
@@ -23,74 +22,52 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Page() {
-  const formattedDate = format(new Date(), "yyyy年M月d日 EEEE", { locale: zhCN });
+export default async function Page({ searchParams }: { searchParams: Promise<{ period?: string }> }) {
+  const user = await pageUser("/dashboard/ecommerce");
+  if (!user.viewOrders) return <RestrictedAccess />;
+  const selected = periodSchema.safeParse((await searchParams).period);
+  const period = selected.success ? selected.data : "all";
+  const [metrics, orders, catalog] = await Promise.all([
+    ecommerceMetrics(period),
 
+    listOrders(new URLSearchParams({ period, pageSize: "100" })),
+    catalogSummary(),
+  ]);
+  const recent = orders.items.map((order) => ({
+    id: `#${order.id}`,
+    date: order.date.toISOString(),
+    customer: order.customer,
+    payment: order.payment,
+    total: `$${Number(order.total).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+    items: `${String(order.itemCount)} 件商品`,
+    fulfillment: order.fulfillment,
+  }));
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-3xl leading-none tracking-tight">店铺总览</h1>
-          <p className="text-muted-foreground text-sm">{formattedDate}</p>
-        </div>
-
-        <div className="flex flex-wrap items-end justify-end gap-2 lg:w-fit">
-          <Select defaultValue="this-month">
-            <SelectTrigger className="w-34" id="ecommerce-period" size="sm">
-              <SelectValue placeholder="本月" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                <SelectItem value="this-month">本月</SelectItem>
-                <SelectItem value="last-month">上月</SelectItem>
-                <SelectItem value="last-30-days">最近 30 天</SelectItem>
-                <SelectItem value="year-to-date">今年至今</SelectItem>
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-
-          <Select defaultValue="all-channels">
-            <SelectTrigger className="w-40" id="ecommerce-channel" size="sm">
-              <SelectValue placeholder="全部渠道" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                <SelectItem value="all-channels">全部渠道</SelectItem>
-                <SelectItem value="online-store">网店</SelectItem>
-                <SelectItem value="marketplace">电商平台</SelectItem>
-                <SelectItem value="social">社交媒体</SelectItem>
-                <SelectItem value="retail">零售门店</SelectItem>
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-
-          <Separator orientation="vertical" />
-
-          <Button size="icon-sm" variant="outline">
-            <Settings2 />
-          </Button>
-        </div>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h1 className="text-3xl leading-none tracking-tight">店铺总览</h1>
+        <PeriodSelect period={period} />
       </div>
-
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-        <KpiStrip />
+        <KpiStrip metrics={metrics} />
+        <div className="xl:col-span-12">
+          <RecentOrders key={period} recentOrders={recent} canManage={user.manageCatalog} />
+        </div>
+        <div className="xl:col-span-6">
+          <TopProducts products={catalog.top} />
+        </div>
+        <div className="xl:col-span-6">
+          <Inventory stock={catalog.stock} />
+        </div>
+        <h2 className="mt-2 text-xl tracking-tight xl:col-span-12">模板示例</h2>
         <div className="xl:col-span-5">
           <StoreTraffic />
         </div>
         <div className="xl:col-span-7">
           <TrafficSources />
         </div>
-        <div className="xl:col-span-4">
-          <TopProducts />
-        </div>
-        <div className="xl:col-span-4">
-          <Inventory />
-        </div>
-        <div className="xl:col-span-4">
-          <CustomerReviews />
-        </div>
         <div className="xl:col-span-12">
-          <RecentOrders />
+          <CustomerReviews />
         </div>
       </div>
     </div>

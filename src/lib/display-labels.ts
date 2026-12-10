@@ -84,6 +84,7 @@ const labels: Readonly<Record<string, string>> = {
   "Team Lead": "团队负责人",
   Contributor: "协作者",
   Guest: "访客",
+  Catalog: "商品目录",
   "Read-only": "只读",
   "Read only": "只读",
   Compliance: "合规",

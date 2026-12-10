@@ -1,141 +1,192 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
-import { useTable } from "@tanstack/react-table";
+import { type PaginationState, useTable } from "@tanstack/react-table";
 import { Search } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { apiRequest } from "@/lib/api-client";
 import { dataTableFeatures } from "@/lib/data-table-features";
 import { displayLabel } from "@/lib/display-labels";
 
-import { categories, products as initialProducts, type Product, statuses } from "./data";
+import { AddProductDrawer } from "./add-product-drawer";
+import { categories, type ProductPage, type StoredProduct, statuses } from "./data";
 import { ProductForm } from "./product-form";
 import { createProductsColumns } from "./products-columns";
 import { ProductsTable } from "./products-table";
 
-export function Products() {
-  const [products, setProducts] = useState(initialProducts);
-  const [editor, setEditor] = useState<Product | null>(null);
+const defaultFilters = { search: "", status: "All", category: "All" };
+export function Products({ canManage }: { canManage: boolean }) {
+  const [filters, setFilters] = useState(defaultFilters);
+  const { search, status, category } = filters;
+  const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 10 });
+  const [result, setResult] = useState<Pick<ProductPage, "items" | "total">>({ items: [], total: 0 });
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [editor, setEditor] = useState<StoredProduct | null>(null);
 
-  const editProduct = useCallback((product: Product) => setEditor(product), []);
-  const duplicateProduct = useCallback((product: Product) => {
-    const id = crypto.randomUUID();
-    setProducts((current) => [
-      {
-        ...product,
-        id,
-        name: `${product.name}（副本）`,
-        sku: `COPY-${id.replaceAll("-", "")}`,
-        status: "Draft",
-        sold: 0,
+  useEffect(() => {
+    const controller = new AbortController();
+    setLoading(true);
+    setError("");
+    const params = new URLSearchParams({
+      page: String(pagination.pageIndex + 1),
+      pageSize: String(pagination.pageSize),
+    });
+    if (search) params.set("search", search);
+    if (status !== "All") params.set("status", status);
+    if (category !== "All") params.set("category", category);
+    const timer = window.setTimeout(
+      async () => {
+        try {
+          const page = await apiRequest<ProductPage>(`/api/products?${params}`, { signal: controller.signal });
+          if (!controller.signal.aborted) setResult(page);
+        } catch (err) {
+          if (!controller.signal.aborted) {
+            setResult({ items: [], total: 0 });
+            setError(err instanceof Error ? err.message : "商品加载失败。");
+          }
+        } finally {
+          if (!controller.signal.aborted) setLoading(false);
+        }
       },
-      ...current,
-    ]);
-    toast.success("商品已复制为草稿。");
-  }, []);
-  const columns = useMemo(() => createProductsColumns(editProduct, duplicateProduct), [editProduct, duplicateProduct]);
+      search ? 180 : 0,
+    );
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [search, status, category, pagination]);
 
+  const resetFilters = useCallback(() => {
+    setFilters(defaultFilters);
+    setPagination((p) => ({ ...p, pageIndex: 0 }));
+  }, []);
+  function changeFilter(key: keyof typeof filters, value: string) {
+    setFilters((f) => ({ ...f, [key]: value }));
+    setPagination((p) => ({ ...p, pageIndex: 0 }));
+  }
+  const duplicateProduct = useCallback(
+    async (product: StoredProduct) => {
+      try {
+        await apiRequest(`/api/products/${encodeURIComponent(product.id)}/duplicate`, { method: "POST" });
+        resetFilters();
+        toast.success("已复制为草稿。");
+      } catch (err) {
+        toast.error(err instanceof Error ? err.message : "复制失败。");
+      }
+    },
+    [resetFilters],
+  );
+  const columns = useMemo(() => createProductsColumns(setEditor, duplicateProduct), [duplicateProduct]);
   const table = useTable({
     features: dataTableFeatures,
-    data: products,
+    data: result.items,
     columns,
-    initialState: {
-      columnVisibility: { search: false },
-      pagination: { pageIndex: 0, pageSize: 10 },
-    },
+    initialState: { columnVisibility: { search: false, actions: canManage } },
+    state: { pagination },
+    rowCount: result.total,
+    manualPagination: true,
+    manualFiltering: true,
     getRowId: (row) => row.id,
-    autoResetPageIndex: false,
+    onPaginationChange: setPagination,
     enableRowSelection: true,
     enableSorting: false,
+    autoResetPageIndex: false,
   });
-
-  const search = (table.getColumn("search")?.getFilterValue() as string | undefined) ?? "";
-  const status = (table.getColumn("status")?.getFilterValue() as string | undefined) ?? "All";
-  const category = (table.getColumn("category")?.getFilterValue() as string | undefined) ?? "All";
-
-  function filterColumn(id: string, value: string) {
-    table.getColumn(id)?.setFilterValue(!value || (id !== "search" && value === "All") ? undefined : value);
-    table.setPageIndex(0);
-  }
-
-  function resetFilters() {
-    table.resetColumnFilters();
-    table.setPageIndex(0);
-  }
-
   return (
-    <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4">
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 px-4 md:px-6">
-        <InputGroup className="h-7 w-full rounded-[min(var(--radius-md),10px)] sm:w-64">
-          <InputGroupAddon>
-            <Search />
-          </InputGroupAddon>
-          <InputGroupInput
-            className="h-7"
-            type="text"
-            aria-label="搜索商品"
-            placeholder="搜索商品…"
-            value={search}
-            onChange={(event) => filterColumn("search", event.target.value)}
-          />
-        </InputGroup>
-        <div className="flex flex-wrap items-center gap-2">
-          {(search || status !== "All" || category !== "All") && (
-            <Button variant="ghost" size="sm" onClick={resetFilters}>
-              清除筛选
-            </Button>
-          )}
-          <Select value={status} onValueChange={(value) => filterColumn("status", value)}>
-            <SelectTrigger size="sm" aria-label="筛选商品状态" className="w-36">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent align="end">
-              <SelectGroup>
-                <SelectItem value="All">全部状态</SelectItem>
-                {statuses.map((item) => (
-                  <SelectItem key={item} value={item}>
-                    {displayLabel(item)}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-          <Select value={category} onValueChange={(value) => filterColumn("category", value)}>
-            <SelectTrigger size="sm" aria-label="筛选商品分类" className="w-44">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent align="end">
-              <SelectGroup>
-                <SelectItem value="All">全部分类</SelectItem>
-                {categories.map((item) => (
-                  <SelectItem key={item} value={item}>
-                    {displayLabel(item)}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
+    <div data-content-padding="false">
+      <div className="flex h-[calc(100dvh-var(--dashboard-header-height))] min-h-0 min-w-0 flex-col gap-4 md:gap-6">
+        <div className="flex shrink-0 flex-wrap items-end justify-between gap-4 px-4 pt-4 md:px-6 md:pt-6">
+          <div className="flex flex-col gap-2">
+            <h1 className="text-3xl leading-none font-normal tracking-tight">商品</h1>
+            <p className="text-muted-foreground text-sm">
+              {canManage ? "管理商品目录、库存、定价和上架状态。" : "浏览商品目录、库存和定价。当前账号具有查看权限。"}
+            </p>
+          </div>
+          {canManage && <AddProductDrawer onCreated={resetFilters} />}
         </div>
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 px-4 md:px-6">
+          <InputGroup className="h-7 w-full rounded-[min(var(--radius-md),10px)] sm:w-64">
+            <InputGroupAddon>
+              <Search />
+            </InputGroupAddon>
+            <InputGroupInput
+              className="h-7"
+              type="text"
+              aria-label="搜索商品"
+              placeholder="搜索商品…"
+              value={search}
+              onChange={(event) => changeFilter("search", event.target.value)}
+            />
+          </InputGroup>
+          <div className="flex flex-wrap items-center gap-2">
+            {(search || status !== "All" || category !== "All") && (
+              <Button variant="ghost" size="sm" onClick={resetFilters}>
+                清除筛选
+              </Button>
+            )}
+            <Select value={status} onValueChange={(value) => changeFilter("status", value)}>
+              <SelectTrigger size="sm" aria-label="筛选商品状态" className="w-36">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent align="end">
+                <SelectGroup>
+                  <SelectItem value="All">全部状态</SelectItem>
+                  {statuses.map((item) => (
+                    <SelectItem key={item} value={item}>
+                      {displayLabel(item)}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+            <Select value={category} onValueChange={(value) => changeFilter("category", value)}>
+              <SelectTrigger size="sm" aria-label="筛选商品分类" className="w-44">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent align="end">
+                <SelectGroup>
+                  <SelectItem value="All">全部分类</SelectItem>
+                  {categories.map((item) => (
+                    <SelectItem key={item} value={item}>
+                      {displayLabel(item)}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+        {error ? (
+          <div role="alert" className="flex items-center gap-3 px-4 md:px-6">
+            {error}
+            <Button variant="outline" size="sm" onClick={() => setPagination((p) => ({ ...p }))}>
+              重试
+            </Button>
+          </div>
+        ) : (
+          <ProductsTable table={table} onReset={resetFilters} loading={loading} />
+        )}
+        {editor && (
+          <ProductForm
+            product={editor}
+            readOnly={!canManage}
+            onClose={() => {
+              setEditor(null);
+              setPagination((p) => ({ ...p }));
+            }}
+            onSaved={() => {
+              setEditor(null);
+              resetFilters();
+            }}
+          />
+        )}
       </div>
-      <ProductsTable table={table} onReset={resetFilters} />
-
-      {editor && (
-        <ProductForm
-          product={editor}
-          products={products}
-          onClose={() => setEditor(null)}
-          onSave={(product) => {
-            setProducts((current) => current.map((p) => (p.id === product.id ? product : p)));
-            setEditor(null);
-            resetFilters();
-            toast.success("商品已保存到本次演示会话。");
-          }}
-        />
-      )}
     </div>
   );
 }

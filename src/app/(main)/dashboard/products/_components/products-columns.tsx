@@ -17,7 +17,7 @@ import {
 import type { DataTableFeatures } from "@/lib/data-table-features";
 import { displayLabel } from "@/lib/display-labels";
 
-import { currency, number, type Product, type ProductStatus } from "./data";
+import { currency, number, type ProductStatus, type StoredProduct } from "./data";
 
 const statusColors: Record<ProductStatus, string> = {
   Active: "bg-emerald-200 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-400",
@@ -26,9 +26,9 @@ const statusColors: Record<ProductStatus, string> = {
 };
 
 export function createProductsColumns(
-  onEdit: (product: Product) => void,
-  onDuplicate: (product: Product) => void,
-): ColumnDef<DataTableFeatures, Product>[] {
+  onEdit: (product: StoredProduct) => void,
+  onDuplicate: (product: StoredProduct) => void,
+): ColumnDef<DataTableFeatures, StoredProduct>[] {
   return [
     {
       id: "select",
@@ -168,8 +168,6 @@ export function createProductsColumns(
                 <DropdownMenuItem
                   onSelect={() => {
                     onDuplicate(row.original);
-                    row.table.resetColumnFilters();
-                    row.table.setPageIndex(0);
                   }}
                 >
                   <Copy />

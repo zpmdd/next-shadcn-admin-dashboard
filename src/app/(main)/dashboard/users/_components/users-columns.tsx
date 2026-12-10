@@ -4,6 +4,7 @@ import { Subscribe } from "@tanstack/react-table";
 import { cn } from "cn";
 import { format, parse } from "date-fns";
 import { Check, Clock, MoreHorizontal, X } from "lucide-react";
+import { toast } from "sonner";
 
 import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -12,8 +13,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { DataTableFeatures } from "@/lib/data-table-features";
@@ -225,12 +226,20 @@ export const usersColumns: ColumnDef<DataTableFeatures, UserRow>[] = [
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem>查看资料</DropdownMenuItem>
-            <DropdownMenuItem>编辑用户</DropdownMenuItem>
-            <DropdownMenuItem>管理团队</DropdownMenuItem>
-            <DropdownMenuItem>重新发送邀请</DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem variant="destructive">停用用户</DropdownMenuItem>
+            <DropdownMenuGroup>
+              <DropdownMenuItem
+                onSelect={async () => {
+                  try {
+                    await navigator.clipboard.writeText(row.original.email);
+                    toast.success("已复制邮箱。");
+                  } catch {
+                    toast.error("无法复制邮箱。");
+                  }
+                }}
+              >
+                复制邮箱
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

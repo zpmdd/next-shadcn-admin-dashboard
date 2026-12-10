@@ -2,29 +2,19 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
-import { toast } from "sonner";
 import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldContent, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { apiRequest, jsonRequest } from "@/lib/api-client";
 
 const formSchema = z.object({
   email: z.email({ message: "请输入有效的电子邮件地址。" }),
   password: z.string().min(6, { message: "密码至少需要 6 个字符。" }),
   remember: z.boolean().optional(),
 });
-
-function onSubmit(data: z.infer<typeof formSchema>) {
-  toast("你已提交以下信息", {
-    description: (
-      <pre className="mt-2 w-[320px] rounded-md bg-neutral-950 p-4">
-        <code className="text-white">{JSON.stringify(data, null, 2)}</code>
-      </pre>
-    ),
-  });
-}
 
 export function LoginForm() {
   const form = useForm<z.infer<typeof formSchema>>({
@@ -35,6 +25,19 @@ export function LoginForm() {
       remember: false,
     },
   });
+
+  async function onSubmit(data: z.infer<typeof formSchema>) {
+    try {
+      await apiRequest(
+        "/api/auth/session",
+        jsonRequest("POST", { email: data.email, password: data.password, remember: data.remember }),
+      );
+      const next = new URLSearchParams(window.location.search).get("next") ?? "";
+      window.location.assign(/^\/dashboard(?:\/[a-z0-9-]+)*$/.test(next) ? next : "/dashboard/products");
+    } catch (err) {
+      form.setError("root", { message: err instanceof Error ? err.message : "请求失败。" });
+    }
+  }
 
   return (
     <form noValidate onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4">
@@ -97,7 +100,8 @@ export function LoginForm() {
           )}
         />
       </FieldGroup>
-      <Button className="w-full" type="submit">
+      {form.formState.errors.root && <FieldError role="alert">{form.formState.errors.root.message}</FieldError>}
+      <Button className="w-full" type="submit" disabled={form.formState.isSubmitting}>
         登录
       </Button>
     </form>

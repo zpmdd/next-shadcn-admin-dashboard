@@ -1,6 +1,6 @@
 # Studio Admin 简体中文版
 
-本手册用于维护 `zpmdd/next-shadcn-admin-dashboard` 的简体中文分支 `codex/zh-cn`。汉化起点是上游 Radix UI 版的提交 [0574f01d](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/commit/0574f01d1d91ac844c538c9a51e38b1cbd73bc1c)。业务数据来源和持久化方案见[数据库接入建议](database.md)。
+本手册用于维护 `zpmdd/next-shadcn-admin-dashboard` 的简体中文分支 `codex/zh-cn`。汉化起点是上游 Radix UI 版的提交 [0574f01d](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/commit/0574f01d1d91ac844c538c9a51e38b1cbd73bc1c)。业务数据来源和持久化方案见[数据库与业务接口](database.md)。
 
 ## 本地运行
 
@@ -8,12 +8,14 @@
 
 ```sh
 npm ci
+npm run db:local
+npm run db:migrate
 npm run dev -- --hostname 127.0.0.1 --port 3301
 ```
 
 启动后可从[业务总览](http://127.0.0.1:3301/dashboard/default)进入。左下角是当前账户。在手机上，点击左上角的侧栏按钮即可打开账户菜单。
 
-## 本次 Chrome 验收
+## 汉化阶段 Chrome 验收（数据库接入前）
 
 2026 年 12 月 10 日在 Chrome 扩展连接中测试了 37 个应用入口及一个不存在的地址。完整页面巡检覆盖 360 和 1440 像素宽度，另在 390、768、820 和 1024 像素宽度检查核心看板、图表、表格和侧栏。以下交互在 1440 × 900 和 390 × 844 的浅色、深色组合下均通过。
 

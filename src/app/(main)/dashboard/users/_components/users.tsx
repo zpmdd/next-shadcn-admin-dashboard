@@ -8,14 +8,11 @@ import {
   type SortingState,
   useTable,
 } from "@tanstack/react-table";
-import { Cog, Download, Grid, Plus, Rows3, Search, SlidersHorizontal } from "lucide-react";
+import { Search } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
-import { Kbd } from "@/components/ui/kbd";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { dataTableFeatures } from "@/lib/data-table-features";
 import { displayLabel } from "@/lib/display-labels";
 
@@ -74,7 +71,7 @@ export function Users({ users }: { users: UserRow[] }) {
     <Card className="@container/card">
       <CardHeader className="border-b has-data-[slot=card-action]:grid-cols-1 @3xl/card:has-data-[slot=card-action]:grid-cols-[1fr_auto]">
         <CardTitle className="text-xl leading-none">用户</CardTitle>
-        <CardDescription className="max-w-sm leading-snug">管理组织成员及其访问权限。</CardDescription>
+        <CardDescription className="max-w-sm leading-snug">查看组织成员、角色和账号状态。</CardDescription>
         <CardAction className="col-start-1 row-start-auto flex w-full flex-wrap justify-start gap-2 justify-self-stretch @3xl/card:col-start-2 @3xl/card:row-span-2 @3xl/card:row-start-1 @3xl/card:w-auto @3xl/card:justify-end @3xl/card:justify-self-end">
           <InputGroup className="h-7 w-full @2xl/card:w-64">
             <InputGroupAddon align="inline-start">
@@ -82,6 +79,7 @@ export function Users({ users }: { users: UserRow[] }) {
             </InputGroupAddon>
             <InputGroupInput
               className="h-7"
+              aria-label="搜索用户"
               placeholder="搜索用户…"
               value={searchQuery}
               onChange={(event) => {
@@ -89,22 +87,7 @@ export function Users({ users }: { users: UserRow[] }) {
                 table.setPageIndex(0);
               }}
             />
-            <InputGroupAddon align="inline-end">
-              <Kbd className="h-4 text-[10px]">⌘K</Kbd>
-            </InputGroupAddon>
           </InputGroup>
-          <Button variant="outline" size="sm">
-            <SlidersHorizontal /> 隐藏
-          </Button>
-          <Button variant="outline" size="sm">
-            <Cog /> 自定义
-          </Button>
-          <Button variant="outline" size="sm">
-            <Download /> 导出
-          </Button>
-          <Button size="sm">
-            <Plus /> 添加用户
-          </Button>
         </CardAction>
       </CardHeader>
       <CardContent className="flex flex-col gap-4 px-0">
@@ -117,7 +100,7 @@ export function Users({ users }: { users: UserRow[] }) {
               </SelectTrigger>
               <SelectContent position="popper" align="start">
                 <SelectGroup>
-                  {filters.role.map((option) => (
+                  {["All", ...new Set(users.map((u) => u.role))].map((option) => (
                     <SelectItem key={option} value={option}>
                       {displayLabel(option)}
                     </SelectItem>
@@ -133,7 +116,7 @@ export function Users({ users }: { users: UserRow[] }) {
               </SelectTrigger>
               <SelectContent position="popper" align="start">
                 <SelectGroup>
-                  {filters.team.map((option) => (
+                  {["All", ...new Set(users.map((u) => u.team))].map((option) => (
                     <SelectItem key={option} value={option}>
                       {displayTeam(option)}
                     </SelectItem>
@@ -166,7 +149,7 @@ export function Users({ users }: { users: UserRow[] }) {
             </SelectTrigger>
             <SelectContent position="popper" align="end">
               <SelectGroup>
-                {filters.workspace.map((option) => (
+                {["All", ...new Set(users.flatMap((u) => u.workspace))].map((option) => (
                   <SelectItem key={option} value={option}>
                     {displayLabel(option)}
                   </SelectItem>
@@ -178,17 +161,6 @@ export function Users({ users }: { users: UserRow[] }) {
 
         <div className="flex items-center justify-between gap-3 px-4">
           <div className="text-muted-foreground text-sm tabular-nums">{selectedCount} 已选中</div>
-
-          <Tabs defaultValue="list">
-            <TabsList>
-              <TabsTrigger value="list" aria-label="列表视图">
-                <Rows3 />
-              </TabsTrigger>
-              <TabsTrigger value="grid" aria-label="网格视图">
-                <Grid />
-              </TabsTrigger>
-            </TabsList>
-          </Tabs>
         </div>
 
         <UsersTable table={table} />

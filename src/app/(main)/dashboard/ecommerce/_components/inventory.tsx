@@ -1,61 +1,19 @@
 "use client";
 
+import Link from "next/link";
+
 import { ArrowUpRight, PackageCheck, PackageX, TriangleAlert } from "lucide-react";
 import { Label, Pie, PieChart } from "recharts";
 
+import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { type ChartConfig, ChartContainer } from "@/components/ui/chart";
 import { Separator } from "@/components/ui/separator";
-
-const chartData = [{ month: "current", "in-stock": 760, "low-stock": 320, "out-of-stock": 160 }];
-const totalUnits = chartData[0]["in-stock"] + chartData[0]["low-stock"] + chartData[0]["out-of-stock"];
-const availablePercent = Math.round((chartData[0]["in-stock"] / totalUnits) * 100);
-const gaugeSegmentCount = 32;
-const inStockSegments = Math.round((chartData[0]["in-stock"] / totalUnits) * gaugeSegmentCount);
-const lowStockSegments = Math.round((chartData[0]["low-stock"] / totalUnits) * gaugeSegmentCount);
-
-function getGaugeSegmentStatus(index: number) {
-  if (index < inStockSegments) {
-    return "in-stock";
-  }
-
-  if (index < inStockSegments + lowStockSegments) {
-    return "low-stock";
-  }
-
-  return "out-of-stock";
-}
-
-const gaugeSegments = Array.from({ length: gaugeSegmentCount }, (_, index) => {
-  const status = getGaugeSegmentStatus(index);
-  return {
-    fill: `var(--color-${status})`,
-    id: `segment-${index + 1}`,
-    status,
-    value: 1,
-  };
-});
-const inventorySummary = [
-  {
-    icon: PackageCheck,
-    label: "有货",
-    value: chartData[0]["in-stock"],
-  },
-  {
-    icon: TriangleAlert,
-    label: "库存不足",
-    value: chartData[0]["low-stock"],
-  },
-  {
-    icon: PackageX,
-    label: "缺货",
-    value: chartData[0]["out-of-stock"],
-  },
-] as const;
+import type { StockCounts } from "@/server/catalog-summary";
 
 const chartConfig = {
   "in-stock": {
-    label: "有货",
+    label: "库存充足",
     color: "var(--chart-2)",
   },
   "low-stock": {
@@ -68,16 +26,27 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-export function Inventory() {
+export function Inventory({ stock }: { stock: StockCounts }) {
+  const total = stock.healthy + stock.low + stock.empty;
+  const availablePercent = total ? Math.round((100 * (stock.healthy + stock.low)) / total) : 0;
+  const inventorySummary = [
+    { icon: PackageCheck, label: "库存充足", value: stock.healthy, fill: "var(--color-in-stock)" },
+    { icon: TriangleAlert, label: "库存不足", value: stock.low, fill: "var(--color-low-stock)" },
+    { icon: PackageX, label: "缺货", value: stock.empty, fill: "var(--color-out-of-stock)" },
+  ];
   return (
     <Card className="h-full">
       <CardHeader>
         <CardTitle className="text-muted-foreground text-sm font-normal">库存</CardTitle>
         <CardDescription className="text-foreground text-xl leading-none tracking-tight tabular-nums">
-          {availablePercent}% 有货
+          {total ? `${availablePercent}% 的上架商品有货` : "暂无上架商品"}
         </CardDescription>
         <CardAction>
-          <ArrowUpRight className="size-4" />
+          <Button size="icon-sm" variant="ghost" asChild>
+            <Link href="/dashboard/products" aria-label="查看商品库存">
+              <ArrowUpRight />
+            </Link>
+          </Button>
         </CardAction>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
@@ -87,7 +56,7 @@ export function Inventory() {
               cx="50%"
               cy="100%"
               cornerRadius={6}
-              data={gaugeSegments}
+              data={inventorySummary}
               dataKey="value"
               endAngle={0}
               innerRadius={80}
@@ -110,7 +79,7 @@ export function Inventory() {
                           {availablePercent}%
                         </tspan>
                         <tspan className="fill-muted-foreground text-xs" x={viewBox.cx} y={(viewBox.cy || 0) + 38}>
-                          可用
+                          有货
                         </tspan>
                       </text>
                     );
@@ -123,7 +92,7 @@ export function Inventory() {
         <Separator />
 
         <div className="grid grid-cols-3 divide-x">
-          {inventorySummary.map((item, _index) => (
+          {inventorySummary.map((item) => (
             <div key={item.label} className="flex flex-col items-center gap-3 text-center">
               <div className="bg-muted grid size-9 place-items-center rounded-full">
                 <item.icon className="text-muted-foreground size-4" />

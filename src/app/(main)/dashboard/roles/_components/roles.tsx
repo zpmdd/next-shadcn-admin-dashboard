@@ -2,7 +2,7 @@
 import { useState } from "react";
 
 import { type ColumnFiltersState, type PaginationState, useTable } from "@tanstack/react-table";
-import { AlertTriangle, ChevronRight, FileUp, Search } from "lucide-react";
+import { AlertTriangle, ChevronRight, Search } from "lucide-react";
 
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/in
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { dataTableFeatures } from "@/lib/data-table-features";
+import { displayLabel } from "@/lib/display-labels";
 
 import { rolesColumns } from "./roles-table/columns";
 import type { Role } from "./roles-table/data";
@@ -66,6 +67,8 @@ export function Roles({ roles }: { roles: Role[] }) {
 
   const search = (table.getColumn("search")?.getFilterValue() as string | undefined) ?? "";
   const groupFilter = (table.getColumn("group")?.getFilterValue() as string | undefined) ?? "";
+  const reviewRoles = roles.filter((r) => r.status === "Needs review");
+  const permissionSets = Array.from(new Set(roles.flatMap((r) => r.permissionSets))).sort();
   const typeFilter = getRoleTypeFilter(groupFilter);
   const ownerFilter = (table.getColumn("owner")?.getFilterValue() as string | undefined) ?? "All";
   const statusFilter = (table.getColumn("status")?.getFilterValue() as string | undefined) ?? "All";
@@ -75,15 +78,7 @@ export function Roles({ roles }: { roles: Role[] }) {
       <div className="flex flex-col items-start gap-4 sm:flex-row sm:justify-between">
         <div className="flex flex-col gap-1">
           <h1 className="text-3xl tracking-tight">角色与权限</h1>
-          <p className="text-muted-foreground text-sm">管理组织中的访问角色和权限。</p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <Button size="sm" variant="outline">
-            <FileUp data-icon="inline-start" />
-            导入 JSON
-          </Button>
-          <Button size="sm">创建角色</Button>
+          <p className="text-muted-foreground text-sm">查看组织角色、成员人数和权限集。</p>
         </div>
       </div>
 
@@ -99,17 +94,26 @@ export function Roles({ roles }: { roles: Role[] }) {
 
         <TabsContent value="roles">
           <div className="flex flex-col gap-4">
-            <Alert className="border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-50">
-              <AlertTriangle className="size-4" />
-              <AlertTitle>需要审查</AlertTitle>
-              <AlertDescription>有 3 个角色的权限变更尚未审查。</AlertDescription>
-              <AlertAction>
-                <Button size="sm" variant="link">
-                  审查变更
-                  <ChevronRight data-icon="inline-end" />
-                </Button>
-              </AlertAction>
-            </Alert>
+            {reviewRoles.length > 0 && (
+              <Alert className="border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-50">
+                <AlertTriangle className="size-4" />
+                <AlertTitle>需要审查</AlertTitle>
+                <AlertDescription>共有 {reviewRoles.length} 个角色待审查。</AlertDescription>
+                <AlertAction>
+                  <Button
+                    size="sm"
+                    variant="link"
+                    onClick={() => {
+                      table.getColumn("status")?.setFilterValue("Needs review");
+                      table.setPageIndex(0);
+                    }}
+                  >
+                    查看角色
+                    <ChevronRight data-icon="inline-end" />
+                  </Button>
+                </AlertAction>
+              </Alert>
+            )}
 
             <div className="border-border/70 bg-background overflow-hidden rounded-xl border">
               <div className="flex flex-col items-stretch gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
@@ -119,6 +123,7 @@ export function Roles({ roles }: { roles: Role[] }) {
                   </InputGroupAddon>
                   <InputGroupInput
                     className="h-7"
+                    aria-label="搜索角色"
                     placeholder="搜索角色…"
                     value={search}
                     onChange={(e) => {
@@ -143,7 +148,7 @@ export function Roles({ roles }: { roles: Role[] }) {
                     <SelectContent position="popper" align="start">
                       <SelectGroup>
                         <SelectItem value="All">全部</SelectItem>
-                        <SelectItem value="System">跟随系统</SelectItem>
+                        <SelectItem value="System">系统</SelectItem>
                         <SelectItem value="Custom">自定义</SelectItem>
                       </SelectGroup>
                     </SelectContent>
@@ -163,10 +168,11 @@ export function Roles({ roles }: { roles: Role[] }) {
                     <SelectContent position="popper" align="start">
                       <SelectGroup>
                         <SelectItem value="All">全部</SelectItem>
-                        <SelectItem value="System">跟随系统</SelectItem>
-                        <SelectItem value="Jane Doe">Jane Doe</SelectItem>
-                        <SelectItem value="Alex Kim">Alex Kim</SelectItem>
-                        <SelectItem value="Chris Lee">Chris Lee</SelectItem>
+                        {[...new Set(roles.map((r) => r.owner))].map((owner) => (
+                          <SelectItem key={owner} value={owner}>
+                            {owner === "System" ? "系统" : owner}
+                          </SelectItem>
+                        ))}
                       </SelectGroup>
                     </SelectContent>
                   </Select>
@@ -198,13 +204,27 @@ export function Roles({ roles }: { roles: Role[] }) {
           </div>
         </TabsContent>
         <TabsContent value="permission-sets">
-          <div className="text-muted-foreground flex h-full items-center justify-center rounded-md border border-dashed text-sm">
-            权限集即将上线
+          <div className="grid gap-2 rounded-xl border p-4 sm:grid-cols-2">
+            {permissionSets.map((set) => (
+              <div key={set} className="flex flex-wrap justify-between gap-2 border-b py-2 text-sm">
+                <span>{displayLabel(set)}</span>
+                <span className="text-muted-foreground">
+                  {roles.filter((r) => r.permissionSets.includes(set)).length} 个角色
+                </span>
+              </div>
+            ))}
           </div>
         </TabsContent>
         <TabsContent value="access-reviews">
-          <div className="text-muted-foreground flex h-full items-center justify-center rounded-md border border-dashed text-sm">
-            访问审查即将上线
+          <div className="grid gap-2 rounded-xl border p-4">
+            {reviewRoles.length
+              ? reviewRoles.map((r) => (
+                  <div key={r.role} className="flex flex-wrap justify-between gap-2 border-b py-2 text-sm">
+                    <span>{displayLabel(r.role)}</span>
+                    <span className="text-muted-foreground">{displayLabel(r.owner)} · 待审查</span>
+                  </div>
+                ))
+              : "暂无待审查的角色。"}
           </div>
         </TabsContent>
       </Tabs>

@@ -1,8 +1,11 @@
 "use client";
 
+import { useState } from "react";
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PackagePlus, X } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
+import { toast } from "sonner";
 import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
@@ -16,10 +19,11 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { apiRequest } from "@/lib/api-client";
 import { displayLabel } from "@/lib/display-labels";
 
 import { categories, statuses } from "./data";
@@ -58,7 +62,8 @@ const productSchema = z.object({
 
 type ProductFormValues = z.infer<typeof productSchema>;
 
-export function AddProductDrawer() {
+export function AddProductDrawer({ onCreated }: { onCreated: () => void }) {
+  const [open, setOpen] = useState(false);
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema),
     mode: "onBlur",
@@ -78,7 +83,10 @@ export function AddProductDrawer() {
   return (
     <Drawer
       direction="right"
+      open={open}
       onOpenChange={(open) => {
+        if (form.formState.isSubmitting) return;
+        setOpen(open);
         if (!open) form.reset();
       }}
     >
@@ -102,7 +110,24 @@ export function AddProductDrawer() {
             </DrawerClose>
           </div>
         </DrawerHeader>
-        <form className="flex min-h-0 flex-1 flex-col" noValidate onSubmit={form.handleSubmit(() => undefined)}>
+        <form
+          className="flex min-h-0 flex-1 flex-col"
+          noValidate
+          onSubmit={form.handleSubmit(async ({ images, ...values }) => {
+            const body = new FormData();
+            for (const [key, value] of Object.entries(values)) body.append(key, value);
+            for (const file of images) body.append("images", file);
+            try {
+              await apiRequest("/api/products", { method: "POST", body });
+              form.reset();
+              setOpen(false);
+              onCreated();
+              toast.success("商品已保存。");
+            } catch (err) {
+              form.setError("root", { message: err instanceof Error ? err.message : "商品保存失败。" });
+            }
+          })}
+        >
           <div className="min-h-0 flex-1 overflow-y-auto p-4">
             <FieldGroup>
               <Field data-invalid={!!errors.name}>
@@ -257,9 +282,7 @@ export function AddProductDrawer() {
                   {errors.stock && <FieldError id="add-product-stock-error">{errors.stock.message}</FieldError>}
                 </Field>
               </FieldGroup>
-              {form.formState.isSubmitSuccessful && form.formState.isValid && (
-                <FieldDescription role="status">商品信息校验通过。</FieldDescription>
-              )}
+              {errors.root && <FieldError role="alert">{errors.root.message}</FieldError>}
             </FieldGroup>
           </div>
           <DrawerFooter className="shrink-0 border-t sm:flex-row sm:justify-end">
@@ -268,7 +291,9 @@ export function AddProductDrawer() {
                 取消
               </Button>
             </DrawerClose>
-            <Button type="submit">校验商品</Button>
+            <Button disabled={form.formState.isSubmitting} type="submit">
+              {form.formState.isSubmitting ? "正在保存…" : "保存商品"}
+            </Button>
           </DrawerFooter>
         </form>
       </DrawerContent>

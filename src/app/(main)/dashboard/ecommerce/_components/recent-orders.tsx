@@ -2,7 +2,7 @@
 import * as React from "react";
 
 import { type ColumnFiltersState, type PaginationState, type SortingState, useTable } from "@tanstack/react-table";
-import { ArrowUpDown, ArrowUpRight, Download, MoreHorizontal } from "lucide-react";
+import { ArrowUpDown } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -19,8 +19,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { dataTableFeatures } from "@/lib/data-table-features";
 
-import { recentOrdersColumns } from "./recent-orders-table/columns";
-import recentOrdersData from "./recent-orders-table/data.json";
+import { CreateOrder } from "./create-order";
+import { OrderDetail } from "./order-detail";
+import { createOrderColumns } from "./recent-orders-table/columns";
 import {
   formatOrderCount,
   formatSelectedOrderCount,
@@ -28,9 +29,9 @@ import {
 } from "./recent-orders-table/formatters";
 import { type OrderFilter, type OrderRow, orderFilterLabels, orderFilters } from "./recent-orders-table/schema";
 
-const recentOrders = recentOrdersData as OrderRow[];
-
-export function RecentOrders() {
+export function RecentOrders({ recentOrders, canManage }: { recentOrders: OrderRow[]; canManage: boolean }) {
+  const [detail, setDetail] = React.useState<string | null>(null);
+  const columns = React.useMemo(() => createOrderColumns(setDetail), []);
   const [rowSelection, setRowSelection] = React.useState({});
   const [sorting, setSorting] = React.useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([]);
@@ -42,7 +43,7 @@ export function RecentOrders() {
   const table = useTable({
     features: dataTableFeatures,
     data: recentOrders,
-    columns: recentOrdersColumns,
+    columns,
     state: {
       rowSelection,
       sorting,
@@ -79,7 +80,7 @@ export function RecentOrders() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-muted-foreground text-sm font-normal">近期订单</CardTitle>
+        <CardTitle className="text-muted-foreground text-sm font-normal">近期订单（最近 100 笔以内）</CardTitle>
         <CardDescription className="text-foreground text-xl leading-none tracking-tight tabular-nums">
           {orderCountDescription}
         </CardDescription>
@@ -92,15 +93,7 @@ export function RecentOrders() {
           >
             <ArrowUpDown />
           </Button>
-          <Button aria-label="查看订单" size="icon-sm" variant="outline">
-            <ArrowUpRight />
-          </Button>
-          <Button aria-label="下载订单" size="icon-sm" variant="outline">
-            <Download />
-          </Button>
-          <Button size="icon-sm" variant="outline" aria-label="更多订单操作">
-            <MoreHorizontal />
-          </Button>
+          {canManage && <CreateOrder />}
         </CardAction>
       </CardHeader>
 
@@ -108,7 +101,7 @@ export function RecentOrders() {
         <div className="flex items-center justify-between px-4">
           <ToggleGroup
             aria-label="订单状态筛选"
-            className="bg-muted text-muted-foreground max-w-full flex-wrap **:data-[slot=toggle-group-item]:text-foreground/60 **:data-[slot=toggle-group-item]:hover:text-foreground [&_[data-slot=toggle-group-item][data-state=on]]:bg-background [&_[data-slot=toggle-group-item][data-state=on]]:text-foreground dark:[&_[data-slot=toggle-group-item][data-state=on]]:border-input dark:[&_[data-slot=toggle-group-item][data-state=on]]:bg-input/30 p-0.75 **:data-[slot=toggle-group-item]:rounded-md **:data-[slot=toggle-group-item]:border **:data-[slot=toggle-group-item]:border-transparent [&_[data-slot=toggle-group-item][data-state=on]]:shadow-sm"
+            className="bg-muted text-muted-foreground **:data-[slot=toggle-group-item]:text-foreground/60 **:data-[slot=toggle-group-item]:hover:text-foreground [&_[data-slot=toggle-group-item][data-state=on]]:bg-background [&_[data-slot=toggle-group-item][data-state=on]]:text-foreground dark:[&_[data-slot=toggle-group-item][data-state=on]]:border-input dark:[&_[data-slot=toggle-group-item][data-state=on]]:bg-input/30 max-w-full flex-wrap p-0.75 **:data-[slot=toggle-group-item]:rounded-md **:data-[slot=toggle-group-item]:border **:data-[slot=toggle-group-item]:border-transparent [&_[data-slot=toggle-group-item][data-state=on]]:shadow-sm"
             onValueChange={(value) => {
               if (!value) return;
               table.getColumn("statusSummary")?.setFilterValue(value === "All" ? undefined : value);
@@ -221,6 +214,7 @@ export function RecentOrders() {
           </Pagination>
         </div>
       </CardContent>
+      {detail && <OrderDetail key={detail} id={detail} canManage={canManage} onClose={() => setDetail(null)} />}
     </Card>
   );
 }

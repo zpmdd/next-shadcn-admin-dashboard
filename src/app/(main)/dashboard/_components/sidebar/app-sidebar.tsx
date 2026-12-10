@@ -15,15 +15,18 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { APP_CONFIG } from "@/config/app-config";
-import { rootUser } from "@/data/users";
 import { sidebarItems } from "@/navigation/sidebar/sidebar-items";
+import type { SessionUser } from "@/server/auth";
 import { usePreferencesStore } from "@/stores/preferences/preferences-provider";
 
 import { NavMain } from "./nav-main";
 import { NavUser } from "./nav-user";
 import { SupportCard } from "./support-card";
 
-export function AppSidebar({ ...props }: Omit<React.ComponentProps<typeof NavigationSidebar>, "label">) {
+export function AppSidebar({
+  user,
+  ...props
+}: Omit<React.ComponentProps<typeof NavigationSidebar>, "label"> & { user: SessionUser | null }) {
   const { sidebarVariant, sidebarCollapsible, isSynced } = usePreferencesStore(
     useShallow((s) => ({
       sidebarVariant: s.values.sidebar_variant,
@@ -54,7 +57,7 @@ export function AppSidebar({ ...props }: Omit<React.ComponentProps<typeof Naviga
       </SidebarContent>
       <SidebarFooter>
         <SupportCard />
-        <NavUser user={rootUser} />
+        <NavUser user={user} />
       </SidebarFooter>
     </NavigationSidebar>
   );

@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 
+import { pageUser } from "@/server/auth";
+import { listRoles } from "@/server/directory";
+
+import { RestrictedAccess } from "../_components/restricted-access";
 import { Roles } from "./_components/roles";
-import { roles } from "./_components/roles-table/data";
 
 export const metadata: Metadata = {
   title: "角色与权限 · Studio Admin",
@@ -11,6 +14,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Page() {
+export default async function Page() {
+  const user = await pageUser("/dashboard/roles");
+  if (!user.viewDirectory) return <RestrictedAccess />;
+  const roles = await listRoles();
   return <Roles roles={roles} />;
 }

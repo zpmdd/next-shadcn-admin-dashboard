@@ -14,6 +14,14 @@ export interface Product {
   sold: number;
 }
 
+export interface StoredProduct extends Product {
+  description: string;
+  version: number;
+  images: number[];
+}
+
+export type ProductPage = { items: StoredProduct[]; total: number; page: number; pageSize: number };
+
 export const products: Product[] = [
   {
     id: "p01",
