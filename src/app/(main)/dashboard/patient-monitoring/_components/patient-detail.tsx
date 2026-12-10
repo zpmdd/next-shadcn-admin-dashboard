@@ -75,15 +75,15 @@ export function PatientDetail({ hasActiveAlarm, patient }: PatientDetailProps) {
       <div className="border-border xl:after:border-border min-w-0 after:hidden xl:grid xl:grid-rows-6 xl:border-r xl:after:block xl:after:border-b">
         <TraceRow calibration="25 mm/s · 10 mm/mV" kind="ecg" label="ECG II" lead="II" patient={patient} />
         <TraceRow calibration="25 mm/s · 10 mm/mV" kind="ecg" label="ECG V5" lead="V5" patient={patient} />
-        <TraceRow kind="pleth" label="Pleth" patient={patient} />
-        <TraceRow calibration="10 mm/mV" kind="respiration" label="Resp" patient={patient} />
+        <TraceRow kind="pleth" label="脉搏波" patient={patient} />
+        <TraceRow calibration="10 mm/mV" kind="respiration" label="呼吸" patient={patient} />
         <TraceRow calibration="mmHg" kind="arterial" label="ART" patient={patient} />
       </div>
 
       <dl className="xl:grid xl:grid-rows-6">
         <NumericVital
           color={hasActiveAlarm ? "text-amber-500 dark:text-amber-400" : "text-lime-500 dark:text-lime-400"}
-          label="HR"
+          label="人力资源"
           limits="50–100"
           unit="bpm"
           value={patient.heartRate}
@@ -116,7 +116,7 @@ export function PatientDetail({ hasActiveAlarm, patient }: PatientDetailProps) {
           unit={`(${patient.arterialMap})`}
           value={patient.arterialPressure}
         />
-        <NumericVital color="text-foreground" label="Temp" limits="36.0–38.0" unit="°C" value={patient.temperature} />
+        <NumericVital color="text-foreground" label="体温" limits="36.0–38.0" unit="°C" value={patient.temperature} />
       </dl>
     </div>
   );

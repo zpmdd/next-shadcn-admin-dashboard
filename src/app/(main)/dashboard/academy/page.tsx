@@ -10,9 +10,8 @@ import { PerformanceHighlights } from "./_components/performance-highlights";
 import { UpcomingEvents } from "./_components/upcoming-events";
 
 export const metadata: Metadata = {
-  title: "Open Source Education Dashboard with shadcn/ui",
-  description:
-    "Explore an open source education dashboard with class schedules, assignments, performance insights, and upcoming events.",
+  title: "教学看板 · Studio Admin",
+  description: "查看课程表、作业、成绩和即将举行的活动。",
   alternates: {
     canonical: "/dashboard/academy",
   },
@@ -23,24 +22,22 @@ export default function Page() {
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="space-y-1">
-          <h1 className="text-3xl tracking-tight">Academy Dashboard</h1>
-          <p className="text-muted-foreground text-sm">
-            Good morning, Teacher. Here's a quick overview of today's activity.
-          </p>
+          <h1 className="text-3xl tracking-tight">教学看板</h1>
+          <p className="text-muted-foreground text-sm">老师早上好，以下是今天的教学概况。</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 lg:w-fit">
           <Button size="sm">
             <Megaphone />
-            New Announcement
+            发布公告
           </Button>
           <Button size="sm" variant="outline">
             <BookOpenCheck />
-            Gradebook
+            成绩册
           </Button>
           <Button size="sm" variant="outline">
             <Plus />
-            Add Assignment
+            添加作业
           </Button>
         </div>
       </div>

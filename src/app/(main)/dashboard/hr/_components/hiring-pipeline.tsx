@@ -9,7 +9,7 @@ import { hiringPipeline } from "./data";
 
 const chartConfig = {
   candidates: {
-    label: "Candidates",
+    label: "候选人",
     theme: { light: "var(--color-blue-500)", dark: "var(--color-blue-600)" },
   },
 } satisfies ChartConfig;
@@ -20,18 +20,18 @@ export function HiringPipeline() {
   return (
     <Card className="min-w-0 gap-2">
       <CardHeader>
-        <CardTitle>Hiring pipeline</CardTitle>
+        <CardTitle>招聘进展</CardTitle>
       </CardHeader>
       <CardContent className="flex min-h-72 flex-1 flex-col gap-3">
         <div className="flex items-baseline gap-2">
           <p className="text-3xl font-medium tracking-tight tabular-nums">{totalCandidates}</p>
-          <p className="text-muted-foreground text-xs">active candidates</p>
+          <p className="text-muted-foreground text-xs">位在流程中的候选人</p>
         </div>
         <div className="relative min-h-52 flex-1">
           <ChartContainer
             config={chartConfig}
             className="absolute inset-0 aspect-auto h-full w-full"
-            aria-label="Current candidate counts by hiring stage"
+            aria-label="当前各招聘阶段的候选人数"
           >
             <BarChart
               accessibilityLayer

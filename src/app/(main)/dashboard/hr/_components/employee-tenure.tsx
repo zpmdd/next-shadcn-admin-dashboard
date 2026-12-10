@@ -9,7 +9,7 @@ import { employeeTenure } from "./data";
 
 const chartConfig = {
   employees: {
-    label: "Employees",
+    label: "员工",
     theme: { light: "var(--color-blue-500)", dark: "var(--color-blue-600)" },
   },
 } satisfies ChartConfig;
@@ -18,14 +18,14 @@ export function EmployeeTenure() {
   return (
     <Card className="min-w-0 gap-2">
       <CardHeader>
-        <CardTitle>Employee tenure</CardTitle>
+        <CardTitle>任职年限</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col">
         <div className="relative min-h-72 flex-1">
           <ChartContainer
             config={chartConfig}
             className="absolute inset-0 aspect-auto h-full w-full"
-            aria-label="Employee counts by years of service"
+            aria-label="按任职年限统计员工人数"
           >
             <BarChart accessibilityLayer data={employeeTenure} margin={{ top: 20, right: 4, left: 0, bottom: 0 }}>
               <CartesianGrid vertical={false} strokeDasharray="3 3" />

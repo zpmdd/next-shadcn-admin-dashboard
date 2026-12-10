@@ -59,15 +59,15 @@ export function AccountActivityTable() {
   return (
     <Card size="sm" id="crypto-activity" className="gap-4">
       <CardHeader>
-        <CardTitle>Account activity</CardTitle>
+        <CardTitle>账户动态</CardTitle>
         <CardAction className="flex max-w-full flex-wrap items-center gap-2 max-sm:col-start-1 max-sm:row-start-2 max-sm:justify-self-start">
           <InputGroup className="h-7 w-full sm:w-48">
             <InputGroupAddon>
               <Search />
             </InputGroupAddon>
             <InputGroupInput
-              aria-label="Search account activity"
-              placeholder="Search activity..."
+              aria-label="搜索账户动态"
+              placeholder="搜索动态…"
               value={globalFilter}
               onChange={(event) => {
                 table.setGlobalFilter(event.target.value);
@@ -81,7 +81,7 @@ export function AccountActivityTable() {
             variant="outline"
             spacing={0}
             value={range}
-            aria-label="Account activity time range"
+            aria-label="账户动态时间范围"
             onValueChange={(value) => {
               const selectedRange = activityRanges.find((item) => item === value);
               if (!selectedRange) return;
@@ -100,7 +100,7 @@ export function AccountActivityTable() {
       <CardContent className="px-0">
         <Table
           className="min-w-180 [&_td]:h-11 [&_td]:px-4 [&_td]:py-2 [&_td:nth-child(4)]:pl-8 [&_th]:h-9 [&_th]:px-4 [&_th:nth-child(4)]:pl-8"
-          aria-label="Account activity"
+          aria-label="账户动态"
         >
           <TableHeader className="bg-muted/50 [&_th]:text-muted-foreground border-t [&_th]:font-mono [&_th]:font-normal [&_th]:uppercase">
             {table.getHeaderGroups().map((group) => (
@@ -128,11 +128,9 @@ export function AccountActivityTable() {
                 <TableCell colSpan={activityColumns.length}>
                   <Empty className="min-h-40">
                     <EmptyHeader>
-                      <EmptyTitle>{globalFilter ? "No matching activity" : "No activity in this period"}</EmptyTitle>
+                      <EmptyTitle>{globalFilter ? "没有匹配的动态" : "此时段内没有动态"}</EmptyTitle>
                       <EmptyDescription>
-                        {globalFilter
-                          ? "Try searching for another asset or activity."
-                          : "Choose a longer time range to see more activity."}
+                        {globalFilter ? "试试搜索其他资产或动态。" : "选择更长的时间范围以查看更多动态。"}
                       </EmptyDescription>
                     </EmptyHeader>
                   </Empty>
@@ -144,11 +142,11 @@ export function AccountActivityTable() {
       </CardContent>
       <CardFooter className="flex flex-wrap items-center justify-between gap-3 border-t bg-transparent py-3">
         <p className="text-muted-foreground text-sm" aria-live="polite">
-          Showing {firstRow}–{lastRow} of {activityCount} activities
+          显示第 {firstRow}–{lastRow} 项动态，共 {activityCount} 项
         </p>
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
-            <Label htmlFor="activity-page-size">Rows per page</Label>
+            <Label htmlFor="activity-page-size">每页行数</Label>
             <Select value={`${pagination.pageSize}`} onValueChange={(value) => table.setPageSize(Number(value))}>
               <SelectTrigger id="activity-page-size" size="sm" className="w-16">
                 <SelectValue />
@@ -164,10 +162,12 @@ export function AccountActivityTable() {
               </SelectContent>
             </Select>
           </div>
-          <Pagination className="mx-0 w-auto" aria-label="Account activity pagination">
+          <Pagination className="mx-0 w-auto" aria-label="账户动态分页">
             <PaginationContent>
               <PaginationItem>
                 <PaginationPrevious
+                  aria-label="前往上一页"
+                  text="上一页"
                   href="#crypto-activity"
                   size="sm"
                   aria-disabled={!table.getCanPreviousPage()}
@@ -184,7 +184,7 @@ export function AccountActivityTable() {
                   <PaginationLink
                     href="#crypto-activity"
                     size="icon-sm"
-                    aria-label={`Go to page ${pageIndex + 1}`}
+                    aria-label={`前往第 ${pageIndex + 1} 页`}
                     isActive={pagination.pageIndex === pageIndex}
                     onClick={(event) => {
                       event.preventDefault();
@@ -197,6 +197,8 @@ export function AccountActivityTable() {
               ))}
               <PaginationItem>
                 <PaginationNext
+                  aria-label="前往下一页"
+                  text="下一页"
                   href="#crypto-activity"
                   size="sm"
                   aria-disabled={!table.getCanNextPage()}

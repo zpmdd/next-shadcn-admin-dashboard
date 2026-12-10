@@ -6,9 +6,8 @@ import { Logistics } from "./_components/logistics";
 import "@/styles/flag-icons/flags.css";
 
 export const metadata: Metadata = {
-  title: "Open Source Logistics Dashboard with shadcn/ui",
-  description:
-    "Explore an open source logistics dashboard with shipment tracking, delivery status, route maps, cargo details, and transport information.",
+  title: "物流看板 · Studio Admin",
+  description: "查看运单进度、配送状态、路线图、货物明细和运输信息。",
   alternates: {
     canonical: "/dashboard/logistics",
   },

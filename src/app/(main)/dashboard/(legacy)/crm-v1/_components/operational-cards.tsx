@@ -18,7 +18,7 @@ export function OperationalCards() {
     <div className="grid grid-cols-1 gap-4 *:data-[slot=card]:shadow-xs sm:grid-cols-2 xl:grid-cols-3">
       <Card>
         <CardHeader>
-          <CardTitle>Sales Pipeline</CardTitle>
+          <CardTitle>销售管道</CardTitle>
         </CardHeader>
         <CardContent className="size-full">
           <ChartContainer config={salesPipelineChartConfig} className="size-full">
@@ -31,13 +31,13 @@ export function OperationalCards() {
           </ChartContainer>
         </CardContent>
         <CardFooter>
-          <p className="text-muted-foreground text-xs">Leads increased by 18.2% since last month.</p>
+          <p className="text-muted-foreground text-xs">线索数较上月增长 18.2%。</p>
         </CardFooter>
       </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle>Sales by Region</CardTitle>
+          <CardTitle>各地区销售额</CardTitle>
           <CardDescription className="font-medium tabular-nums">
             {formatCurrency(totalSales, { noDecimals: true })}
           </CardDescription>
@@ -72,16 +72,16 @@ export function OperationalCards() {
         </CardContent>
         <CardFooter>
           <div className="text-muted-foreground flex justify-between gap-1 text-xs">
-            <span>{regionSalesData.length} regions tracked</span>
+            <span>{regionSalesData.length} 个地区已跟踪</span>
             <span>•</span>
-            <span>{regionSalesData.filter((r) => r.isPositive).length} regions growing</span>
+            <span>{regionSalesData.filter((r) => r.isPositive).length} 个地区在增长</span>
           </div>
         </CardFooter>
       </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle>Action Items</CardTitle>
+          <CardTitle>待办事项</CardTitle>
         </CardHeader>
         <CardContent>
           <ul className="space-y-2.5">

@@ -7,7 +7,7 @@ import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } f
 
 import { exchangeAllocations, portfolioBalanceUsd } from "./data";
 
-const currencyFormatter = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+const currencyFormatter = new Intl.NumberFormat("zh-CN", { style: "currency", currency: "USD" });
 const chartConfig = Object.fromEntries(
   exchangeAllocations.map((exchange) => [exchange.key, { label: exchange.name, color: exchange.fill }]),
 ) satisfies ChartConfig;
@@ -16,13 +16,13 @@ export function ExchangeAllocation() {
   return (
     <Card size="sm" className="min-w-0">
       <CardHeader>
-        <CardTitle>Exchange allocation</CardTitle>
+        <CardTitle>交易所分布</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col justify-between gap-4">
         <ChartContainer
           config={chartConfig}
           className="mx-auto aspect-square h-48 w-full max-w-56"
-          aria-label="Portfolio share by exchange"
+          aria-label="各交易所的持仓占比"
         >
           <PieChart accessibilityLayer>
             <ChartTooltip
@@ -74,7 +74,7 @@ export function ExchangeAllocation() {
             />
           </PieChart>
         </ChartContainer>
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-3" aria-label="Exchange balances">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-3" aria-label="交易所余额">
           {exchangeAllocations.map((exchange) => (
             <li key={exchange.key} className="flex min-w-0 items-start gap-2">
               <span

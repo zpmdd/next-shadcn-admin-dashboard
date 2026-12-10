@@ -6,23 +6,23 @@ import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle }
 
 import { cryptoAssets, portfolioBalanceUsd } from "./data";
 
-const currencyFormatter = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
-const amountFormatter = new Intl.NumberFormat("en-US", { maximumFractionDigits: 8 });
+const currencyFormatter = new Intl.NumberFormat("zh-CN", { style: "currency", currency: "USD" });
+const amountFormatter = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 8 });
 const formattedTotalBalance = currencyFormatter.format(portfolioBalanceUsd);
 const [balanceWhole, balanceFraction] = formattedTotalBalance.split(".");
 
 export function PortfolioHoldings() {
   return (
-    <section aria-label="Portfolio holdings" className="min-w-0">
+    <section aria-label="投资组合持仓" className="min-w-0">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-12">
         <Card size="sm" className="min-w-0 gap-4 sm:col-span-2 xl:col-span-3 xl:row-span-2">
           <CardHeader>
-            <CardTitle className="leading-none group-data-[size=sm]/card:text-base">My portfolio</CardTitle>
-            <CardDescription>{cryptoAssets.length} assets</CardDescription>
+            <CardTitle className="leading-none group-data-[size=sm]/card:text-base">我的投资组合</CardTitle>
+            <CardDescription>{cryptoAssets.length} 项资产</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-1 flex-col justify-between gap-4">
             <div className="flex flex-col gap-2">
-              <p className="text-muted-foreground text-sm leading-none">Total balance</p>
+              <p className="text-muted-foreground text-sm leading-none">总余额</p>
               <p className="text-3xl leading-none tracking-tight tabular-nums">
                 <span className="sr-only">{formattedTotalBalance}</span>
                 <span aria-hidden="true">
@@ -34,15 +34,15 @@ export function PortfolioHoldings() {
             <div className="grid grid-cols-2 gap-2">
               <Button size="sm" type="button">
                 <ArrowDownToLine data-icon="inline-start" />
-                Deposit
+                充值
               </Button>
               <Button size="sm" variant="outline" type="button">
                 <ArrowUpFromLine data-icon="inline-start" />
-                Withdraw
+                提现
               </Button>
               <Button size="sm" variant="outline" asChild className="col-span-2">
                 <a href="#crypto-activity">
-                  View activity
+                  查看动态
                   <ArrowRight data-icon="inline-end" />
                 </a>
               </Button>

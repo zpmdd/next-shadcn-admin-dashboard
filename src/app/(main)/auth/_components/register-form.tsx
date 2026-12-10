@@ -11,17 +11,17 @@ import { Input } from "@/components/ui/input";
 
 const formSchema = z
   .object({
-    email: z.email({ message: "Please enter a valid email address." }),
-    password: z.string().min(6, { message: "Password must be at least 6 characters." }),
-    confirmPassword: z.string().min(6, { message: "Confirm Password must be at least 6 characters." }),
+    email: z.email({ message: "请输入有效的电子邮件地址。" }),
+    password: z.string().min(6, { message: "密码至少需要 6 个字符。" }),
+    confirmPassword: z.string().min(6, { message: "确认密码至少需要 6 个字符。" }),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: "Passwords do not match.",
+    message: "两次输入的密码不一致。",
     path: ["confirmPassword"],
   });
 
 function onSubmit(data: z.infer<typeof formSchema>) {
-  toast("You submitted the following values", {
+  toast("你已提交以下信息", {
     description: (
       <pre className="mt-2 w-[320px] rounded-md bg-neutral-950 p-4">
         <code className="text-white">{JSON.stringify(data, null, 2)}</code>
@@ -48,7 +48,7 @@ export function RegisterForm() {
           name="email"
           render={({ field, fieldState }) => (
             <Field className="gap-1.5" data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="register-email">Email Address</FieldLabel>
+              <FieldLabel htmlFor="register-email">电子邮件地址</FieldLabel>
               <Input
                 {...field}
                 id="register-email"
@@ -66,7 +66,7 @@ export function RegisterForm() {
           name="password"
           render={({ field, fieldState }) => (
             <Field className="gap-1.5" data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="register-password">Password</FieldLabel>
+              <FieldLabel htmlFor="register-password">密码</FieldLabel>
               <Input
                 {...field}
                 id="register-password"
@@ -84,7 +84,7 @@ export function RegisterForm() {
           name="confirmPassword"
           render={({ field, fieldState }) => (
             <Field className="gap-1.5" data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="register-confirm-password">Confirm Password</FieldLabel>
+              <FieldLabel htmlFor="register-confirm-password">确认密码</FieldLabel>
               <Input
                 {...field}
                 id="register-confirm-password"
@@ -99,7 +99,7 @@ export function RegisterForm() {
         />
       </FieldGroup>
       <Button className="w-full" type="submit">
-        Register
+        注册
       </Button>
     </form>
   );

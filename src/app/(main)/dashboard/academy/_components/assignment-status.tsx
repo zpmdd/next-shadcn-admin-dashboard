@@ -35,17 +35,17 @@ function OverdueLegendIcon() {
 
 const chartConfig = {
   submitted: {
-    label: "Submitted",
+    label: "已提交",
     color: "var(--chart-3)",
     icon: SubmittedLegendIcon,
   },
   pending: {
-    label: "Pending",
+    label: "待处理",
     color: "var(--chart-2)",
     icon: PendingLegendIcon,
   },
   overdue: {
-    label: "Overdue",
+    label: "已逾期",
     color: "var(--destructive)",
     icon: OverdueLegendIcon,
   },
@@ -65,9 +65,9 @@ export function AssignmentStatus() {
   return (
     <Card className="h-full">
       <CardHeader>
-        <CardTitle className="text-sm">Assignment Status</CardTitle>
+        <CardTitle className="text-sm">作业状态</CardTitle>
         <CardAction className="text-muted-foreground flex items-center gap-1 text-xs">
-          View Report <ArrowRight className="size-4" />
+          查看报告 <ArrowRight className="size-4" />
         </CardAction>
       </CardHeader>
       <CardContent>

@@ -136,57 +136,57 @@ export function Kanban({ initialBoard }: KanbanProps) {
         <TabsList className="w-full *:data-[slot=tabs-trigger]:flex-1 sm:w-fit sm:*:data-[slot=tabs-trigger]:flex-none">
           <TabsTrigger value="board" className="gap-2">
             <KanbanIcon />
-            Board
+            看板
           </TabsTrigger>
           <TabsTrigger value="list" className="gap-2">
             <List />
-            List
+            列表
           </TabsTrigger>
           <TabsTrigger value="table" className="gap-2">
             <Table2 />
-            Table
+            表格
           </TabsTrigger>
         </TabsList>
 
         <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center 2xl:justify-end">
           <InputGroup className="min-w-0 sm:w-64 2xl:w-48">
-            <InputGroupInput type="text" aria-label="Search tasks" placeholder="Search tasks" />
+            <InputGroupInput type="text" aria-label="搜索任务" placeholder="搜索任务" />
             <InputGroupAddon>
               <Search />
             </InputGroupAddon>
           </InputGroup>
           <Button variant="outline" className="w-full sm:w-auto">
             <SlidersHorizontal data-icon="inline-start" />
-            Filter
+            筛选
           </Button>
           <Button variant="outline" className="w-full sm:w-auto">
             <ArrowUpDown data-icon="inline-start" />
-            Sort
+            排序
           </Button>
           <ButtonGroup className="w-full sm:w-fit">
             <Button className="flex-1 sm:flex-none">
               <Plus data-icon="inline-start" />
-              Add task
+              添加任务
             </Button>
             <ButtonGroupSeparator />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button aria-label="Open add task menu">
+                <Button aria-label="打开添加任务菜单">
                   <ChevronDown />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48">
                 <DropdownMenuItem>
                   <Upload />
-                  Import CSV
+                  导入 CSV
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <LayoutTemplate />
-                  Add from template
+                  从模板添加
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <Bot />
-                  Create automation
+                  创建自动化
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>

@@ -33,7 +33,7 @@ export function MailComponent({ mails, defaultLayout = [...DEFAULT_MAIL_LAYOUT] 
 
   if (!isMounted) {
     return (
-      <div className="text-muted-foreground flex size-full items-center justify-center text-sm">Loading mail...</div>
+      <div className="text-muted-foreground flex size-full items-center justify-center text-sm">正在加载邮件…</div>
     );
   }
 
@@ -55,8 +55,8 @@ function MailMobileLayout({ mails }: Pick<MailProps, "mails">) {
 
       <Drawer open={isMailOpen} onOpenChange={setIsMailOpen}>
         <DrawerContent>
-          <DrawerTitle className="sr-only">Mail message</DrawerTitle>
-          <DrawerDescription className="sr-only">Read the selected email message</DrawerDescription>
+          <DrawerTitle className="sr-only">邮件</DrawerTitle>
+          <DrawerDescription className="sr-only">阅读所选邮件</DrawerDescription>
           <MailView mail={selectedMail} onClose={() => setIsMailOpen(false)} />
         </DrawerContent>
       </Drawer>

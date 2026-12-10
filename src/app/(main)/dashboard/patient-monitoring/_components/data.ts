@@ -57,7 +57,7 @@ export const patients = [
     nibp: "122/76",
     recentEvents: [
       { label: "NIBP 122/76", time: "01:24" },
-      { label: "Lead II selected", time: "00:51" },
+      { label: "已选择 II 导联", time: "00:51" },
     ],
     respirationRate: 16,
     sex: "M",
@@ -82,7 +82,7 @@ export const patients = [
     name: "Olivia Rhye",
     nibp: "118/70",
     recentEvents: [
-      { label: "Rhythm strip saved", time: "01:09" },
+      { label: "心律记录已保存", time: "01:09" },
       { label: "NIBP 118/70", time: "00:43" },
     ],
     respirationRate: 17,
@@ -108,7 +108,7 @@ export const patients = [
     name: "Nico Arendt",
     nibp: "128/77",
     recentEvents: [
-      { label: "12-lead ECG complete", time: "01:15" },
+      { label: "12 导联心电图已完成", time: "01:15" },
       { label: "NIBP 128/77", time: "00:47" },
     ],
     respirationRate: 18,
@@ -138,7 +138,7 @@ export const patients = [
     recentEvents: [
       { label: "HR > 100", time: "01:26" },
       { label: "NIBP 118/74", time: "01:18" },
-      { label: "SpO₂ probe checked", time: "00:48" },
+      { label: "已检查血氧探头", time: "00:48" },
     ],
     respirationRate: 20,
     sex: "M",
@@ -164,7 +164,7 @@ export const patients = [
     nibp: "110/70",
     recentEvents: [
       { label: "NIBP 110/70", time: "01:02" },
-      { label: "Pacing off", time: "00:36" },
+      { label: "起搏已关闭", time: "00:36" },
     ],
     respirationRate: 15,
     sex: "F",
@@ -189,7 +189,7 @@ export const patients = [
     name: "Noah Pierre",
     nibp: "124/72",
     recentEvents: [
-      { label: "ST review complete", time: "01:11" },
+      { label: "ST 段检查完成", time: "01:11" },
       { label: "NIBP 124/72", time: "00:40" },
     ],
     respirationRate: 19,
@@ -216,7 +216,7 @@ export const patients = [
     nibp: "116/68",
     recentEvents: [
       { label: "NIBP 116/68", time: "01:21" },
-      { label: "Fluid balance updated", time: "00:57" },
+      { label: "出入量已更新", time: "00:57" },
     ],
     respirationRate: 17,
     sex: "F",
@@ -241,7 +241,7 @@ export const patients = [
     name: "Steven Tey",
     nibp: "120/72",
     recentEvents: [
-      { label: "Access site checked", time: "01:16" },
+      { label: "已检查通路部位", time: "01:16" },
       { label: "NIBP 120/72", time: "00:49" },
     ],
     respirationRate: 18,
@@ -267,7 +267,7 @@ export const patients = [
     name: "Mia Romberg",
     nibp: "119/71",
     recentEvents: [
-      { label: "Pacing capture verified", time: "01:19" },
+      { label: "已验证起搏夺获", time: "01:19" },
       { label: "NIBP 119/71", time: "00:45" },
     ],
     respirationRate: 16,
@@ -293,7 +293,7 @@ export const patients = [
     name: "Alec Whitten",
     nibp: "126/74",
     recentEvents: [
-      { label: "Cardiac enzymes reviewed", time: "01:13" },
+      { label: "已查看心肌酶结果", time: "01:13" },
       { label: "NIBP 126/74", time: "00:41" },
     ],
     respirationRate: 18,

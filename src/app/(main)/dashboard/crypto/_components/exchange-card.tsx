@@ -14,8 +14,8 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 
 import { type CryptoAsset, cryptoAssets, exchangeFeePercent } from "./data";
 
-const amountFormatter = new Intl.NumberFormat("en-US", { maximumFractionDigits: 8 });
-const usdFormatter = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+const amountFormatter = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 8 });
+const usdFormatter = new Intl.NumberFormat("zh-CN", { style: "currency", currency: "USD" });
 
 function ExchangeAssetSelect({
   asset,
@@ -85,7 +85,7 @@ function ExchangeAmountField({
         <ExchangeAssetSelect
           asset={asset}
           excludedSymbol={excludedSymbol}
-          label={`${label} asset`}
+          label={`${label} 资产`}
           onChange={onAssetChange}
         />
       </div>
@@ -109,7 +109,7 @@ function ExchangeAmountField({
           </FieldError>
         ) : (
           <span className="text-muted-foreground text-xs tabular-nums">
-            Balance: {amountFormatter.format(asset.amount)} {asset.symbol}
+            余额： {amountFormatter.format(asset.amount)} {asset.symbol}
           </span>
         )}
         {children}
@@ -144,13 +144,13 @@ export function ExchangeCard() {
   return (
     <Card size="sm" className="min-w-0">
       <CardHeader>
-        <CardTitle>Exchange</CardTitle>
+        <CardTitle>交易所</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
         <FieldGroup className="gap-2">
           <ExchangeAmountField
             id="exchange-pay"
-            label="You pay"
+            label="支付"
             asset={payAsset}
             excludedSymbol={receiveSymbol}
             value={amount}
@@ -168,7 +168,7 @@ export function ExchangeCard() {
                 50%
               </Button>
               <Button type="button" variant="secondary" size="xs" onClick={() => setAmount(String(payAsset.amount))}>
-                Max
+                最大值
               </Button>
             </div>
           </ExchangeAmountField>
@@ -178,7 +178,7 @@ export function ExchangeCard() {
               size="icon-xs"
               variant="outline"
               className="bg-card ring-card ring-4"
-              aria-label="Swap exchange assets"
+              aria-label="兑换交易所资产"
               onClick={swapAssets}
             >
               <ArrowDownUp />
@@ -186,7 +186,7 @@ export function ExchangeCard() {
           </div>
           <ExchangeAmountField
             id="exchange-receive"
-            label="You receive"
+            label="收到"
             asset={receiveAsset}
             excludedSymbol={paySymbol}
             value={amountFormatter.format(receiveAmount)}
@@ -195,13 +195,13 @@ export function ExchangeCard() {
         </FieldGroup>
         <dl className="flex flex-col gap-2 text-xs">
           <div className="flex justify-between gap-3">
-            <dt className="text-muted-foreground">Rate</dt>
+            <dt className="text-muted-foreground">汇率</dt>
             <dd className="text-right tabular-nums">
               1 {paySymbol} = {amountFormatter.format(rate)} {receiveSymbol}
             </dd>
           </div>
           <div className="flex justify-between gap-3">
-            <dt className="text-muted-foreground">Estimated fee ({exchangeFeePercent}%)</dt>
+            <dt className="text-muted-foreground">预计费用（{exchangeFeePercent}%)</dt>
             <dd className="tabular-nums">{usdFormatter.format(feeUsd)}</dd>
           </div>
         </dl>

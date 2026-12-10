@@ -80,7 +80,7 @@ export function KanbanTable({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col *:data-[slot=table-container]:min-h-0 *:data-[slot=table-container]:flex-1 *:data-[slot=table-container]:overflow-auto">
-      <Table aria-label="Kanban tasks" className="min-w-280 table-fixed border-separate border-spacing-0">
+      <Table aria-label="看板任务" className="min-w-280 table-fixed border-separate border-spacing-0">
         <TableHeader className="bg-background sticky top-0 z-10">
           {table.getHeaderGroups().map((group) => (
             <TableRow key={group.id} className="hover:bg-transparent">
@@ -118,8 +118,8 @@ export function KanbanTable({
               <TableCell colSpan={tableColumns.length}>
                 <Empty>
                   <EmptyHeader>
-                    <EmptyTitle>No tasks yet</EmptyTitle>
-                    <EmptyDescription>Tasks from your board appear here.</EmptyDescription>
+                    <EmptyTitle>还没有任务</EmptyTitle>
+                    <EmptyDescription>你的看板任务将在这里显示。</EmptyDescription>
                   </EmptyHeader>
                 </Empty>
               </TableCell>
@@ -131,10 +131,10 @@ export function KanbanTable({
         <div className="flex flex-wrap items-center gap-4">
           <span className="tabular-nums" aria-live="polite">
             {data.length ? pageIndex * pageSize + 1 : 0}–{Math.min((pageIndex + 1) * pageSize, data.length)} of{" "}
-            {data.length} tasks
+            {data.length} 项任务
           </span>
           <div className="flex items-center gap-2">
-            <label htmlFor="kanban-page-size">Rows per page</label>
+            <label htmlFor="kanban-page-size">每页行数</label>
             <Select
               value={String(pageSize)}
               onValueChange={(value) => {
@@ -159,12 +159,12 @@ export function KanbanTable({
         </div>
         <div className="flex items-center gap-2">
           <span className="mr-2 text-xs tabular-nums">
-            Page {pageIndex + 1} of {pageCount}
+            第 {pageIndex + 1} 页，共 {pageCount} 页
           </span>
           <Button
             variant="outline"
             size="icon-sm"
-            aria-label="Previous page"
+            aria-label="上一页"
             disabled={!table.getCanPreviousPage()}
             onClick={() => table.previousPage()}
           >
@@ -173,7 +173,7 @@ export function KanbanTable({
           <Button
             variant="outline"
             size="icon-sm"
-            aria-label="Next page"
+            aria-label="下一页"
             disabled={!table.getCanNextPage()}
             onClick={() => table.nextPage()}
           >

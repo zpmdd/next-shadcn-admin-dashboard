@@ -2,7 +2,7 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import { Subscribe } from "@tanstack/react-table";
 import { cn } from "cn";
-import { parse } from "date-fns";
+import { format, parse } from "date-fns";
 import { Check, Clock, MoreHorizontal, X } from "lucide-react";
 
 import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount } from "@/components/ui/avatar";
@@ -17,6 +17,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { DataTableFeatures } from "@/lib/data-table-features";
+import { displayLabel } from "@/lib/display-labels";
 import { getInitials } from "@/lib/utils";
 
 import { statusMeta, type UserRow } from "./data";
@@ -24,8 +25,8 @@ import { statusMeta, type UserRow } from "./data";
 function RoleCell({ role, team }: { role: string; team: string }) {
   return (
     <div className="grid gap-0.5">
-      <span className="whitespace-nowrap">{role}</span>
-      <span className="text-muted-foreground text-xs">{team}</span>
+      <span className="whitespace-nowrap">{displayLabel(role)}</span>
+      <span className="text-muted-foreground text-xs">{displayLabel(team)}</span>
     </div>
   );
 }
@@ -36,7 +37,7 @@ function StatusBadge({ status }: { status: UserRow["status"] }) {
   return (
     <Badge className={cn("gap-1.5 border px-2 py-1 font-medium", meta.badgeClass)} variant="outline">
       <span className={cn("size-1.5 rounded-full", meta.dotClass)} />
-      {status}
+      {displayLabel(status)}
     </Badge>
   );
 }
@@ -130,7 +131,7 @@ export const usersColumns: ColumnDef<DataTableFeatures, UserRow>[] = [
         >
           {(checked) => (
             <Checkbox
-              aria-label="Select all users"
+              aria-label="选择所有用户"
               checked={checked}
               onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
             />
@@ -143,7 +144,7 @@ export const usersColumns: ColumnDef<DataTableFeatures, UserRow>[] = [
         <Subscribe source={row.table.atoms.rowSelection} selector={(selection) => Boolean(selection?.[row.id])}>
           {(checked) => (
             <Checkbox
-              aria-label={`Select ${row.original.name}`}
+              aria-label={`选择 ${row.original.name}`}
               checked={checked}
               onCheckedChange={(value) => row.toggleSelected(!!value)}
             />
@@ -162,7 +163,7 @@ export const usersColumns: ColumnDef<DataTableFeatures, UserRow>[] = [
   },
   {
     accessorKey: "name",
-    header: "User",
+    header: "用户",
     cell: ({ row }) => (
       <div className="flex items-center gap-3">
         <AvatarCell name={row.original.name} lastActive={row.original.lastActive} />
@@ -175,43 +176,47 @@ export const usersColumns: ColumnDef<DataTableFeatures, UserRow>[] = [
   },
   {
     accessorKey: "role",
-    header: "Role / Team",
+    header: "角色 / 团队",
     filterFn: "equalsString",
     cell: ({ row }) => <RoleCell role={row.original.role} team={row.original.team} />,
   },
   {
     accessorKey: "team",
-    header: "Team",
+    header: "团队",
     filterFn: "equalsString",
-    cell: ({ row }) => <div className="text-sm">{row.original.team}</div>,
+    cell: ({ row }) => <div className="text-sm">{displayLabel(row.original.team)}</div>,
   },
   {
     accessorKey: "workspace",
-    header: "Workspace",
+    header: "工作区",
     filterFn: "arrIncludes",
     cell: ({ row }) => <WorkspaceCell workspaces={row.original.workspace} />,
   },
   {
     accessorKey: "status",
-    header: "Status",
+    header: "状态",
     filterFn: "equalsString",
     cell: ({ row }) => <StatusBadge status={row.original.status} />,
   },
   {
     id: "joinedDate",
     accessorFn: (row) => parse(row.joinedDate, "dd MMM yyyy, h:mm a", new Date()).getTime(),
-    header: "Joined date",
-    cell: ({ row }) => <div className="text-foreground text-sm">{row.original.joinedDate}</div>,
+    header: "注册日期",
+    cell: ({ row }) => (
+      <div className="text-foreground text-sm">
+        {format(parse(row.original.joinedDate, "dd MMM yyyy, h:mm a", new Date()), "yyyy年M月d日 HH:mm")}
+      </div>
+    ),
   },
   {
     id: "actions",
-    header: () => <div className="text-right">Actions</div>,
+    header: () => <div className="text-right">操作</div>,
     cell: ({ row }) => (
       <div className="text-right">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
-              aria-label={`Open actions for ${row.original.name}`}
+              aria-label={`打开 ${row.original.name} 的操作菜单`}
               className="text-muted-foreground hover:bg-muted/50 size-8 rounded-md"
               size="icon-sm"
               variant="ghost"
@@ -220,12 +225,12 @@ export const usersColumns: ColumnDef<DataTableFeatures, UserRow>[] = [
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem>View profile</DropdownMenuItem>
-            <DropdownMenuItem>Edit user</DropdownMenuItem>
-            <DropdownMenuItem>Manage team</DropdownMenuItem>
-            <DropdownMenuItem>Resend invite</DropdownMenuItem>
+            <DropdownMenuItem>查看资料</DropdownMenuItem>
+            <DropdownMenuItem>编辑用户</DropdownMenuItem>
+            <DropdownMenuItem>管理团队</DropdownMenuItem>
+            <DropdownMenuItem>重新发送邀请</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem variant="destructive">Deactivate user</DropdownMenuItem>
+            <DropdownMenuItem variant="destructive">停用用户</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

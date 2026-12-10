@@ -15,22 +15,22 @@ import {
 import { genderByAgeGroup } from "./data";
 
 const chartConfig = {
-  male: { label: "Male", theme: { light: "var(--color-blue-500)", dark: "var(--color-blue-600)" } },
-  female: { label: "Female", theme: { light: "var(--color-slate-500)", dark: "var(--color-slate-400)" } },
+  male: { label: "男", theme: { light: "var(--color-blue-500)", dark: "var(--color-blue-600)" } },
+  female: { label: "女", theme: { light: "var(--color-slate-500)", dark: "var(--color-slate-400)" } },
 } satisfies ChartConfig;
 
 export function GenderDistribution() {
   return (
     <Card className="min-w-0 gap-2">
       <CardHeader>
-        <CardTitle>Gender by age group</CardTitle>
+        <CardTitle>各年龄组性别分布</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col">
         <div className="relative min-h-72 flex-1">
           <ChartContainer
             config={chartConfig}
             className="absolute inset-0 aspect-auto h-full w-full"
-            aria-label="Employee gender distribution by age group"
+            aria-label="按年龄组查看员工性别分布"
           >
             <AreaChart accessibilityLayer data={genderByAgeGroup} margin={{ top: 8, right: 0, left: 0, bottom: 0 }}>
               <CartesianGrid vertical={false} strokeDasharray="3 3" />

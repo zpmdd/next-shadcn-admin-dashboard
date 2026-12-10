@@ -4,7 +4,7 @@ import { kpiMetrics } from "./data";
 
 export function KpiCards() {
   return (
-    <section aria-label="HR summary" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+    <section aria-label="人力概况" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
       {kpiMetrics.map(({ label, value, icon: Icon, change, comparison }) => (
         <Card key={label} size="sm" className="bg-muted/50 gap-3 pb-1 shadow-xs">
           <CardHeader className="flex items-center gap-2">

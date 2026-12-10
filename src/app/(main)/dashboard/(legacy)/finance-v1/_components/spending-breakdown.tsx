@@ -6,37 +6,37 @@ import { formatCurrency } from "@/lib/utils";
 const expenses = [
   {
     key: "housing",
-    label: "Housing",
+    label: "住房",
     amount: 1650,
   },
   {
     key: "utilities",
-    label: "Utilities",
+    label: "公用事业费用",
     amount: 420,
   },
   {
     key: "groceries",
-    label: "Groceries",
+    label: "日常食品",
     amount: 560,
   },
   {
     key: "transportation",
-    label: "Transport",
+    label: "交通",
     amount: 740,
   },
   {
     key: "subscriptions",
-    label: "Subscriptions",
+    label: "订阅",
     amount: 260,
   },
   {
     key: "healthcare",
-    label: "Healthcare",
+    label: "医疗",
     amount: 390,
   },
   {
     key: "other",
-    label: "Other",
+    label: "其他",
     amount: 980,
   },
 ];
@@ -46,8 +46,8 @@ export function SpendingBreakdown() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Spending Breakdown</CardTitle>
-        <CardDescription>Expense distribution by category.</CardDescription>
+        <CardTitle>支出明细</CardTitle>
+        <CardDescription>按类别查看支出分布。</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="space-y-1">

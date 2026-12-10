@@ -19,7 +19,7 @@ export function PatientCard({ active, acknowledged, onSelect, patient }: Patient
 
   return (
     <button
-      aria-label={`Open ${patient.bed}, ${patient.name}`}
+      aria-label={`打开 ${patient.bed} 床患者 ${patient.name}`}
       aria-pressed={active}
       className={cn(
         "bg-card text-card-foreground flex min-h-36 min-w-0 flex-col p-2 text-left",
@@ -39,7 +39,7 @@ export function PatientCard({ active, acknowledged, onSelect, patient }: Patient
             className="h-auto shrink-0 rounded-none border-amber-500 text-[10px] text-amber-700 dark:border-amber-400 dark:text-amber-300"
             variant="outline"
           >
-            HR HIGH {patient.heartRate}
+            心率过高 {patient.heartRate}
           </Badge>
         )}
       </div>
@@ -50,7 +50,7 @@ export function PatientCard({ active, acknowledged, onSelect, patient }: Patient
 
       <dl className="divide-border mt-auto grid grid-cols-2 divide-x tabular-nums">
         <div className="pr-2">
-          <dt className="text-xs text-lime-500 dark:text-lime-400">HR</dt>
+          <dt className="text-xs text-lime-500 dark:text-lime-400">人力资源</dt>
           <dd
             className={cn(
               "text-right text-3xl leading-none font-medium text-lime-500 dark:text-lime-400",

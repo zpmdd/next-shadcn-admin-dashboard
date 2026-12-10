@@ -28,12 +28,12 @@ export function FileListView({ files }: FileListViewProps) {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead className="pl-0">Name</TableHead>
-          <TableHead className="hidden md:table-cell">Owner</TableHead>
-          <TableHead className="hidden lg:table-cell">Modified</TableHead>
-          <TableHead className="hidden sm:table-cell">Size</TableHead>
+          <TableHead className="pl-0">名称</TableHead>
+          <TableHead className="hidden md:table-cell">所有者</TableHead>
+          <TableHead className="hidden lg:table-cell">修改时间</TableHead>
+          <TableHead className="hidden sm:table-cell">大小</TableHead>
           <TableHead className="w-20">
-            <span className="sr-only">Actions</span>
+            <span className="sr-only">操作</span>
           </TableHead>
         </TableRow>
       </TableHeader>
@@ -51,7 +51,7 @@ export function FileListView({ files }: FileListViewProps) {
                   </Button>
                   {file.shared && (
                     <Badge variant="outline" className="hidden xl:inline-flex">
-                      Shared
+                      已共享
                     </Badge>
                   )}
                 </div>
@@ -71,7 +71,7 @@ export function FileListView({ files }: FileListViewProps) {
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                    aria-label={file.starred ? `Unstar ${file.name}` : `Star ${file.name}`}
+                    aria-label={file.starred ? `取消收藏 ${file.name}` : `收藏 ${file.name}`}
                     onClick={() => toggleStar(file.id)}
                   >
                     <Star className={cn(file.starred && "fill-current")} />

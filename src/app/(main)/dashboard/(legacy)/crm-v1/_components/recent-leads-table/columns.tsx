@@ -15,6 +15,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { DataTableFeatures } from "@/lib/data-table-features";
+import { displayLabel } from "@/lib/display-labels";
 
 import type { RecentLeadRow } from "./schema";
 
@@ -34,7 +35,7 @@ export const recentLeadsColumns: ColumnDef<DataTableFeatures, RecentLeadRow>[] =
             <Checkbox
               checked={checked}
               onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-              aria-label="Select all"
+              aria-label="全选"
             />
           )}
         </Subscribe>
@@ -47,7 +48,7 @@ export const recentLeadsColumns: ColumnDef<DataTableFeatures, RecentLeadRow>[] =
             <Checkbox
               checked={checked}
               onCheckedChange={(value) => row.toggleSelected(!!value)}
-              aria-label="Select row"
+              aria-label="选择此行"
             />
           )}
         </Subscribe>
@@ -57,34 +58,34 @@ export const recentLeadsColumns: ColumnDef<DataTableFeatures, RecentLeadRow>[] =
   },
   {
     accessorKey: "id",
-    header: "Ref",
+    header: "参考编号",
     cell: ({ row }) => <span className="tabular-nums">{row.original.id}</span>,
     enableHiding: false,
   },
   {
     accessorKey: "name",
-    header: "Name",
+    header: "名称",
     cell: ({ row }) => row.original.name,
     enableHiding: false,
   },
   {
     accessorKey: "company",
-    header: "Company",
+    header: "公司",
     cell: ({ row }) => row.original.company,
   },
   {
     accessorKey: "status",
-    header: "Status",
-    cell: ({ row }) => <Badge variant="secondary">{row.original.status}</Badge>,
+    header: "状态",
+    cell: ({ row }) => <Badge variant="secondary">{displayLabel(row.original.status)}</Badge>,
   },
   {
     accessorKey: "source",
-    header: "Source",
-    cell: ({ row }) => <Badge variant="outline">{row.original.source}</Badge>,
+    header: "来源",
+    cell: ({ row }) => <Badge variant="outline">{displayLabel(row.original.source)}</Badge>,
   },
   {
     accessorKey: "lastActivity",
-    header: "Last Activity",
+    header: "最近动态",
     cell: ({ row }) => <span className="text-muted-foreground tabular-nums">{row.original.lastActivity}</span>,
   },
   {
@@ -94,18 +95,18 @@ export const recentLeadsColumns: ColumnDef<DataTableFeatures, RecentLeadRow>[] =
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" size="icon" className="text-muted-foreground flex size-8">
             <EllipsisVertical />
-            <span className="sr-only">Open menu</span>
+            <span className="sr-only">打开菜单</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-32">
           <DropdownMenuGroup>
-            <DropdownMenuItem>View</DropdownMenuItem>
-            <DropdownMenuItem>Assign</DropdownMenuItem>
-            <DropdownMenuItem>Archive</DropdownMenuItem>
+            <DropdownMenuItem>视图</DropdownMenuItem>
+            <DropdownMenuItem>分配</DropdownMenuItem>
+            <DropdownMenuItem>压缩文件</DropdownMenuItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
-            <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
+            <DropdownMenuItem variant="destructive">删除</DropdownMenuItem>
           </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>

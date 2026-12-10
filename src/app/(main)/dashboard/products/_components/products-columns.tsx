@@ -15,6 +15,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { DataTableFeatures } from "@/lib/data-table-features";
+import { displayLabel } from "@/lib/display-labels";
 
 import { currency, number, type Product, type ProductStatus } from "./data";
 
@@ -46,7 +47,7 @@ export function createProductsColumns(
           {({ checked, disabled }) => (
             <Checkbox
               className="mx-auto"
-              aria-label="Select all products on this page"
+              aria-label="选择本页所有商品"
               checked={checked}
               disabled={disabled}
               onCheckedChange={(value) => table.toggleAllPageRowsSelected(value === true)}
@@ -59,7 +60,7 @@ export function createProductsColumns(
           {(checked) => (
             <Checkbox
               className="mx-auto"
-              aria-label={`Select ${row.original.name}`}
+              aria-label={`选择 ${row.original.name}`}
               checked={checked}
               onCheckedChange={(value) => row.toggleSelected(value === true)}
             />
@@ -71,13 +72,13 @@ export function createProductsColumns(
     },
     {
       id: "search",
-      accessorFn: (product) => `${product.name} ${product.sku} ${product.category}`,
+      accessorFn: (product) => `${product.name} ${product.sku} ${product.category} ${displayLabel(product.category)}`,
       filterFn: "includesString",
       enableSorting: false,
     },
     {
       accessorKey: "name",
-      header: "Product",
+      header: "商品",
       cell: ({ row }) => (
         <button
           type="button"
@@ -93,20 +94,20 @@ export function createProductsColumns(
       header: "SKU",
       cell: ({ row }) => <span className="text-muted-foreground font-mono text-xs">{row.original.sku}</span>,
     },
-    { accessorKey: "category", header: "Category", filterFn: "equalsString" },
+    { accessorKey: "category", header: "分类", filterFn: "equalsString" },
     {
       accessorKey: "status",
-      header: "Status",
+      header: "状态",
       filterFn: "equalsString",
       cell: ({ row }) => (
         <Badge variant="secondary" className={cn("rounded-md", statusColors[row.original.status])}>
-          {row.original.status}
+          {displayLabel(row.original.status)}
         </Badge>
       ),
     },
     {
       accessorKey: "stock",
-      header: "Inventory",
+      header: "库存",
       cell: ({ row }) => (
         <Badge
           variant="secondary"
@@ -120,7 +121,7 @@ export function createProductsColumns(
           {row.original.stock === 0 && "Out of stock"}
           {row.original.stock > 0 && (
             <>
-              {number.format(row.original.stock)} in stock
+              {number.format(row.original.stock)} 件有货
               {row.original.stock <= 10 && " · Low stock"}
             </>
           )}
@@ -129,12 +130,12 @@ export function createProductsColumns(
     },
     {
       accessorKey: "price",
-      header: "Price",
+      header: "价格",
       cell: ({ row }) => <span className="tabular-nums">{currency.format(row.original.price)}</span>,
     },
     {
       accessorKey: "sold",
-      header: "Units sold",
+      header: "销量",
       cell: ({ row }) => <span className="tabular-nums">{number.format(row.original.sold)}</span>,
     },
     {
@@ -142,14 +143,14 @@ export function createProductsColumns(
       size: 56,
       minSize: 56,
       maxSize: 56,
-      header: () => <span className="sr-only">Actions</span>,
+      header: () => <span className="sr-only">操作</span>,
       enableSorting: false,
       enableHiding: false,
       cell: ({ row }) => (
         <div className="flex justify-center">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon-sm" aria-label={`Actions for ${row.original.name}`}>
+              <Button variant="ghost" size="icon-sm" aria-label={`${row.original.name} 的操作`}>
                 <MoreHorizontal />
               </Button>
             </DropdownMenuTrigger>
@@ -157,7 +158,7 @@ export function createProductsColumns(
               <DropdownMenuGroup>
                 <DropdownMenuItem onSelect={() => onEdit(row.original)}>
                   <Pencil />
-                  Edit product
+                  编辑商品
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onSelect={() => {
@@ -167,7 +168,7 @@ export function createProductsColumns(
                   }}
                 >
                   <Copy />
-                  Duplicate
+                  复制
                 </DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuContent>

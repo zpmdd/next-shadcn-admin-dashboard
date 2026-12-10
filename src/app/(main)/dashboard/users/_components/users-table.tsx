@@ -74,7 +74,7 @@ export function UsersTable({ table }: { table: ReactTable<DataTableFeatures, Use
             ) : (
               <TableRow>
                 <TableCell colSpan={table.getVisibleLeafColumns().length} className="h-24 text-center">
-                  No results.
+                  未找到结果。
                 </TableCell>
               </TableRow>
             )}
@@ -87,7 +87,7 @@ export function UsersTable({ table }: { table: ReactTable<DataTableFeatures, Use
       <div className="flex items-center justify-between px-4">
         <div className="text-muted-foreground flex items-center gap-4 text-sm">
           <div className="flex items-center gap-2">
-            <span>Rows per page</span>
+            <span>每页行数</span>
             <Select
               value={`${table.state.pagination.pageSize}`}
               onValueChange={(value) => table.setPageSize(Number(value))}
@@ -107,14 +107,15 @@ export function UsersTable({ table }: { table: ReactTable<DataTableFeatures, Use
             </Select>
           </div>
           <span>
-            Page {currentPage} of {pageCount}
+            第 {currentPage} 页，共 {pageCount} 页
           </span>
         </div>
 
-        <Pagination className="mx-0 w-auto justify-start md:justify-end">
+        <Pagination aria-label="分页" className="mx-0 w-auto justify-start md:justify-end">
           <PaginationContent>
             <PaginationItem>
               <PaginationPrevious
+                aria-label="前往上一页"
                 href="#"
                 text=""
                 className={!table.getCanPreviousPage() ? "pointer-events-none opacity-50" : undefined}
@@ -150,6 +151,7 @@ export function UsersTable({ table }: { table: ReactTable<DataTableFeatures, Use
             ) : null}
             <PaginationItem>
               <PaginationNext
+                aria-label="前往下一页"
                 href="#"
                 text=""
                 className={!table.getCanNextPage() ? "pointer-events-none opacity-50" : undefined}

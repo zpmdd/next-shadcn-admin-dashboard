@@ -41,10 +41,10 @@ import { DraggableProposalSectionsRow, proposalSectionsColumns } from "./columns
 import type { ProposalSectionsRow } from "./schema";
 
 const VIEW_OPTIONS = [
-  { value: "outline", label: "Outline" },
-  { value: "past-performance", label: "Past Performance" },
-  { value: "key-personnel", label: "Key Personnel" },
-  { value: "focus-documents", label: "Focus Documents" },
+  { value: "outline", label: "大纲" },
+  { value: "past-performance", label: "历史表现" },
+  { value: "key-personnel", label: "关键人员" },
+  { value: "focus-documents", label: "重点文档" },
 ] as const;
 
 type ViewOption = (typeof VIEW_OPTIONS)[number]["value"];
@@ -113,11 +113,11 @@ export function ProposalSectionsTable({ data: initialData }: { data: ProposalSec
     >
       <div className="flex items-center justify-between">
         <Label htmlFor="view-selector" className="sr-only">
-          View
+          视图
         </Label>
         <Select value={activeView} onValueChange={(value) => setActiveView(value as ViewOption)}>
           <SelectTrigger className="flex w-fit @4xl/main:hidden" size="sm" id="view-selector">
-            <SelectValue placeholder="Select a view" />
+            <SelectValue placeholder="选择视图" />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
@@ -130,26 +130,26 @@ export function ProposalSectionsTable({ data: initialData }: { data: ProposalSec
           </SelectContent>
         </Select>
         <TabsList className="**:data-[slot=badge]:bg-muted-foreground/30 hidden **:data-[slot=badge]:size-5 **:data-[slot=badge]:rounded-full **:data-[slot=badge]:px-1 @4xl/main:flex">
-          <TabsTrigger value="outline">Outline</TabsTrigger>
+          <TabsTrigger value="outline">大纲</TabsTrigger>
           <TabsTrigger value="past-performance">
-            Past Performance <Badge variant="secondary">3</Badge>
+            历史表现 <Badge variant="secondary">3</Badge>
           </TabsTrigger>
           <TabsTrigger value="key-personnel">
-            Key Personnel <Badge variant="secondary">2</Badge>
+            关键人员 <Badge variant="secondary">2</Badge>
           </TabsTrigger>
-          <TabsTrigger value="focus-documents">Focus Documents</TabsTrigger>
+          <TabsTrigger value="focus-documents">重点文档</TabsTrigger>
         </TabsList>
         <div className="flex items-center gap-2">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm">
                 <Settings2 data-icon="inline-start" />
-                View
+                视图
                 <ChevronDownIcon data-icon="inline-end" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-35">
-              <DropdownMenuLabel>Toggle columns</DropdownMenuLabel>
+              <DropdownMenuLabel>切换列</DropdownMenuLabel>
               <DropdownMenuSeparator />
               {table
                 .getAllColumns()
@@ -168,7 +168,7 @@ export function ProposalSectionsTable({ data: initialData }: { data: ProposalSec
           </DropdownMenu>
           <Button variant="outline" size="sm">
             <PlusIcon data-icon="inline-start" />
-            <span className="hidden lg:inline">Add Section</span>
+            <span className="hidden lg:inline">添加章节</span>
           </Button>
         </div>
       </div>
@@ -202,7 +202,7 @@ export function ProposalSectionsTable({ data: initialData }: { data: ProposalSec
                 ) : (
                   <TableRow>
                     <TableCell colSpan={table.getVisibleLeafColumns().length} className="h-24 text-center">
-                      No results.
+                      未找到结果。
                     </TableCell>
                   </TableRow>
                 )}
@@ -212,13 +212,13 @@ export function ProposalSectionsTable({ data: initialData }: { data: ProposalSec
         </div>
         <div className="flex items-center justify-between px-4">
           <div className="text-muted-foreground hidden flex-1 text-sm lg:flex">
-            {table.getFilteredSelectedRowModel().rows.length} of {table.getFilteredRowModel().rows.length} row(s)
-            selected.
+            已选中 {table.getFilteredSelectedRowModel().rows.length} 行，共 {table.getFilteredRowModel().rows.length}{" "}
+            行。
           </div>
           <div className="flex w-full items-center gap-8 lg:w-fit">
             <div className="hidden items-center gap-2 lg:flex">
               <Label htmlFor="rows-per-page" className="text-sm font-medium">
-                Rows per page
+                每页行数
               </Label>
               <Select
                 value={`${table.state.pagination.pageSize}`}
@@ -241,7 +241,7 @@ export function ProposalSectionsTable({ data: initialData }: { data: ProposalSec
               </Select>
             </div>
             <div className="flex w-fit items-center justify-center text-sm font-medium">
-              Page {table.state.pagination.pageIndex + 1} of {table.getPageCount()}
+              第 {table.state.pagination.pageIndex + 1} 页，共 {table.getPageCount()} 页
             </div>
             <div className="ml-auto flex items-center gap-2 lg:ml-0">
               <Button
@@ -250,7 +250,7 @@ export function ProposalSectionsTable({ data: initialData }: { data: ProposalSec
                 onClick={() => table.setPageIndex(0)}
                 disabled={!table.getCanPreviousPage()}
               >
-                <span className="sr-only">Go to first page</span>
+                <span className="sr-only">前往第一页</span>
                 <ChevronsLeftIcon />
               </Button>
               <Button
@@ -260,7 +260,7 @@ export function ProposalSectionsTable({ data: initialData }: { data: ProposalSec
                 onClick={() => table.previousPage()}
                 disabled={!table.getCanPreviousPage()}
               >
-                <span className="sr-only">Go to previous page</span>
+                <span className="sr-only">前往上一页</span>
                 <ChevronLeftIcon />
               </Button>
               <Button
@@ -270,7 +270,7 @@ export function ProposalSectionsTable({ data: initialData }: { data: ProposalSec
                 onClick={() => table.nextPage()}
                 disabled={!table.getCanNextPage()}
               >
-                <span className="sr-only">Go to next page</span>
+                <span className="sr-only">前往下一页</span>
                 <ChevronRightIcon />
               </Button>
               <Button
@@ -280,7 +280,7 @@ export function ProposalSectionsTable({ data: initialData }: { data: ProposalSec
                 onClick={() => table.setPageIndex(table.getPageCount() - 1)}
                 disabled={!table.getCanNextPage()}
               >
-                <span className="sr-only">Go to last page</span>
+                <span className="sr-only">前往最后一页</span>
                 <ChevronsRightIcon />
               </Button>
             </div>

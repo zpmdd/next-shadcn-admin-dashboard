@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import type { DataTableFeatures } from "@/lib/data-table-features";
+import { displayLabel } from "@/lib/display-labels";
 
 import type { OpportunityRow } from "./schema";
 
@@ -46,7 +47,7 @@ export const opportunitiesColumns: ColumnDef<DataTableFeatures, OpportunityRow>[
           <Checkbox
             checked={checked}
             onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-            aria-label="Select all opportunities"
+            aria-label="选择所有商机"
           />
         )}
       </Subscribe>
@@ -57,7 +58,7 @@ export const opportunitiesColumns: ColumnDef<DataTableFeatures, OpportunityRow>[
           <Checkbox
             checked={checked}
             onCheckedChange={(value) => row.toggleSelected(!!value)}
-            aria-label={`Select ${row.original.account}`}
+            aria-label={`选择 ${row.original.account}`}
           />
         )}
       </Subscribe>
@@ -66,36 +67,36 @@ export const opportunitiesColumns: ColumnDef<DataTableFeatures, OpportunityRow>[
   },
   {
     accessorKey: "id",
-    header: "ID",
+    header: "编号",
     cell: ({ row }) => <div className="text-sm tracking-tight">{row.original.id}</div>,
     enableHiding: false,
   },
   {
     accessorKey: "account",
-    header: "Account",
+    header: "账号",
     cell: ({ row }) => <div className="text-sm font-medium">{row.original.account}</div>,
   },
   {
     accessorKey: "stage",
-    header: "Stage",
+    header: "阶段",
     cell: ({ row }) => (
       <Badge variant="outline" className="rounded-full px-2.5">
-        {row.original.stage}
+        {displayLabel(row.original.stage)}
       </Badge>
     ),
     filterFn: "equalsString",
   },
   {
     accessorKey: "priority",
-    header: "Priority",
+    header: "优先级",
     cell: ({ row }) => <div className="text-sm">{row.original.priority}</div>,
   },
   {
     accessorKey: "health",
-    header: "Health",
+    header: "健康度",
     cell: ({ row }) => (
-      <div className="flex items-end gap-0.5" title={row.original.health}>
-        <span className="sr-only">{row.original.health}</span>
+      <div className="flex items-end gap-0.5" title={displayLabel(row.original.health)}>
+        <span className="sr-only">{displayLabel(row.original.health)}</span>
         {healthStripSlots.map((slot) => (
           <div
             key={`${row.original.id}-${slot.id}`}
@@ -111,12 +112,12 @@ export const opportunitiesColumns: ColumnDef<DataTableFeatures, OpportunityRow>[
   },
   {
     accessorKey: "value",
-    header: "Value",
+    header: "金额",
     cell: ({ row }) => <div className="text-sm font-medium tabular-nums">{row.original.value}</div>,
   },
   {
     id: "actions",
-    header: () => <div className="text-right">Edit</div>,
+    header: () => <div className="text-right">编辑</div>,
     cell: () => (
       <div className="text-right">
         <Button
@@ -125,7 +126,7 @@ export const opportunitiesColumns: ColumnDef<DataTableFeatures, OpportunityRow>[
           className="text-muted-foreground size-8 rounded-full hover:bg-transparent focus-visible:bg-transparent"
         >
           <Pencil />
-          <span className="sr-only">Edit opportunity</span>
+          <span className="sr-only">编辑商机</span>
         </Button>
       </div>
     ),

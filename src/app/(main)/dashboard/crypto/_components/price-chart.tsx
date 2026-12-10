@@ -32,27 +32,27 @@ import {
 } from "./data";
 
 const chartConfig = {
-  price: { label: "Price" },
+  price: { label: "价格" },
 } satisfies ChartConfig;
 
 const PRICE_MARKER_HEIGHT = 18;
-const compactFormatter = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 2 });
-const priceFormatter = new Intl.NumberFormat("en-US", {
+const compactFormatter = new Intl.NumberFormat("zh-CN", { notation: "compact", maximumFractionDigits: 2 });
+const priceFormatter = new Intl.NumberFormat("zh-CN", {
   style: "currency",
   currency: "USD",
   minimumFractionDigits: 2,
   maximumFractionDigits: 4,
 });
-const tooltipPriceFormatter = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
-const fullDateFormatter = new Intl.DateTimeFormat("en-US", {
+const tooltipPriceFormatter = new Intl.NumberFormat("zh-CN", { style: "currency", currency: "USD" });
+const fullDateFormatter = new Intl.DateTimeFormat("zh-CN", {
   month: "short",
   day: "numeric",
   hour: "2-digit",
   minute: "2-digit",
   timeZone: "UTC",
 });
-const dayFormatter = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
-const hourFormatter = new Intl.DateTimeFormat("en-US", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
+const dayFormatter = new Intl.DateTimeFormat("zh-CN", { month: "short", day: "numeric", timeZone: "UTC" });
+const hourFormatter = new Intl.DateTimeFormat("zh-CN", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
 
 const candleBody = (entry: MarketCandle): [number, number] => [
   Math.min(entry.open, entry.close),
@@ -167,8 +167,8 @@ export function PriceChart() {
   const padding = (high - low) * 0.08;
   const tickFormatter = (time: number) => (rangeValue === "1D" ? hourFormatter : dayFormatter).format(time);
   const referencePrices = [
-    { label: "Latest price", price: latestCandle.close, color: latestCandle.fill, dash: "3 3" },
-    { label: "Average buy price", price: averageBuyPrice, color: chartColors.averageBuy, dash: "5 4" },
+    { label: "最新价格", price: latestCandle.close, color: latestCandle.fill, dash: "3 3" },
+    { label: "平均买入价", price: averageBuyPrice, color: chartColors.averageBuy, dash: "5 4" },
   ];
   const markerPrices = referencePrices.map((reference) => reference.price);
 
@@ -183,7 +183,7 @@ export function PriceChart() {
               variant="outline"
               spacing={0}
               value={asset.symbol}
-              aria-label="Chart asset"
+              aria-label="图表资产"
               onValueChange={(value) => {
                 const selectedAsset = cryptoAssets.find((item) => item.symbol === value);
                 if (selectedAsset) setAssetSymbol(selectedAsset.symbol);
@@ -193,7 +193,7 @@ export function PriceChart() {
                 <ToggleGroupItem
                   key={item.symbol}
                   value={item.symbol}
-                  aria-label={`${item.name}, USD pair`}
+                  aria-label={`${item.name}，美元交易对`}
                   className="gap-1.5"
                 >
                   <SimpleIcon icon={item.icon} className={cn("size-4", item.iconClassName)} aria-hidden="true" />
@@ -208,7 +208,7 @@ export function PriceChart() {
             variant="outline"
             spacing={0}
             value={rangeValue}
-            aria-label="Chart time range"
+            aria-label="图表时间范围"
             onValueChange={(value) => {
               const selectedRange = chartRanges.find((item) => item === value);
               if (selectedRange) setRangeValue(selectedRange);
@@ -232,7 +232,7 @@ export function PriceChart() {
         <ChartContainer
           config={chartConfig}
           className="aspect-auto h-72 w-full sm:h-80"
-          aria-label={`${asset.name} price chart, ${rangeValue}. Illustrative data.`}
+          aria-label={`${asset.name} 价格图表，周期 ${rangeValue}。演示数据。`}
         >
           <ComposedChart data={data} margin={{ top: 8, right: 0, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} strokeDasharray="3 3" />

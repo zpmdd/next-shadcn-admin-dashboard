@@ -11,11 +11,11 @@ export const leadsChartData = [
 
 export const leadsChartConfig = {
   newLeads: {
-    label: "New Leads",
+    label: "新增线索",
     color: "var(--chart-1)",
   },
   disqualified: {
-    label: "Disqualified",
+    label: "不符合条件",
     color: "var(--chart-3)",
   },
   background: {
@@ -34,7 +34,7 @@ export const proposalsChartData = [
 
 export const proposalsChartConfig = {
   proposalsSent: {
-    label: "Proposals Sent",
+    label: "已发送方案",
     color: "var(--chart-1)",
   },
 } as ChartConfig;
@@ -56,7 +56,7 @@ export const revenueChartData = [
 
 export const revenueChartConfig = {
   revenue: {
-    label: "Revenue",
+    label: "营收",
     color: "var(--chart-1)",
   },
 } as ChartConfig;
@@ -71,37 +71,37 @@ export const leadsBySourceChartData = [
 
 export const leadsBySourceChartConfig = {
   leads: {
-    label: "Leads",
+    label: "线索",
   },
   website: {
-    label: "Website",
+    label: "网站",
     color: "var(--chart-1)",
   },
   referral: {
-    label: "Referral",
+    label: "推荐",
     color: "var(--chart-2)",
   },
   social: {
-    label: "Social Media",
+    label: "社交媒体",
     color: "var(--chart-3)",
   },
   cold: {
-    label: "Cold Outreach",
+    label: "主动拓客",
     color: "var(--chart-4)",
   },
   other: {
-    label: "Other",
+    label: "其他",
     color: "var(--chart-5)",
   },
 } as ChartConfig;
 
 export const projectRevenueChartData = [
-  { name: "MVP Development", actual: 82000, target: 90000 },
-  { name: "Consultation", actual: 48000, target: 65000 },
-  { name: "Framer Sites", actual: 34000, target: 45000 },
-  { name: "DevOps Support", actual: 77000, target: 90000 },
-  { name: "LLM Training", actual: 68000, target: 80000 },
-  { name: "Product Launch", actual: 52000, target: 70000 },
+  { name: "MVP 开发", actual: 82000, target: 90000 },
+  { name: "咨询", actual: 48000, target: 65000 },
+  { name: "Framer 网站", actual: 34000, target: 45000 },
+  { name: "DevOps 支持", actual: 77000, target: 90000 },
+  { name: "大模型培训", actual: 68000, target: 80000 },
+  { name: "产品发布", actual: 52000, target: 70000 },
 ].map((row) => ({
   ...row,
   remaining: Math.max(0, row.target - row.actual),
@@ -109,11 +109,11 @@ export const projectRevenueChartData = [
 
 export const projectRevenueChartConfig = {
   actual: {
-    label: "Actual",
+    label: "实际",
     color: "var(--chart-1)",
   },
   remaining: {
-    label: "Remaining",
+    label: "剩余",
     color: "var(--chart-2)",
   },
   label: {
@@ -131,11 +131,11 @@ export const salesPipelineChartData = [
 
 export const salesPipelineChartConfig = {
   value: {
-    label: "Leads",
+    label: "线索",
     color: "var(--chart-1)",
   },
   stage: {
-    label: "Stage",
+    label: "阶段",
   },
 } as ChartConfig;
 
@@ -180,7 +180,7 @@ export const regionSalesData = [
 export const actionItems = [
   {
     id: 1,
-    title: "Send kickoff docs",
+    title: "发送启动文档",
     desc: "Send onboarding documents and timeline",
     due: "Due today",
     priority: "High",
@@ -189,7 +189,7 @@ export const actionItems = [
   },
   {
     id: 2,
-    title: "Demo call for SaaS MVP",
+    title: "SaaS MVP 演示会议",
     desc: "Book Zoom call with client",
     due: "Due tomorrow",
     priority: "Medium",
@@ -198,7 +198,7 @@ export const actionItems = [
   },
   {
     id: 3,
-    title: "Update case study",
+    title: "更新案例研究",
     desc: "Add latest LLM project",
     due: "Due this week",
     priority: "Low",

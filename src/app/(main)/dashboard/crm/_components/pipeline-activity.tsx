@@ -11,13 +11,13 @@ const pipelineChartValues = [34, 38, 31, 47, 42, 51, 44, 40, 58, 46, 43, 49] as 
 
 const pipelineChartConfig = {
   qualified: {
-    label: "Qualified",
+    label: "已合格",
     color: "var(--chart-2)",
   },
 } satisfies ChartConfig;
 
-const axisMonthFormatter = new Intl.DateTimeFormat("en-US", { month: "short" });
-const tooltipMonthFormatter = new Intl.DateTimeFormat("en-US", { month: "short", year: "2-digit" });
+const axisMonthFormatter = new Intl.DateTimeFormat("zh-CN", { month: "short" });
+const tooltipMonthFormatter = new Intl.DateTimeFormat("zh-CN", { month: "short", year: "2-digit" });
 
 function getRollingMonthData(values: readonly number[]) {
   return values.map((qualified, index) => {
@@ -41,17 +41,17 @@ export function PipelineActivity() {
     <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
       <Card className="xl:col-span-12">
         <CardHeader>
-          <CardTitle>Qualified Lead Flow</CardTitle>
+          <CardTitle>合格线索趋势</CardTitle>
           <CardAction>
             <Select defaultValue="last-12-months">
               <SelectTrigger size="sm" className="min-w-40">
-                <SelectValue placeholder="Select range" />
+                <SelectValue placeholder="选择时间范围" />
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
-                  <SelectItem value="last-30-days">Last 30 days</SelectItem>
-                  <SelectItem value="last-quarter">Last quarter</SelectItem>
-                  <SelectItem value="last-12-months">Last 12 months</SelectItem>
+                  <SelectItem value="last-30-days">最近 30 天</SelectItem>
+                  <SelectItem value="last-quarter">上季度</SelectItem>
+                  <SelectItem value="last-12-months">最近 12 个月</SelectItem>
                 </SelectGroup>
               </SelectContent>
             </Select>
@@ -112,23 +112,19 @@ export function PipelineActivity() {
             <div className="flex flex-col gap-5 rounded-lg p-4 lg:col-span-4">
               <div className="flex flex-col gap-1">
                 <div className="text-4xl leading-none font-medium tabular-nums">
-                  {totalQualified} <span className="text-muted-foreground text-lg font-normal">leads</span>
+                  {totalQualified} <span className="text-muted-foreground text-lg font-normal">条线索</span>
                 </div>
-                <p className="text-muted-foreground text-sm">Total qualified leads captured over the last 12 months.</p>
+                <p className="text-muted-foreground text-sm">最近 12 个月获取的合格线索总数。</p>
               </div>
 
               <div className="border-border/60 flex flex-col gap-3 rounded-lg border p-3">
-                <div className="text-muted-foreground text-[11px] tracking-widest uppercase">
-                  Discovery Calls Booked
-                </div>
+                <div className="text-muted-foreground text-[11px] tracking-widest uppercase">已预约的需求沟通</div>
 
                 <div className="flex flex-col gap-1.5">
                   <div className="text-2xl leading-none font-medium tabular-nums">
-                    {discoveryCallsBooked} <span className="text-muted-foreground text-sm font-normal">meetings</span>
+                    {discoveryCallsBooked} <span className="text-muted-foreground text-sm font-normal">次会议</span>
                   </div>
-                  <p className="text-muted-foreground text-sm">
-                    {discoveryProgress}% of qualified leads booked a first call.
-                  </p>
+                  <p className="text-muted-foreground text-sm">{discoveryProgress}% 的合格线索已预约首次沟通。</p>
                 </div>
 
                 <div className="flex flex-col gap-2 pt-0.5">
@@ -137,8 +133,8 @@ export function PipelineActivity() {
                     className="bg-chart-2/12 *:data-[slot='progress-indicator']:bg-chart-2 h-2.5"
                   />
                   <div className="flex items-center justify-between text-xs">
-                    <div className="font-medium tabular-nums">{discoveryCallsBooked} booked</div>
-                    <div className="text-muted-foreground tabular-nums">{totalQualified} qualified</div>
+                    <div className="font-medium tabular-nums">{discoveryCallsBooked} 已预约</div>
+                    <div className="text-muted-foreground tabular-nums">{totalQualified} 合格线索</div>
                   </div>
                 </div>
               </div>

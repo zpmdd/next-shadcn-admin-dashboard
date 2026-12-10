@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { type DataTableFeatures, dataTableFeatures } from "@/lib/data-table-features";
+import { displayLabel } from "@/lib/display-labels";
 import { formatCurrency } from "@/lib/utils";
 
 type LedgerPriority = "Escalate" | "Coach" | "Reforecast" | null;
@@ -170,39 +171,39 @@ const priorityTone: Record<Exclude<LedgerPriority, null>, string> = {
 const ledgerColumns: ColumnDef<DataTableFeatures, LedgerRow>[] = [
   {
     accessorKey: "account",
-    header: "Account",
+    header: "账号",
     cell: ({ row }) => (
       <div className="flex flex-col gap-1">
         <p className="text-sm font-medium">{row.original.account}</p>
         <p className="text-muted-foreground text-xs">
-          {row.original.dealId} · {row.original.stage}
+          {row.original.dealId} · {displayLabel(row.original.stage)}
         </p>
       </div>
     ),
   },
   {
     accessorKey: "blocker",
-    header: "Blocker",
+    header: "阻塞事项",
     cell: ({ row }) => <div className="max-w-44 text-xs whitespace-normal">{row.original.blocker}</div>,
   },
   {
     accessorKey: "owner",
-    header: "Owner",
+    header: "所有者",
     cell: ({ row }) => <span className="text-xs">{row.original.owner}</span>,
   },
   {
     accessorKey: "idleDays",
-    header: "Idle (days)",
-    cell: ({ row }) => <span className="text-xs tabular-nums">{row.original.idleDays}d</span>,
+    header: "停滞天数",
+    cell: ({ row }) => <span className="text-xs tabular-nums">{row.original.idleDays}天</span>,
   },
   {
     accessorKey: "closeVariance",
-    header: "Close variance",
+    header: "成交预测偏差",
     cell: ({ row }) => <span className="text-xs tabular-nums">{row.original.closeVariance}</span>,
   },
   {
     accessorKey: "nextAction",
-    header: "Next action",
+    header: "下一步",
     cell: ({ row }) => (
       <div className="flex max-w-64 flex-col gap-1 whitespace-normal">
         {row.original.priority ? (
@@ -224,7 +225,7 @@ const ledgerColumns: ColumnDef<DataTableFeatures, LedgerRow>[] = [
           className="-mr-2 h-8 px-2 text-xs"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Risk Ladder
+          风险分级
         </Button>
       </div>
     ),
@@ -262,22 +263,22 @@ export function ActionsRiskLedger() {
   return (
     <Card className="min-w-0 shadow-xs">
       <CardHeader>
-        <CardTitle>Revenue Risk Ledger</CardTitle>
-        <CardDescription>Accounts under pressure with blocker, next action, and owner responsibility.</CardDescription>
+        <CardTitle>营收风险台账</CardTitle>
+        <CardDescription>查看高压力账户的阻塞事项、后续行动及负责人。</CardDescription>
         <CardAction>
           <Badge variant="outline" className="font-medium tabular-nums">
-            {LEDGER_ROWS.length} Accounts
+            {LEDGER_ROWS.length} 账户
           </Badge>
         </CardAction>
       </CardHeader>
 
       <CardContent className="space-y-4">
         <div className="bg-muted/20 sm:divide-border/60 grid gap-3 rounded-lg border p-3 text-sm sm:grid-cols-4 sm:divide-x">
-          <LedgerStat label="Critical accounts" value="1" detail="Risk Ladder >= 80 (current window)" />
-          <LedgerStat label="Escalations due" value="1" detail="Next 7 days" />
-          <LedgerStat label="Median inactivity" value="31d" detail="Current filter window" />
+          <LedgerStat label="关键风险账户" value="1" detail="Risk Ladder >= 80 (current window)" />
+          <LedgerStat label="待升级事项" value="1" detail="Next 7 days" />
+          <LedgerStat label="无活动天数中位数" value="31d" detail="Current filter window" />
           <LedgerStat
-            label="Overdue revenue"
+            label="逾期营收"
             value={formatCurrency(1084000, { noDecimals: true })}
             detail="Close date already exceeded"
           />

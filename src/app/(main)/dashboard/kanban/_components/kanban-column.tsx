@@ -51,21 +51,21 @@ export function KanbanColumn({ column, index, tasks }: KanbanColumnProps) {
               variant="ghost"
               size="icon-xs"
               className="text-foreground/70 -ml-2 cursor-grab active:cursor-grabbing"
-              aria-label={`Drag ${column.title} column`}
+              aria-label={`拖动「${column.title}」列`}
             >
               <GripVertical />
             </Button>
             <h2 className="truncate text-base leading-none font-medium">{column.title}</h2>
           </div>
           <p className="text-muted-foreground text-sm leading-none tabular-nums">
-            {tasks.length} {tasks.length === 1 ? "task" : "tasks"}
+            {tasks.length} {tasks.length === 1 ? "项任务" : "项任务"}
           </p>
         </div>
         <div className="text-muted-foreground -mr-2 flex items-center gap-0.5">
-          <Button variant="ghost" size="icon-sm" aria-label={`Add task to ${column.title}`}>
+          <Button variant="ghost" size="icon-sm" aria-label={`在「${column.title}」添加任务`}>
             <Plus />
           </Button>
-          <Button variant="ghost" size="icon-sm" aria-label={`${column.title} column actions`}>
+          <Button variant="ghost" size="icon-sm" aria-label={`「${column.title}」列的操作`}>
             <MoreVertical />
           </Button>
         </div>

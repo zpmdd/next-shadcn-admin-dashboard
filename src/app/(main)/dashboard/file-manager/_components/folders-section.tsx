@@ -21,8 +21,8 @@ export function FoldersSection({ folders }: FoldersSectionProps) {
   return (
     <section className="flex flex-col gap-2" aria-labelledby="folders-heading">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-medium">Folders</h2>
-        <span className="text-muted-foreground text-sm">{folders.length} folders</span>
+        <h2 className="text-lg font-medium">文件夹</h2>
+        <span className="text-muted-foreground text-sm">{folders.length} 个文件夹</span>
       </div>
       {folders.length > 0 ? (
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -35,21 +35,21 @@ export function FoldersSection({ folders }: FoldersSectionProps) {
                   </div>
                   <div className="flex min-w-0 flex-col gap-1">
                     <CardTitle className="truncate leading-none">{folder.name}</CardTitle>
-                    <CardDescription className="text-xs">{folder.fileCount} files</CardDescription>
+                    <CardDescription className="text-xs">{folder.fileCount} 个文件</CardDescription>
                   </div>
                 </div>
                 <CardAction>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon-sm" aria-label={`Actions for ${folder.name}`}>
+                      <Button variant="ghost" size="icon-sm" aria-label={`${folder.name} 的操作`}>
                         <MoreVertical />
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuGroup>
-                        <DropdownMenuItem>Open folder</DropdownMenuItem>
-                        <DropdownMenuItem>Copy share link</DropdownMenuItem>
-                        <DropdownMenuItem>Rename</DropdownMenuItem>
+                        <DropdownMenuItem>打开文件夹</DropdownMenuItem>
+                        <DropdownMenuItem>复制分享链接</DropdownMenuItem>
+                        <DropdownMenuItem>重命名</DropdownMenuItem>
                       </DropdownMenuGroup>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -58,7 +58,7 @@ export function FoldersSection({ folders }: FoldersSectionProps) {
               <CardContent className="text-muted-foreground flex items-center justify-between gap-3 text-xs">
                 <div className="flex items-center gap-1.5">
                   <Clock className="size-3.5" />
-                  <span>Updated {folder.updatedAt}</span>
+                  <span>已更新 {folder.updatedAt}</span>
                 </div>
                 <span>{folder.size}</span>
               </CardContent>
@@ -71,8 +71,8 @@ export function FoldersSection({ folders }: FoldersSectionProps) {
             <EmptyMedia variant="icon">
               <Folder />
             </EmptyMedia>
-            <EmptyTitle>No folders yet</EmptyTitle>
-            <EmptyDescription>Create a folder to organize your files.</EmptyDescription>
+            <EmptyTitle>还没有文件夹</EmptyTitle>
+            <EmptyDescription>创建文件夹来整理文件。</EmptyDescription>
           </EmptyHeader>
         </Empty>
       )}

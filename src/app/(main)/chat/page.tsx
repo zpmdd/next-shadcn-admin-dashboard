@@ -4,9 +4,8 @@ import { Chat } from "./_components/chat";
 import { conversations } from "./_components/data";
 
 export const metadata: Metadata = {
-  title: "Open Source Chat Interface with shadcn/ui",
-  description:
-    "Explore an open source chat interface with conversation search, message threads, internal notes, and contact details.",
+  title: "聊天 · Studio Admin",
+  description: "搜索会话、查看消息、添加内部备注并浏览联系人信息。",
   alternates: {
     canonical: "/chat",
   },

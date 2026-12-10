@@ -56,7 +56,7 @@ export function TaskStatusFilter<TData extends RowData>({ table }: TaskStatusFil
           className={cn("border-dashed", selectedValues.size > 0 && "bg-muted text-foreground border-solid")}
         >
           <ListFilter data-icon="inline-start" />
-          Status
+          状态
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-50">
@@ -83,7 +83,7 @@ export function TaskStatusFilter<TData extends RowData>({ table }: TaskStatusFil
             <DropdownMenuGroup>
               <DropdownMenuItem onSelect={clearFilter} className="justify-center text-center">
                 <X />
-                Clear filters
+                清除筛选
               </DropdownMenuItem>
             </DropdownMenuGroup>
           </>

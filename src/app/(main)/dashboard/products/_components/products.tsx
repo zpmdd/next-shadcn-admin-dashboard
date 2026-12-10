@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { dataTableFeatures } from "@/lib/data-table-features";
+import { displayLabel } from "@/lib/display-labels";
 
 import { categories, products as initialProducts, type Product, statuses } from "./data";
 import { ProductForm } from "./product-form";
@@ -27,14 +28,14 @@ export function Products() {
       {
         ...product,
         id,
-        name: `${product.name} (copy)`,
+        name: `${product.name}（副本）`,
         sku: `COPY-${id.replaceAll("-", "")}`,
         status: "Draft",
         sold: 0,
       },
       ...current,
     ]);
-    toast.success("Product duplicated as a draft.");
+    toast.success("商品已复制为草稿。");
   }, []);
   const columns = useMemo(() => createProductsColumns(editProduct, duplicateProduct), [editProduct, duplicateProduct]);
 
@@ -76,8 +77,8 @@ export function Products() {
           <InputGroupInput
             className="h-7"
             type="text"
-            aria-label="Search products"
-            placeholder="Search products…"
+            aria-label="搜索商品"
+            placeholder="搜索商品…"
             value={search}
             onChange={(event) => filterColumn("search", event.target.value)}
           />
@@ -85,34 +86,34 @@ export function Products() {
         <div className="flex flex-wrap items-center gap-2">
           {(search || status !== "All" || category !== "All") && (
             <Button variant="ghost" size="sm" onClick={resetFilters}>
-              Clear filters
+              清除筛选
             </Button>
           )}
           <Select value={status} onValueChange={(value) => filterColumn("status", value)}>
-            <SelectTrigger size="sm" aria-label="Filter product status" className="w-36">
+            <SelectTrigger size="sm" aria-label="筛选商品状态" className="w-36">
               <SelectValue />
             </SelectTrigger>
             <SelectContent align="end">
               <SelectGroup>
-                <SelectItem value="All">All statuses</SelectItem>
+                <SelectItem value="All">全部状态</SelectItem>
                 {statuses.map((item) => (
                   <SelectItem key={item} value={item}>
-                    {item}
+                    {displayLabel(item)}
                   </SelectItem>
                 ))}
               </SelectGroup>
             </SelectContent>
           </Select>
           <Select value={category} onValueChange={(value) => filterColumn("category", value)}>
-            <SelectTrigger size="sm" aria-label="Filter product category" className="w-44">
+            <SelectTrigger size="sm" aria-label="筛选商品分类" className="w-44">
               <SelectValue />
             </SelectTrigger>
             <SelectContent align="end">
               <SelectGroup>
-                <SelectItem value="All">All categories</SelectItem>
+                <SelectItem value="All">全部分类</SelectItem>
                 {categories.map((item) => (
                   <SelectItem key={item} value={item}>
-                    {item}
+                    {displayLabel(item)}
                   </SelectItem>
                 ))}
               </SelectGroup>
@@ -131,7 +132,7 @@ export function Products() {
             setProducts((current) => current.map((p) => (p.id === product.id ? product : p)));
             setEditor(null);
             resetFilters();
-            toast.success("Product saved in this demo session.");
+            toast.success("商品已保存到本次演示会话。");
           }}
         />
       )}

@@ -21,9 +21,8 @@ import { ProfileStatusSidebar } from "./_components/profile-status-sidebar";
 import { TimeOffDetails } from "./_components/profile-time-off-details";
 
 export const metadata: Metadata = {
-  title: "Open Source Employee Profile Dashboard with shadcn/ui",
-  description:
-    "Explore an open source employee profile dashboard with personal details, employment information, time off, documents, and reporting lines.",
+  title: "员工资料 · Studio Admin",
+  description: "查看员工个人信息、任职情况、休假、文档和汇报关系。",
   alternates: {
     canonical: "/dashboard/profile",
   },
@@ -35,15 +34,15 @@ export default function Page() {
       <Breadcrumb className="px-4">
         <BreadcrumbList>
           <BreadcrumbItem>
-            <span>Dashboard</span>
+            <span>看板</span>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <span>People</span>
+            <span>人员</span>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <span>Employee directory</span>
+            <span>员工目录</span>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
@@ -51,7 +50,7 @@ export default function Page() {
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbPage>Profile details</BreadcrumbPage>
+            <BreadcrumbPage>资料详情</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
@@ -63,12 +62,12 @@ export default function Page() {
             className="w-max min-w-full justify-start gap-4 px-4 *:data-[slot=tabs-trigger]:flex-none"
             variant="line"
           >
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="personal">Personal</TabsTrigger>
-            <TabsTrigger value="employment">Employment</TabsTrigger>
-            <TabsTrigger value="compensation">Compensation</TabsTrigger>
-            <TabsTrigger value="time-off">Time off</TabsTrigger>
-            <TabsTrigger value="documents">Documents</TabsTrigger>
+            <TabsTrigger value="overview">总览</TabsTrigger>
+            <TabsTrigger value="personal">个人</TabsTrigger>
+            <TabsTrigger value="employment">任职</TabsTrigger>
+            <TabsTrigger value="compensation">薪酬</TabsTrigger>
+            <TabsTrigger value="time-off">休假</TabsTrigger>
+            <TabsTrigger value="documents">文档</TabsTrigger>
           </TabsList>
         </div>
 
@@ -97,10 +96,8 @@ export default function Page() {
             <div className="flex items-start gap-3">
               <LockKeyhole aria-hidden="true" className="text-muted-foreground size-4" />
               <div>
-                <p className="text-sm font-medium">Restricted information</p>
-                <p className="text-muted-foreground mt-0.5 text-sm">
-                  Visible to people administrators and authorized finance roles.
-                </p>
+                <p className="text-sm font-medium">受限信息</p>
+                <p className="text-muted-foreground mt-0.5 text-sm">仅人事管理员和获得授权的财务角色可查看。</p>
               </div>
             </div>
           </TabsContent>

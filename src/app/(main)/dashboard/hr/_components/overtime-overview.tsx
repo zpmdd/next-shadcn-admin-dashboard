@@ -13,15 +13,15 @@ import { overtimePeriods } from "./data";
 
 const chartConfig = {
   approved: {
-    label: "Approved",
+    label: "已批准",
     theme: { light: "var(--color-blue-500)", dark: "var(--color-blue-600)" },
   },
   pending: {
-    label: "Pending approval",
+    label: "待审批",
     theme: { light: "var(--color-amber-400)", dark: "var(--color-amber-600)" },
   },
   rejected: {
-    label: "Rejected",
+    label: "已驳回",
     theme: { light: "var(--color-red-400)", dark: "var(--color-red-600)" },
   },
 } satisfies ChartConfig;
@@ -42,10 +42,10 @@ export function OvertimeOverview() {
   return (
     <Card className="min-w-0 gap-2">
       <CardHeader>
-        <CardTitle>Overtime overview</CardTitle>
+        <CardTitle>加班总览</CardTitle>
         <CardAction>
           <Select value={period} onValueChange={setPeriod}>
-            <SelectTrigger size="sm" aria-label="Overtime period">
+            <SelectTrigger size="sm" aria-label="加班统计时段">
               <SelectValue />
             </SelectTrigger>
             <SelectContent position="popper" align="end">
@@ -65,7 +65,7 @@ export function OvertimeOverview() {
           <ChartContainer
             config={chartConfig}
             className="absolute inset-0 mx-auto aspect-auto h-full w-full max-w-80"
-            aria-label="Submitted overtime hours by approval status"
+            aria-label="按审批状态统计已提交的加班时长"
           >
             <RadialBarChart
               accessibilityLayer
@@ -115,10 +115,10 @@ export function OvertimeOverview() {
                           y={centerY - 30}
                           className="fill-foreground text-3xl font-medium tabular-nums"
                         >
-                          {totalHours} h
+                          {totalHours} 小时
                         </tspan>
                         <tspan x={viewBox.cx} y={centerY - 8} className="fill-muted-foreground text-xs">
-                          Submitted overtime
+                          已提交加班
                         </tspan>
                       </text>
                     );
@@ -135,7 +135,7 @@ export function OvertimeOverview() {
                 <span className={cn("size-2 shrink-0 rounded-sm", indicatorClasses[status])} aria-hidden="true" />
                 {chartConfig[status].label}
               </dt>
-              <dd className="font-medium tabular-nums">{selectedPeriod.data[status]} h</dd>
+              <dd className="font-medium tabular-nums">{selectedPeriod.data[status]} 小时</dd>
             </div>
           ))}
         </dl>

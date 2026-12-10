@@ -8,34 +8,34 @@ export function IncomeReliability() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Income Reliability</CardTitle>
-        <CardDescription>How consistent your income has been recently.</CardDescription>
+        <CardTitle>收入稳定性</CardTitle>
+        <CardDescription>了解近期收入是否稳定。</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <Separator />
         <div className="space-y-0.5">
-          <p className="text-xl font-medium">High Reliability</p>
-          <p className="text-muted-foreground text-xs">Based on last 6 months of income</p>
+          <p className="text-xl font-medium">高度稳定</p>
+          <p className="text-muted-foreground text-xs">基于最近 6 个月的收入</p>
         </div>
         <Separator />
         <div className="flex justify-between">
           <div className="space-y-0.5">
-            <p className="text-lg font-medium">Fixed Income</p>
-            <p className="text-muted-foreground text-xs">Recurring · Predictable</p>
+            <p className="text-lg font-medium">固定收入</p>
+            <p className="text-muted-foreground text-xs">定期 · 可预测</p>
           </div>
           <p className="text-lg font-medium">{formatCurrency(90000, { noDecimals: true })}</p>
         </div>
         <Separator />
         <div className="flex justify-between">
           <div className="space-y-0.5">
-            <p className="text-lg font-medium">Variable Income</p>
-            <p className="text-muted-foreground text-xs">Fluctuating sources</p>
+            <p className="text-lg font-medium">浮动收入</p>
+            <p className="text-muted-foreground text-xs">来源波动</p>
           </div>
           <p className="text-lg font-medium">{formatCurrency(46500, { noDecimals: true })}</p>
         </div>
         <Separator />
         <p className="text-muted-foreground text-xs">
-          Consistency trend: <span className="text-primary font-medium">Stable</span>
+          稳定性趋势： <span className="text-primary font-medium">稳定</span>
         </p>
       </CardContent>
     </Card>

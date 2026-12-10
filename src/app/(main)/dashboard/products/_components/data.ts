@@ -17,7 +17,7 @@ export interface Product {
 export const products: Product[] = [
   {
     id: "p01",
-    name: "Organic Cotton Crew Tee",
+    name: "有机棉圆领 T 恤",
     sku: "CL-TEE-101",
     category: "Clothing",
     status: "Active",
@@ -27,7 +27,7 @@ export const products: Product[] = [
   },
   {
     id: "p02",
-    name: "Relaxed Linen Shirt",
+    name: "宽松亚麻衬衫",
     sku: "CL-SHT-102",
     category: "Clothing",
     status: "Active",
@@ -37,7 +37,7 @@ export const products: Product[] = [
   },
   {
     id: "p03",
-    name: "Everyday Straight Jeans",
+    name: "日常直筒牛仔裤",
     sku: "CL-JNS-103",
     category: "Clothing",
     status: "Active",
@@ -47,7 +47,7 @@ export const products: Product[] = [
   },
   {
     id: "p04",
-    name: "Merino Wool Cardigan",
+    name: "美利奴羊毛开衫",
     sku: "CL-KNT-104",
     category: "Clothing",
     status: "Draft",
@@ -57,7 +57,7 @@ export const products: Product[] = [
   },
   {
     id: "p05",
-    name: "Court Leather Sneakers",
+    name: "皮革休闲运动鞋",
     sku: "FW-SNK-201",
     category: "Footwear",
     status: "Active",
@@ -67,7 +67,7 @@ export const products: Product[] = [
   },
   {
     id: "p06",
-    name: "Trail Running Shoes",
+    name: "越野跑鞋",
     sku: "FW-RUN-202",
     category: "Footwear",
     status: "Active",
@@ -77,7 +77,7 @@ export const products: Product[] = [
   },
   {
     id: "p07",
-    name: "Suede Slip-on Loafers",
+    name: "麂皮一脚蹬乐福鞋",
     sku: "FW-LOF-203",
     category: "Footwear",
     status: "Active",
@@ -87,7 +87,7 @@ export const products: Product[] = [
   },
   {
     id: "p08",
-    name: "Classic Canvas High-tops",
+    name: "经典高帮帆布鞋",
     sku: "FW-CNV-204",
     category: "Footwear",
     status: "Archived",
@@ -97,7 +97,7 @@ export const products: Product[] = [
   },
   {
     id: "p09",
-    name: "Everyday Crossbody Bag",
+    name: "日常斜挎包",
     sku: "AC-BAG-301",
     category: "Accessories",
     status: "Active",
@@ -107,7 +107,7 @@ export const products: Product[] = [
   },
   {
     id: "p10",
-    name: "Recycled Canvas Tote",
+    name: "再生帆布托特包",
     sku: "AC-TOT-302",
     category: "Accessories",
     status: "Active",
@@ -117,7 +117,7 @@ export const products: Product[] = [
   },
   {
     id: "p11",
-    name: "Polarized Acetate Sunglasses",
+    name: "醋酸框偏光太阳镜",
     sku: "AC-SUN-303",
     category: "Accessories",
     status: "Active",
@@ -127,7 +127,7 @@ export const products: Product[] = [
   },
   {
     id: "p12",
-    name: "Minimal Leather Wallet",
+    name: "简约皮革钱包",
     sku: "AC-WLT-304",
     category: "Accessories",
     status: "Draft",
@@ -137,7 +137,7 @@ export const products: Product[] = [
   },
   {
     id: "p13",
-    name: "Stoneware Mug Set",
+    name: "炻瓷马克杯套装",
     sku: "HM-MUG-401",
     category: "Home & living",
     status: "Active",
@@ -147,7 +147,7 @@ export const products: Product[] = [
   },
   {
     id: "p14",
-    name: "Linen Duvet Cover",
+    name: "亚麻被套",
     sku: "HM-BED-402",
     category: "Home & living",
     status: "Active",
@@ -157,7 +157,7 @@ export const products: Product[] = [
   },
   {
     id: "p15",
-    name: "Rechargeable Desk Lamp",
+    name: "充电台灯",
     sku: "HM-LMP-403",
     category: "Home & living",
     status: "Active",
@@ -167,7 +167,7 @@ export const products: Product[] = [
   },
   {
     id: "p16",
-    name: "Amber & Cedar Soy Candle",
+    name: "琥珀雪松大豆蜡烛",
     sku: "HM-CND-404",
     category: "Home & living",
     status: "Active",
@@ -177,7 +177,7 @@ export const products: Product[] = [
   },
   {
     id: "p17",
-    name: "Daily Hydrating Cleanser",
+    name: "日常保湿洁面乳",
     sku: "BT-CLN-501",
     category: "Beauty",
     status: "Active",
@@ -187,7 +187,7 @@ export const products: Product[] = [
   },
   {
     id: "p18",
-    name: "Vitamin C Brightening Serum",
+    name: "维 C 焕亮精华",
     sku: "BT-SRM-502",
     category: "Beauty",
     status: "Active",
@@ -197,7 +197,7 @@ export const products: Product[] = [
   },
   {
     id: "p19",
-    name: "Mineral Sunscreen SPF 50",
+    name: "SPF 50 物理防晒霜",
     sku: "BT-SPF-503",
     category: "Beauty",
     status: "Active",
@@ -207,7 +207,7 @@ export const products: Product[] = [
   },
   {
     id: "p20",
-    name: "Botanical Hand Cream",
+    name: "植物护手霜",
     sku: "BT-HND-504",
     category: "Beauty",
     status: "Archived",
@@ -217,7 +217,7 @@ export const products: Product[] = [
   },
   {
     id: "p21",
-    name: "Wireless Noise-canceling Earbuds",
+    name: "无线降噪耳机",
     sku: "EL-EAR-601",
     category: "Electronics",
     status: "Active",
@@ -227,7 +227,7 @@ export const products: Product[] = [
   },
   {
     id: "p22",
-    name: "Magnetic Wireless Charger",
+    name: "磁吸无线充电器",
     sku: "EL-CHG-602",
     category: "Electronics",
     status: "Active",
@@ -237,7 +237,7 @@ export const products: Product[] = [
   },
   {
     id: "p23",
-    name: "Portable Bluetooth Speaker",
+    name: "便携蓝牙音箱",
     sku: "EL-SPK-603",
     category: "Electronics",
     status: "Active",
@@ -247,7 +247,7 @@ export const products: Product[] = [
   },
   {
     id: "p24",
-    name: "Pocket Power Bank 10000",
+    name: "口袋充电宝 10000",
     sku: "EL-PWR-604",
     category: "Electronics",
     status: "Draft",
@@ -257,5 +257,5 @@ export const products: Product[] = [
   },
 ];
 
-export const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
-export const number = new Intl.NumberFormat("en-US");
+export const currency = new Intl.NumberFormat("zh-CN", { style: "currency", currency: "USD" });
+export const number = new Intl.NumberFormat("zh-CN");

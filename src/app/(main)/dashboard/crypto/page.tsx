@@ -13,9 +13,8 @@ import { PortfolioHoldings } from "./_components/portfolio-holdings";
 import { PriceChart } from "./_components/price-chart";
 
 export const metadata: Metadata = {
-  title: "Open Source Crypto Dashboard with shadcn/ui",
-  description:
-    "Explore an open source crypto dashboard UI with portfolio holdings, price charts, exchange allocation, and account activity.",
+  title: "加密资产看板 · Studio Admin",
+  description: "查看持仓、价格走势、交易所分布和账户动态。",
   alternates: {
     canonical: "/dashboard/crypto",
   },
@@ -26,12 +25,12 @@ export default function Page() {
     <div className="flex min-w-0 flex-col gap-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex flex-col gap-1">
-          <h1 className="text-3xl tracking-tight">Crypto overview</h1>
-          <p className="text-muted-foreground text-sm">Your portfolio, market prices, and recent activity.</p>
+          <h1 className="text-3xl tracking-tight">加密资产总览</h1>
+          <p className="text-muted-foreground text-sm">查看投资组合、市场价格和最近动态。</p>
         </div>
         <div className="flex items-center gap-2">
           <Select defaultValue="USD">
-            <SelectTrigger size="sm" aria-label="Display currency">
+            <SelectTrigger size="sm" aria-label="显示币种">
               <SelectValue />
             </SelectTrigger>
             <SelectContent position="popper" align="end">
@@ -46,7 +45,7 @@ export default function Page() {
           </Select>
           <Button size="sm" type="button">
             <Wallet data-icon="inline-start" />
-            Connect wallet
+            连接钱包
           </Button>
         </div>
       </div>

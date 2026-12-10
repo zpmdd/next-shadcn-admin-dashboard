@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: APP_CONFIG.name,
-    locale: "en_US",
+    locale: "zh_CN",
     url: "/",
     title: APP_CONFIG.meta.title,
     description: APP_CONFIG.meta.description,
@@ -76,7 +76,7 @@ export default function Home() {
           <Link
             className="inline-flex items-center gap-2 text-base font-medium tracking-tight"
             href="/"
-            aria-label="Studio Admin home"
+            aria-label="Studio Admin 首页"
             prefetch={false}
           >
             <AppLogo className="size-4 shrink-0" />

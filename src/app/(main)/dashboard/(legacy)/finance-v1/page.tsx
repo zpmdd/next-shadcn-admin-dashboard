@@ -14,15 +14,15 @@ export default function Page() {
     <div>
       <Tabs className="gap-4" defaultValue="overview">
         <TabsList>
-          <TabsTrigger value="overview">Overview</TabsTrigger>
+          <TabsTrigger value="overview">总览</TabsTrigger>
           <TabsTrigger disabled value="activity">
-            Activity
+            动态
           </TabsTrigger>
           <TabsTrigger disabled value="insights">
-            Insights
+            洞察
           </TabsTrigger>
           <TabsTrigger disabled value="utilities">
-            Utilities
+            公用事业费用
           </TabsTrigger>
         </TabsList>
 

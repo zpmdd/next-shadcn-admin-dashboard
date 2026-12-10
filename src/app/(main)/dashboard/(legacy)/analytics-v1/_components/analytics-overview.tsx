@@ -22,10 +22,10 @@ type RiskView = "risk-view" | "momentum" | "quality";
 type FilterToggleKey = "enterpriseOnly" | "stalledOnly" | "overdueOnly" | "includeRenewals";
 
 const FILTER_OPTIONS: Array<{ key: FilterToggleKey; label: string; summaryLabel: string }> = [
-  { key: "enterpriseOnly", label: "Enterprise only", summaryLabel: "Enterprise" },
-  { key: "stalledOnly", label: "Stalled deals (>14 days)", summaryLabel: "Stalled" },
-  { key: "overdueOnly", label: "Closing date exceeded", summaryLabel: "Overdue" },
-  { key: "includeRenewals", label: "Include renewals", summaryLabel: "Renewals" },
+  { key: "enterpriseOnly", label: "仅企业客户", summaryLabel: "企业版" },
+  { key: "stalledOnly", label: "停滞商机（超过 14 天）", summaryLabel: "停滞" },
+  { key: "overdueOnly", label: "已超过预计成交日期", summaryLabel: "已逾期" },
+  { key: "includeRenewals", label: "包含续约", summaryLabel: "续约" },
 ];
 
 const riskViews: Array<{
@@ -35,43 +35,43 @@ const riskViews: Array<{
 }> = [
   {
     value: "risk-view",
-    label: "Risk view",
-    description: "Early warnings",
+    label: "风险视图",
+    description: "早期预警",
   },
   {
     value: "momentum",
-    label: "Momentum",
-    description: "Trend direction",
+    label: "变化势头",
+    description: "趋势方向",
   },
   {
     value: "quality",
-    label: "Quality",
-    description: "Pipeline hygiene",
+    label: "质量",
+    description: "管道质量",
   },
 ];
 
 const RISK_SUMMARY_METRICS = [
   {
     key: "stalled",
-    label: "Stalled Deals",
+    label: "停滞商机",
     value: "8",
     comparatorLabel: "vs previous period",
   },
   {
     key: "risk",
-    label: "Revenue at Risk",
+    label: "风险营收",
     value: "$1,151,000",
     comparatorLabel: "vs previous period",
   },
   {
     key: "win-rate",
-    label: "Win Rate Trend",
+    label: "赢单率趋势",
     value: "+8.3pp",
     comparatorLabel: "vs previous period",
   },
   {
     key: "cycle",
-    label: "Sales Cycle Drift",
+    label: "销售周期偏移",
     value: "+2.3 days",
     comparatorLabel: "vs previous period",
   },
@@ -114,7 +114,7 @@ export function AnalyticsOverview() {
           <DateRangePicker value={dateRange} onChange={handleDateRangeChange} />
           <Button variant="secondary">
             <Download />
-            Export
+            导出
           </Button>
         </div>
       </div>
@@ -135,7 +135,7 @@ function buildRevenueChartData(from: Date, to: Date) {
     currentRevenue = Math.max(minRevenue, Math.min(maxRevenue, nextRevenue));
 
     return {
-      day: format(day, "MMM d"),
+      day: format(day, "M月d日"),
       revenue: currentRevenue,
     };
   });
@@ -144,7 +144,7 @@ function buildRevenueChartData(from: Date, to: Date) {
 function SummaryRow({ revenueSeries }: { revenueSeries: Array<{ day: string; revenue: number }> }) {
   const revenueChartConfig = {
     revenue: {
-      label: "Revenue",
+      label: "营收",
       color: "var(--chart-1)",
     },
   } satisfies ChartConfig;
@@ -159,7 +159,7 @@ function SummaryRow({ revenueSeries }: { revenueSeries: Array<{ day: string; rev
     <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
       <div className="min-w-0 space-y-2">
         <div>
-          <div className="text-muted-foreground text-sm font-medium">Revenue</div>
+          <div className="text-muted-foreground text-sm font-medium">营收</div>
           <div className="text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">$1,248,000</div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -168,9 +168,9 @@ function SummaryRow({ revenueSeries }: { revenueSeries: Array<{ day: string; rev
         </div>
 
         <div className="text-muted-foreground flex flex-wrap items-center gap-2 text-sm">
-          <span>Previous $1,141,000</span>
+          <span>上一周期 $1,141,000</span>
           <Badge variant="outline" className="text-xs font-medium">
-            Risk Ladder 30
+            风险分级 30
           </Badge>
         </div>
         <div>
@@ -188,14 +188,14 @@ function SummaryRow({ revenueSeries }: { revenueSeries: Array<{ day: string; rev
               />
             </ComposedChart>
           </ChartContainer>
-          <span className="text-muted-foreground text-xs">Selected range</span>
+          <span className="text-muted-foreground text-xs">所选时间段</span>
         </div>
       </div>
 
       <Card className="min-w-0 py-4 shadow-xs xl:col-span-2">
         <CardHeader className="px-4">
-          <CardTitle>Risk summary</CardTitle>
-          <CardDescription>Core risk signals vs previous period</CardDescription>
+          <CardTitle>风险概览</CardTitle>
+          <CardDescription>核心风险指标与上一周期对比</CardDescription>
         </CardHeader>
         <CardContent className="grid grid-cols-1 gap-4 px-4 sm:grid-cols-2 xl:grid-cols-4 xl:gap-0 xl:divide-x xl:[&>div]:px-5 xl:[&>div:first-child]:pl-0 xl:[&>div:last-child]:pr-0">
           {RISK_SUMMARY_METRICS.map((item) => (
@@ -281,7 +281,7 @@ function FiltersPopover({
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button variant="outline" aria-expanded={open}>
-            Filters
+            筛选
             <Badge className="tabular-nums" variant="secondary">
               {activeCount}
             </Badge>
@@ -290,9 +290,9 @@ function FiltersPopover({
         <PopoverContent align="start" className="w-72">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold">Filters</h3>
+              <h3 className="text-sm font-semibold">筛选</h3>
               <Badge variant="outline" className="text-xs font-medium tabular-nums">
-                Risk Ladder 30
+                风险分级 30
               </Badge>
             </div>
             <div className="space-y-3">
@@ -311,7 +311,7 @@ function FiltersPopover({
       </Popover>
 
       <span className="text-muted-foreground text-sm">
-        Showing: <span className="font-medium">{summarizeFilterState(selectedFilters)}</span>
+        显示： <span className="font-medium">{summarizeFilterState(selectedFilters)}</span>
       </span>
     </div>
   );

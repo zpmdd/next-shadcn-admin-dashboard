@@ -29,15 +29,15 @@ export function InvoicePreview({ invoice }: { invoice: InvoiceFormValues }) {
       <PrintInvoice invoice={invoice} />
       <div className="bg-card flex flex-col rounded-xl border">
         <div className="flex items-center justify-between px-4 py-4">
-          <h2 className="text-lg font-medium">Preview</h2>
+          <h2 className="text-lg font-medium">预览</h2>
           <ButtonGroup>
             <Button type="button" variant="outline" onClick={handlePrint}>
               <Printer data-icon="inline-start" />
-              Print
+              打印
             </Button>
             <Button type="button" variant="outline">
               <Download data-icon="inline-start" />
-              Download PDF
+              下载 PDF
             </Button>
           </ButtonGroup>
         </div>
@@ -47,9 +47,7 @@ export function InvoicePreview({ invoice }: { invoice: InvoiceFormValues }) {
           className="@container/preview relative min-h-[calc(100svh-15rem)] flex-1 rounded-b-xl bg-stone-200 p-4 dark:bg-stone-800"
         >
           {paperLayout === null ? (
-            <div className="text-muted-foreground absolute inset-0 grid place-items-center text-sm">
-              Loading Preview
-            </div>
+            <div className="text-muted-foreground absolute inset-0 grid place-items-center text-sm">正在加载预览</div>
           ) : null}
           <div
             style={{

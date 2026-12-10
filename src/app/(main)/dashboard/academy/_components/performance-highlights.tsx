@@ -56,7 +56,7 @@ const performanceHighlights = [
 
 const chartConfig = {
   duration: {
-    label: "Score",
+    label: "分数",
     color: "var(--chart-3)",
   },
 } satisfies ChartConfig;
@@ -167,9 +167,9 @@ export function PerformanceHighlights() {
   return (
     <Card className="h-full">
       <CardHeader>
-        <CardTitle className="text-sm">Performance Highlights</CardTitle>
+        <CardTitle className="text-sm">成绩亮点</CardTitle>
         <CardAction className="text-muted-foreground flex items-center gap-1 text-xs">
-          View Insights <ArrowRight className="size-4" />
+          查看洞察 <ArrowRight className="size-4" />
         </CardAction>
       </CardHeader>
       <CardContent>

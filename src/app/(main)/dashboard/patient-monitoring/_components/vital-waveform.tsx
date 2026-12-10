@@ -22,7 +22,7 @@ interface VitalWaveformProps {
 
 const waveformChartConfig = {
   signal: {
-    label: "Signal",
+    label: "信号",
     color: "currentColor",
   },
 } satisfies ChartConfig;

@@ -118,7 +118,7 @@ export function Tasks({ data }: TasksProps) {
           ) : (
             <TableRow>
               <TableCell colSpan={table.getVisibleLeafColumns().length} className="h-24 text-center">
-                No results.
+                未找到结果。
               </TableCell>
             </TableRow>
           )}
@@ -126,12 +126,11 @@ export function Tasks({ data }: TasksProps) {
       </Table>
       <div className="flex flex-col gap-3 border-t px-4 py-4 md:flex-row md:items-center md:justify-between">
         <div className="text-muted-foreground text-sm">
-          {table.getFilteredSelectedRowModel().rows.length} of {table.getFilteredRowModel().rows.length} row(s)
-          selected.
+          已选中 {table.getFilteredSelectedRowModel().rows.length} 行，共 {table.getFilteredRowModel().rows.length} 行。
         </div>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end sm:gap-6 lg:gap-8">
           <div className="flex items-center gap-2">
-            <p className="text-muted-foreground text-sm font-medium">Rows per page</p>
+            <p className="text-muted-foreground text-sm font-medium">每页行数</p>
             <Select
               value={`${table.state.pagination.pageSize}`}
               onValueChange={(value) => {
@@ -153,14 +152,14 @@ export function Tasks({ data }: TasksProps) {
             </Select>
           </div>
           <div className="flex w-24 items-center justify-start text-sm font-medium sm:justify-center">
-            Page {currentPage} of {pageCount}
+            第 {currentPage} 页，共 {pageCount} 页
           </div>
-          <Pagination className="mx-0 w-auto justify-start sm:justify-end">
+          <Pagination aria-label="分页" className="mx-0 w-auto justify-start sm:justify-end">
             <PaginationContent className="gap-1">
               <PaginationItem className="hidden lg:block">
                 <PaginationLink
                   href="#"
-                  aria-label="Go to first page"
+                  aria-label="前往第一页"
                   aria-disabled={!canPreviousPage}
                   className={cn(!canPreviousPage && "pointer-events-none opacity-50")}
                   onClick={(event) => {
@@ -173,8 +172,9 @@ export function Tasks({ data }: TasksProps) {
               </PaginationItem>
               <PaginationItem>
                 <PaginationPrevious
+                  aria-label="前往上一页"
                   href="#"
-                  text="Prev"
+                  text="上一页"
                   aria-disabled={!canPreviousPage}
                   className={cn(!canPreviousPage && "pointer-events-none opacity-50")}
                   onClick={(event) => {
@@ -209,6 +209,8 @@ export function Tasks({ data }: TasksProps) {
               ) : null}
               <PaginationItem>
                 <PaginationNext
+                  aria-label="前往下一页"
+                  text="下一页"
                   href="#"
                   aria-disabled={!canNextPage}
                   className={cn(!canNextPage && "pointer-events-none opacity-50")}
@@ -221,7 +223,7 @@ export function Tasks({ data }: TasksProps) {
               <PaginationItem className="hidden lg:block">
                 <PaginationLink
                   href="#"
-                  aria-label="Go to last page"
+                  aria-label="前往最后一页"
                   aria-disabled={!canNextPage}
                   className={cn(!canNextPage && "pointer-events-none opacity-50")}
                   onClick={(event) => {

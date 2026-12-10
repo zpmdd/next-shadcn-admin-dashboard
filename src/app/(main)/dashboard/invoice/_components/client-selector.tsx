@@ -15,10 +15,10 @@ export function ClientSelector() {
   return (
     <section className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-medium tracking-tight">Billed To</h2>
+        <h2 className="font-medium tracking-tight">收票方</h2>
         <Button type="button" variant="ghost" size="sm">
           <Plus data-icon="inline-start" />
-          Add New Client
+          添加客户
         </Button>
       </div>
 
@@ -30,7 +30,7 @@ export function ClientSelector() {
 
           return (
             <Field className="gap-1">
-              <FieldLabel className="text-xs">Client</FieldLabel>
+              <FieldLabel className="text-xs">客户</FieldLabel>
               <Select
                 value={selectedClient.id}
                 onValueChange={(clientId) => {
@@ -42,7 +42,7 @@ export function ClientSelector() {
                 }}
               >
                 <SelectTrigger className="w-full data-[size=default]:h-auto">
-                  <SelectValue placeholder="Select client">
+                  <SelectValue placeholder="选择客户">
                     <div className="flex items-center gap-1.5">
                       <Avatar className="after:rounded-md">
                         <AvatarFallback className="bg-card text-foreground rounded-md">

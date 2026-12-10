@@ -16,6 +16,7 @@ import {
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { DataTableFeatures } from "@/lib/data-table-features";
+import { displayLabel } from "@/lib/display-labels";
 
 import type { Role } from "./data";
 
@@ -86,7 +87,7 @@ export function RolesTable({ table }: { table: ReactTable<DataTableFeatures, Rol
           ) : (
             <TableRow>
               <TableCell colSpan={colCount} className="text-muted-foreground h-24 text-center">
-                No results.
+                未找到结果。
               </TableCell>
             </TableRow>
           )}
@@ -95,14 +96,15 @@ export function RolesTable({ table }: { table: ReactTable<DataTableFeatures, Rol
 
       <div className="border-border/70 flex items-center border-t p-4">
         <div className="text-muted-foreground text-sm">
-          Showing {start} to {end} of {filteredRows.length} roles
+          显示第 {start}–{end} 个角色，共 {filteredRows.length} 个
         </div>
 
         <div className="mx-auto">
-          <Pagination className="mx-0 w-auto justify-center">
+          <Pagination aria-label="分页" className="mx-0 w-auto justify-center">
             <PaginationContent>
               <PaginationItem>
                 <PaginationPrevious
+                  aria-label="前往上一页"
                   size="sm"
                   href="#"
                   text=""
@@ -127,6 +129,7 @@ export function RolesTable({ table }: { table: ReactTable<DataTableFeatures, Rol
               </PaginationItem>
               <PaginationItem>
                 <PaginationNext
+                  aria-label="前往下一页"
                   size="sm"
                   href="#"
                   text=""
@@ -142,7 +145,7 @@ export function RolesTable({ table }: { table: ReactTable<DataTableFeatures, Rol
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-muted-foreground text-sm">Rows per page</span>
+          <span className="text-muted-foreground text-sm">每页行数</span>
           <Select
             value={`${pageSize}`}
             onValueChange={(v) => {
@@ -179,9 +182,9 @@ function TableBodyGroup({
     <>
       <TableRow className="bg-muted h-10">
         <TableCell className="text-foreground/60 px-4 text-sm" colSpan={colCount}>
-          {group.label}{" "}
+          {displayLabel(group.label)}{" "}
           <Badge variant="outline" className="text-muted-foreground ml-2 rounded-sm bg-transparent text-xs">
-            {group.rows.length} of {totalCount}
+            {group.rows.length} / {totalCount}
           </Badge>
         </TableCell>
       </TableRow>

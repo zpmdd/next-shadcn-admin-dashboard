@@ -29,7 +29,7 @@ export interface InfrastructureGroup {
 
 export const infrastructureGroups: InfrastructureGroup[] = [
   {
-    name: "Admin Console",
+    name: "管理控制台",
     organization: "Weblabs Studio",
     rows: [
       {
@@ -50,7 +50,7 @@ export const infrastructureGroups: InfrastructureGroup[] = [
     ],
   },
   {
-    name: "Analytics",
+    name: "数据分析",
     organization: "Aiy Cap",
     rows: [
       {
@@ -86,7 +86,7 @@ export const infrastructureGroups: InfrastructureGroup[] = [
     ],
   },
   {
-    name: "Kanban",
+    name: "看板任务",
     organization: "Storeframe",
     rows: [
       {
@@ -107,7 +107,7 @@ export const infrastructureGroups: InfrastructureGroup[] = [
     ],
   },
   {
-    name: "Inbox",
+    name: "收件箱",
     organization: "Acme Corp",
     rows: [],
   },

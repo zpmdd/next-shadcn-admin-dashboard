@@ -81,19 +81,19 @@ export const defaultInvoiceValues: InvoiceFormValues = {
   items: [
     {
       id: "hosting",
-      description: "Cloud hosting services",
+      description: "云托管服务",
       quantity: 1,
       unitPrice: 3500,
     },
     {
       id: "analytics",
-      description: "Data analytics report",
+      description: "数据分析报告",
       quantity: 2,
       unitPrice: 750,
     },
     {
       id: "support",
-      description: "Technical support retainer",
+      description: "技术支持服务费",
       quantity: 1,
       unitPrice: 400,
     },
@@ -103,22 +103,22 @@ export const defaultInvoiceValues: InvoiceFormValues = {
 export const invoiceTaxOptions: InvoiceTaxOption[] = [
   {
     id: "gst",
-    name: "GST",
+    name: "商品及服务税",
     rate: 18,
   },
   {
     id: "vat",
-    name: "VAT",
+    name: "增值税",
     rate: 12,
   },
   {
     id: "service-tax",
-    name: "Service Tax",
+    name: "服务税",
     rate: 10,
   },
   {
     id: "none",
-    name: "No Tax",
+    name: "免税",
     rate: 0,
   },
 ];

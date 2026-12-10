@@ -57,7 +57,7 @@ export function ProductImagesField({ files, onChange, onBlur, inputRef, error }:
 
   return (
     <Field data-invalid={!!error}>
-      <FieldLabel htmlFor="add-product-images-trigger">Product images (optional)</FieldLabel>
+      <FieldLabel htmlFor="add-product-images-trigger">商品图片（可选）</FieldLabel>
       <input
         ref={fileInputRef}
         type="file"
@@ -91,12 +91,14 @@ export function ProductImagesField({ files, onChange, onBlur, inputRef, error }:
         aria-describedby={error ? "add-product-images-help add-product-images-error" : "add-product-images-help"}
       >
         <ImagePlus data-icon="inline-start" />
-        Add images
+        添加图片
       </Button>
-      <FieldDescription id="add-product-images-help">Up to 5 JPG, PNG, or WebP images, 5 MB each.</FieldDescription>
+      <FieldDescription id="add-product-images-help">
+        最多上传 5 张 JPG、PNG 或 WebP 图片，每张不超过 5 MB。
+      </FieldDescription>
       {error && <FieldError id="add-product-images-error">{error}</FieldError>}
       {previews.length > 0 && (
-        <AttachmentGroup aria-label="Selected product images">
+        <AttachmentGroup aria-label="已选择的商品图片">
           {previews.map(({ file, url, rejection }, index) => (
             <Attachment
               key={`${file.name}-${file.size}-${file.lastModified}`}
@@ -123,7 +125,7 @@ export function ProductImagesField({ files, onChange, onBlur, inputRef, error }:
                 <AttachmentAction
                   type="button"
                   variant="secondary"
-                  aria-label={`Remove ${file.name}`}
+                  aria-label={`移除 ${file.name}`}
                   onClick={() => onChange(files.filter((item) => item !== file))}
                 >
                   <X />
@@ -135,7 +137,7 @@ export function ProductImagesField({ files, onChange, onBlur, inputRef, error }:
       )}
       {files.length > 0 && (
         <Button type="button" variant="ghost" size="sm" className="w-fit" onClick={() => onChange([])}>
-          Clear images
+          清除图片
         </Button>
       )}
     </Field>

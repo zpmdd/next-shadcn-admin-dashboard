@@ -15,6 +15,7 @@ import {
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { displayLabel } from "@/lib/display-labels";
 
 import { type Category, categories, type Product, type ProductStatus, statuses } from "./data";
 
@@ -39,8 +40,8 @@ export function ProductForm({ product, products, onClose, onSave }: ProductFormP
     >
       <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>{product ? "Edit product" : "Add product"}</DialogTitle>
-          <DialogDescription>Update your demo catalog. Changes last until you reload this page.</DialogDescription>
+          <DialogTitle>{product ? "编辑商品" : "添加商品"}</DialogTitle>
+          <DialogDescription>更新演示商品目录，改动在重新加载页面前有效。</DialogDescription>
         </DialogHeader>
         <form
           className="flex flex-col gap-5"
@@ -75,7 +76,7 @@ export function ProductForm({ product, products, onClose, onSave }: ProductFormP
         >
           <FieldGroup>
             <Field>
-              <FieldLabel htmlFor="product-name">Product name</FieldLabel>
+              <FieldLabel htmlFor="product-name">商品名称</FieldLabel>
               <Input id="product-name" name="name" defaultValue={product?.name} required maxLength={100} />
             </Field>
             <Field data-invalid={!!error}>
@@ -94,7 +95,7 @@ export function ProductForm({ product, products, onClose, onSave }: ProductFormP
             </Field>
             <FieldGroup className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field>
-                <FieldLabel htmlFor="product-category">Category</FieldLabel>
+                <FieldLabel htmlFor="product-category">分类</FieldLabel>
                 <Select value={category} onValueChange={(value) => setCategory(value as Category)}>
                   <SelectTrigger id="product-category" className="w-full">
                     <SelectValue />
@@ -103,7 +104,7 @@ export function ProductForm({ product, products, onClose, onSave }: ProductFormP
                     <SelectGroup>
                       {categories.map((item) => (
                         <SelectItem key={item} value={item}>
-                          {item}
+                          {displayLabel(item)}
                         </SelectItem>
                       ))}
                     </SelectGroup>
@@ -111,7 +112,7 @@ export function ProductForm({ product, products, onClose, onSave }: ProductFormP
                 </Select>
               </Field>
               <Field>
-                <FieldLabel htmlFor="product-status">Status</FieldLabel>
+                <FieldLabel htmlFor="product-status">状态</FieldLabel>
                 <Select value={status} onValueChange={(value) => setStatus(value as ProductStatus)}>
                   <SelectTrigger id="product-status" className="w-full">
                     <SelectValue />
@@ -120,7 +121,7 @@ export function ProductForm({ product, products, onClose, onSave }: ProductFormP
                     <SelectGroup>
                       {statuses.map((item) => (
                         <SelectItem key={item} value={item}>
-                          {item}
+                          {displayLabel(item)}
                         </SelectItem>
                       ))}
                     </SelectGroup>
@@ -128,7 +129,7 @@ export function ProductForm({ product, products, onClose, onSave }: ProductFormP
                 </Select>
               </Field>
               <Field>
-                <FieldLabel htmlFor="product-price">Price (USD)</FieldLabel>
+                <FieldLabel htmlFor="product-price">价格（美元）</FieldLabel>
                 <Input
                   id="product-price"
                   name="price"
@@ -141,7 +142,7 @@ export function ProductForm({ product, products, onClose, onSave }: ProductFormP
                 />
               </Field>
               <Field>
-                <FieldLabel htmlFor="product-stock">Stock quantity</FieldLabel>
+                <FieldLabel htmlFor="product-stock">库存数量</FieldLabel>
                 <Input
                   id="product-stock"
                   name="stock"
@@ -158,10 +159,10 @@ export function ProductForm({ product, products, onClose, onSave }: ProductFormP
           <DialogFooter>
             <DialogClose asChild>
               <Button type="button" variant="outline">
-                Cancel
+                取消
               </Button>
             </DialogClose>
-            <Button type="submit">{product ? "Save changes" : "Add product"}</Button>
+            <Button type="submit">{product ? "保存更改" : "添加商品"}</Button>
           </DialogFooter>
         </form>
       </DialogContent>

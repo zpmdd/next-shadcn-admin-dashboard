@@ -20,20 +20,21 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/c
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { displayLabel } from "@/lib/display-labels";
 
 import { categories, statuses } from "./data";
 import { maxProductImageSize, ProductImagesField, productImageTypes } from "./product-images-field";
 
 const productSchema = z.object({
-  name: z.string().trim().min(1, "Enter a product name.").max(100, "Use 100 characters or fewer."),
-  description: z.string().trim().min(1, "Enter a product description.").max(2000, "Use 2,000 characters or fewer."),
+  name: z.string().trim().min(1, "请输入商品名称。").max(100, "最多填写 100 个字符。"),
+  description: z.string().trim().min(1, "请输入商品说明。").max(2000, "最多填写 2,000 个字符。"),
   images: z
     .array(z.custom<File>((value) => typeof File !== "undefined" && value instanceof File))
-    .max(5, "Select up to 5 images.")
-    .refine((files) => files.every((file) => productImageTypes.includes(file.type)), "Use JPG, PNG, or WebP images.")
+    .max(5, "最多选择 5 张图片。")
+    .refine((files) => files.every((file) => productImageTypes.includes(file.type)), "请选择 JPG、PNG 或 WebP 图片。")
     .refine(
       (files) => files.every((file) => file.size > 0 && file.size <= maxProductImageSize),
-      "Each image must be non-empty and no larger than 5 MB.",
+      "每张图片须为非空文件，且不大于 5 MB。",
     ),
   sku: z
     .string()
@@ -84,18 +85,18 @@ export function AddProductDrawer() {
       <DrawerTrigger asChild>
         <Button size="sm">
           <PackagePlus data-icon="inline-start" />
-          Add product
+          添加商品
         </Button>
       </DrawerTrigger>
       <DrawerContent className="data-[vaul-drawer-direction=right]:w-full data-[vaul-drawer-direction=right]:sm:max-w-lg">
         <DrawerHeader className="shrink-0 border-b">
           <div className="flex items-start justify-between gap-3">
             <div className="flex flex-col gap-1">
-              <DrawerTitle>Add product</DrawerTitle>
-              <DrawerDescription>Enter product details, pricing, and inventory.</DrawerDescription>
+              <DrawerTitle>添加商品</DrawerTitle>
+              <DrawerDescription>填写商品详情、价格和库存。</DrawerDescription>
             </div>
             <DrawerClose asChild>
-              <Button variant="ghost" size="icon-sm" aria-label="Close add product">
+              <Button variant="ghost" size="icon-sm" aria-label="关闭添加商品">
                 <X />
               </Button>
             </DrawerClose>
@@ -105,10 +106,10 @@ export function AddProductDrawer() {
           <div className="min-h-0 flex-1 overflow-y-auto p-4">
             <FieldGroup>
               <Field data-invalid={!!errors.name}>
-                <FieldLabel htmlFor="add-product-name">Product name</FieldLabel>
+                <FieldLabel htmlFor="add-product-name">商品名称</FieldLabel>
                 <Input
                   id="add-product-name"
-                  placeholder="e.g. Organic Cotton Crew Tee"
+                  placeholder="例如：有机棉圆领 T 恤"
                   autoComplete="off"
                   aria-invalid={!!errors.name}
                   aria-describedby={errors.name ? "add-product-name-error" : undefined}
@@ -117,12 +118,12 @@ export function AddProductDrawer() {
                 {errors.name && <FieldError id="add-product-name-error">{errors.name.message}</FieldError>}
               </Field>
               <Field data-invalid={!!errors.description}>
-                <FieldLabel htmlFor="add-product-description">Description</FieldLabel>
+                <FieldLabel htmlFor="add-product-description">说明</FieldLabel>
                 <Textarea
                   id="add-product-description"
                   rows={4}
                   className="max-h-48 min-h-24"
-                  placeholder="Describe the product, materials, and key features."
+                  placeholder="描述商品、材质及其主要特点。"
                   aria-invalid={!!errors.description}
                   aria-describedby={errors.description ? "add-product-description-error" : undefined}
                   {...form.register("description")}
@@ -151,7 +152,7 @@ export function AddProductDrawer() {
                 <FieldLabel htmlFor="add-product-sku">SKU</FieldLabel>
                 <Input
                   id="add-product-sku"
-                  placeholder="e.g. CL-TEE-105"
+                  placeholder="例如：CL-TEE-105"
                   autoComplete="off"
                   aria-invalid={!!errors.sku}
                   aria-describedby={errors.sku ? "add-product-sku-error" : undefined}
@@ -165,7 +166,7 @@ export function AddProductDrawer() {
                   control={form.control}
                   render={({ field, fieldState }) => (
                     <Field data-invalid={fieldState.invalid}>
-                      <FieldLabel htmlFor="add-product-category">Category</FieldLabel>
+                      <FieldLabel htmlFor="add-product-category">分类</FieldLabel>
                       <Select name={field.name} value={field.value} onValueChange={field.onChange}>
                         <SelectTrigger
                           id="add-product-category"
@@ -181,7 +182,7 @@ export function AddProductDrawer() {
                           <SelectGroup>
                             {categories.map((category) => (
                               <SelectItem key={category} value={category}>
-                                {category}
+                                {displayLabel(category)}
                               </SelectItem>
                             ))}
                           </SelectGroup>
@@ -198,7 +199,7 @@ export function AddProductDrawer() {
                   control={form.control}
                   render={({ field, fieldState }) => (
                     <Field data-invalid={fieldState.invalid}>
-                      <FieldLabel htmlFor="add-product-status">Status</FieldLabel>
+                      <FieldLabel htmlFor="add-product-status">状态</FieldLabel>
                       <Select name={field.name} value={field.value} onValueChange={field.onChange}>
                         <SelectTrigger
                           id="add-product-status"
@@ -214,7 +215,7 @@ export function AddProductDrawer() {
                           <SelectGroup>
                             {statuses.map((status) => (
                               <SelectItem key={status} value={status}>
-                                {status}
+                                {displayLabel(status)}
                               </SelectItem>
                             ))}
                           </SelectGroup>
@@ -227,7 +228,7 @@ export function AddProductDrawer() {
                   )}
                 />
                 <Field data-invalid={!!errors.price}>
-                  <FieldLabel htmlFor="add-product-price">Price (USD)</FieldLabel>
+                  <FieldLabel htmlFor="add-product-price">价格（美元）</FieldLabel>
                   <Input
                     id="add-product-price"
                     type="number"
@@ -242,7 +243,7 @@ export function AddProductDrawer() {
                   {errors.price && <FieldError id="add-product-price-error">{errors.price.message}</FieldError>}
                 </Field>
                 <Field data-invalid={!!errors.stock}>
-                  <FieldLabel htmlFor="add-product-stock">Stock quantity</FieldLabel>
+                  <FieldLabel htmlFor="add-product-stock">库存数量</FieldLabel>
                   <Input
                     id="add-product-stock"
                     type="number"
@@ -257,17 +258,17 @@ export function AddProductDrawer() {
                 </Field>
               </FieldGroup>
               {form.formState.isSubmitSuccessful && form.formState.isValid && (
-                <FieldDescription role="status">Product details are valid.</FieldDescription>
+                <FieldDescription role="status">商品信息校验通过。</FieldDescription>
               )}
             </FieldGroup>
           </div>
           <DrawerFooter className="shrink-0 border-t sm:flex-row sm:justify-end">
             <DrawerClose asChild>
               <Button type="button" variant="outline">
-                Cancel
+                取消
               </Button>
             </DrawerClose>
-            <Button type="submit">Validate product</Button>
+            <Button type="submit">校验商品</Button>
           </DrawerFooter>
         </form>
       </DrawerContent>

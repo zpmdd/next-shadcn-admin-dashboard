@@ -30,6 +30,7 @@ import {
 } from "@/components/ui/pagination";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { dataTableFeatures } from "@/lib/data-table-features";
+import { displayLabel } from "@/lib/display-labels";
 
 import { opportunitiesColumns } from "./opportunities-table/columns";
 import opportunitiesData from "./opportunities-table/data.json";
@@ -94,15 +95,13 @@ export function OpportunitiesSection() {
     <section>
       <Card>
         <CardHeader>
-          <CardTitle className="leading-none">Recent Opportunities</CardTitle>
-          <CardDescription>
-            Track qualified leads moving through discovery, proposal, and closing stages.
-          </CardDescription>
+          <CardTitle className="leading-none">近期商机</CardTitle>
+          <CardDescription>跟踪符合条件的线索从需求沟通、方案提交到成交的进展。</CardDescription>
           <CardAction>
             <div className="flex items-center gap-2">
               <Input
                 className="h-7 w-44 md:w-52"
-                placeholder="Search deals..."
+                placeholder="搜索商机…"
                 value={searchQuery}
                 onChange={(event) => {
                   table.setGlobalFilter(event.target.value || undefined);
@@ -113,7 +112,7 @@ export function OpportunitiesSection() {
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline" size="sm">
                     <ListFilter data-icon="inline-start" />
-                    Stage
+                    阶段
                     <ChevronDownIcon data-icon="inline-end" />
                   </Button>
                 </DropdownMenuTrigger>
@@ -127,7 +126,7 @@ export function OpportunitiesSection() {
                   >
                     {stageOptions.map((option) => (
                       <DropdownMenuRadioItem key={option} value={option}>
-                        {option === "all" ? "All stages" : option}
+                        {option === "all" ? "全部阶段" : displayLabel(option)}
                       </DropdownMenuRadioItem>
                     ))}
                   </DropdownMenuRadioGroup>
@@ -137,7 +136,7 @@ export function OpportunitiesSection() {
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline" size="sm">
                     <ListFilter data-icon="inline-start" />
-                    Health
+                    健康度
                     <ChevronDownIcon data-icon="inline-end" />
                   </Button>
                 </DropdownMenuTrigger>
@@ -151,7 +150,7 @@ export function OpportunitiesSection() {
                   >
                     {healthOptions.map((option) => (
                       <DropdownMenuRadioItem key={option} value={option}>
-                        {option === "all" ? "All health" : option}
+                        {option === "all" ? "全部健康度" : displayLabel(option)}
                       </DropdownMenuRadioItem>
                     ))}
                   </DropdownMenuRadioGroup>
@@ -188,7 +187,7 @@ export function OpportunitiesSection() {
                 ) : (
                   <TableRow>
                     <TableCell colSpan={table.getVisibleLeafColumns().length} className="h-24 text-center">
-                      No results.
+                      未找到结果。
                     </TableCell>
                   </TableRow>
                 )}
@@ -197,13 +196,15 @@ export function OpportunitiesSection() {
           </div>
           <div className="flex items-center justify-between gap-4 px-4 pb-1">
             <p className="text-muted-foreground text-sm">
-              Viewing {visibleOpportunityCount} out of {filteredOpportunityCount.toLocaleString()} opportunities
+              显示 {visibleOpportunityCount} 共 {filteredOpportunityCount.toLocaleString("zh-CN")} 个商机
             </p>
 
-            <Pagination className="mx-0 w-auto justify-end">
+            <Pagination aria-label="分页" className="mx-0 w-auto justify-end">
               <PaginationContent className="gap-1.5">
                 <PaginationItem>
                   <PaginationPrevious
+                    aria-label="前往上一页"
+                    text="上一页"
                     href="#"
                     className={!table.getCanPreviousPage() ? "pointer-events-none opacity-50" : undefined}
                     onClick={(event) => {
@@ -238,6 +239,8 @@ export function OpportunitiesSection() {
                 ) : null}
                 <PaginationItem>
                   <PaginationNext
+                    aria-label="前往下一页"
+                    text="下一页"
                     href="#"
                     className={!table.getCanNextPage() ? "pointer-events-none opacity-50" : undefined}
                     onClick={(event) => {

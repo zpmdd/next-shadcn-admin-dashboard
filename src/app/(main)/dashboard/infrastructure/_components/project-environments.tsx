@@ -29,6 +29,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { displayLabel } from "@/lib/display-labels";
 
 import type { InfrastructureEnvironment, InfrastructureGroup } from "./infrastructure-data";
 
@@ -54,7 +55,7 @@ export function ProjectEnvironments({ group }: { group: InfrastructureGroup }) {
         <div className="flex w-full items-center justify-between gap-2 sm:ml-auto sm:w-auto sm:justify-end">
           <Button variant="ghost" size="sm" className="-ml-1.5 sm:ml-0">
             <Plus data-icon="inline-start" />
-            Add Environment
+            添加环境
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -67,31 +68,31 @@ export function ProjectEnvironments({ group }: { group: InfrastructureGroup }) {
                 {group.rows.length > 0 ? (
                   <DropdownMenuItem>
                     <FileText />
-                    Activity Logs
+                    活动日志
                   </DropdownMenuItem>
                 ) : null}
                 <DropdownMenuItem>
                   <Terminal />
-                  Open Console
+                  打开控制台
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <Settings />
-                  Project Settings
+                  项目设置
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <RefreshCw />
-                  Sync Status
+                  同步状态
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <Bell />
-                  Manage Alerts
+                  管理告警
                 </DropdownMenuItem>
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
                 <DropdownMenuItem>
                   <Copy />
-                  Copy Project ID
+                  复制项目编号
                 </DropdownMenuItem>
               </DropdownMenuGroup>
             </DropdownMenuContent>
@@ -125,16 +126,16 @@ function EnvironmentTable({ rows }: { rows: InfrastructureEnvironment[] }) {
           <TableRow>
             <TableHead className="font-medium">
               <span className="inline-flex items-center gap-1">
-                Domain <ArrowUpDown className="size-4" />
+                域名 <ArrowUpDown className="size-4" />
               </span>
             </TableHead>
-            <TableHead>Platform</TableHead>
-            <TableHead>Environment</TableHead>
-            <TableHead>Health</TableHead>
-            <TableHead>Latency</TableHead>
-            <TableHead>Uptime</TableHead>
-            <TableHead>Resources</TableHead>
-            <TableHead>Server</TableHead>
+            <TableHead>平台</TableHead>
+            <TableHead>环境</TableHead>
+            <TableHead>健康度</TableHead>
+            <TableHead>延迟</TableHead>
+            <TableHead>可用率</TableHead>
+            <TableHead>资源</TableHead>
+            <TableHead>服务器</TableHead>
             <TableHead />
           </TableRow>
         </TableHeader>
@@ -161,7 +162,7 @@ function EnvironmentTable({ rows }: { rows: InfrastructureEnvironment[] }) {
                     row.environment === "Staging" && "bg-sky-500/10 text-sky-600 dark:text-sky-400",
                   )}
                 >
-                  {row.environment}
+                  {displayLabel(row.environment)}
                 </Badge>
               </TableCell>
               <TableCell>
@@ -178,7 +179,7 @@ function EnvironmentTable({ rows }: { rows: InfrastructureEnvironment[] }) {
                       row.status === "Online" ? "bg-emerald-500" : "bg-destructive",
                     )}
                   />
-                  {row.status}
+                  {displayLabel(row.status)}
                 </Badge>
               </TableCell>
               <TableCell>
@@ -196,8 +197,8 @@ function EnvironmentTable({ rows }: { rows: InfrastructureEnvironment[] }) {
               <TableCell>
                 <div className="grid grid-cols-3 gap-4">
                   <ResourceMeter label="CPU" value={row.resources.cpu} />
-                  <ResourceMeter label="RAM" value={row.resources.ram} />
-                  <ResourceMeter label="Disk" value={row.resources.disk} />
+                  <ResourceMeter label="内存" value={row.resources.ram} />
+                  <ResourceMeter label="磁盘" value={row.resources.disk} />
                 </div>
               </TableCell>
               <TableCell>
@@ -223,22 +224,22 @@ function EnvironmentTable({ rows }: { rows: InfrastructureEnvironment[] }) {
                     <DropdownMenuGroup>
                       <DropdownMenuItem>
                         <FileText />
-                        View Logs
+                        查看日志
                       </DropdownMenuItem>
                       <DropdownMenuItem>
                         <Terminal />
-                        Open Console
+                        打开控制台
                       </DropdownMenuItem>
                       <DropdownMenuItem>
                         <RefreshCw />
-                        Restart
+                        重启
                       </DropdownMenuItem>
                     </DropdownMenuGroup>
                     <DropdownMenuSeparator />
                     <DropdownMenuGroup>
                       <DropdownMenuItem>
                         <Copy />
-                        Copy URL
+                        复制链接
                       </DropdownMenuItem>
                     </DropdownMenuGroup>
                   </DropdownMenuContent>
@@ -289,7 +290,7 @@ function EmptyProjectState() {
     <div className="bg-muted/50 flex min-h-24 items-center justify-center border-t p-4">
       <div className="flex items-center gap-2">
         <CircleDashed className="size-4" />
-        <p className="text-sm font-medium">No environments in this project</p>
+        <p className="text-sm font-medium">此项目中没有环境</p>
       </div>
     </div>
   );

@@ -11,9 +11,9 @@ export function InvoiceForm() {
     <div className="bg-card flex flex-col gap-4 rounded-xl border p-4">
       <Tabs defaultValue="invoice">
         <TabsList className="w-full">
-          <TabsTrigger value="invoice">Invoice</TabsTrigger>
-          <TabsTrigger value="payment">Payment</TabsTrigger>
-          <TabsTrigger value="business">Business</TabsTrigger>
+          <TabsTrigger value="invoice">发票</TabsTrigger>
+          <TabsTrigger value="payment">付款</TabsTrigger>
+          <TabsTrigger value="business">企业</TabsTrigger>
         </TabsList>
       </Tabs>
 

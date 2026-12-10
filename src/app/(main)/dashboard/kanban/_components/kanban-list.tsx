@@ -7,6 +7,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { displayLabel } from "@/lib/display-labels";
 import { getInitials } from "@/lib/utils";
 
 import { tagTones } from "./data";
@@ -39,12 +40,12 @@ export function KanbanList({ board, columns }: { board: BoardState; columns: rea
                     {column.title}
                     <span className="text-muted-foreground font-normal tabular-nums">
                       {tasks.length}
-                      <span className="sr-only"> tasks</span>
+                      <span className="sr-only"> 项任务</span>
                     </span>
                     {highPriorityCount > 0 && (
                       <span className="text-muted-foreground ml-auto hidden items-center gap-1.5 text-xs font-normal sm:flex">
                         <Flame className="text-destructive size-3.5" aria-hidden="true" />
-                        {highPriorityCount} high priority
+                        {highPriorityCount} 高优先级
                       </span>
                     )}
                   </CollapsibleTrigger>
@@ -53,7 +54,7 @@ export function KanbanList({ board, columns }: { board: BoardState; columns: rea
                   variant="ghost"
                   size="icon-sm"
                   className="text-muted-foreground"
-                  aria-label={`Add task to ${column.title}`}
+                  aria-label={`在「${column.title}」添加任务`}
                 >
                   <Plus />
                 </Button>
@@ -61,13 +62,13 @@ export function KanbanList({ board, columns }: { board: BoardState; columns: rea
                   variant="ghost"
                   size="icon-sm"
                   className="text-muted-foreground"
-                  aria-label={`${column.title} group actions`}
+                  aria-label={`「${column.title}」分组的操作`}
                 >
                   <MoreVertical />
                 </Button>
               </div>
               <CollapsibleContent>
-                <ul aria-label={`${column.title} tasks`}>
+                <ul aria-label={`「${column.title}」中的任务`}>
                   {tasks.map((task, index) => {
                     const priority = priorityBadgeConfig[task.priority];
                     const PriorityIcon = priority.icon;
@@ -77,17 +78,17 @@ export function KanbanList({ board, columns }: { board: BoardState; columns: rea
                         <Badge
                           variant={priority.variant}
                           className={cn("size-5 rounded-sm p-0", priority.className)}
-                          title={`${task.priority} priority`}
+                          title={`优先级：${displayLabel(task.priority)}`}
                         >
                           <PriorityIcon aria-hidden="true" />
-                          <span className="sr-only">{task.priority} priority</span>
+                          <span className="sr-only">{displayLabel(task.priority)} 优先级</span>
                         </Badge>
                         <div className="flex min-w-0 flex-1 flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-4">
                           <span className="w-full truncate text-sm font-normal sm:w-auto sm:flex-1" title={task.title}>
                             {task.title}
                           </span>
                           <Badge variant="secondary" className={cn("shrink-0", tagTones[task.team])}>
-                            {task.team}
+                            {displayLabel(task.team)}
                           </Badge>
                         </div>
                         <span className="text-muted-foreground hidden shrink-0 items-center gap-2.5 text-xs tabular-nums sm:flex">
@@ -100,31 +101,33 @@ export function KanbanList({ board, columns }: { board: BoardState; columns: rea
                                 <span
                                   key={insight.label}
                                   className="flex items-center gap-1"
-                                  title={`${insight.count} ${insight.label.toLowerCase()}`}
+                                  title={`${insight.count} 项${displayLabel(insight.label)}`}
                                 >
                                   <InsightIcon className="size-3.5" aria-hidden="true" />
                                   {insight.count}
-                                  <span className="sr-only">{insight.label.toLowerCase()}</span>
+                                  <span className="sr-only">{displayLabel(insight.label)}</span>
                                 </span>
                               );
                             })}
                         </span>
                         <span className="text-muted-foreground shrink-0 text-xs tabular-nums">
-                          <span className="sr-only">Due </span>
+                          <span className="sr-only">截止 </span>
                           {task.dueDate}
                         </span>
                         <div className="flex shrink-0 items-center gap-1.5" title={task.owner.name}>
                           <Avatar className={cn("size-6 after:rounded-sm", task.owner.tone)}>
                             <AvatarFallback className="rounded-sm text-[11px]">
                               <span aria-hidden="true">{getInitials(task.owner.name)}</span>
-                              <span className="sr-only">Assigned to {task.owner.name}</span>
+                              <span className="sr-only">负责人 {task.owner.name}</span>
                             </AvatarFallback>
                           </Avatar>
                         </div>
                       </SortableListTask>
                     );
                   })}
-                  {tasks.length === 0 && <li className="text-muted-foreground px-4 py-6 text-sm lg:px-6">No tasks.</li>}
+                  {tasks.length === 0 && (
+                    <li className="text-muted-foreground px-4 py-6 text-sm lg:px-6">没有任务。</li>
+                  )}
                 </ul>
               </CollapsibleContent>
             </Collapsible>

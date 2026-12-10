@@ -20,7 +20,7 @@ export function FileManagerToolbar() {
   return (
     <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
       <InputGroup className="md:max-w-lg">
-        <InputGroupInput placeholder="Search files and folders..." aria-label="Search files and folders" />
+        <InputGroupInput placeholder="搜索文件和文件夹…" aria-label="搜索文件和文件夹" />
         <InputGroupAddon>
           <Search />
         </InputGroupAddon>
@@ -30,16 +30,16 @@ export function FileManagerToolbar() {
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="sm">
               <SlidersHorizontal data-icon="inline-start" />
-              Filter & sort
+              筛选与排序
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-48">
             <DropdownMenuGroup>
-              <DropdownMenuLabel>Show</DropdownMenuLabel>
+              <DropdownMenuLabel>显示</DropdownMenuLabel>
               <DropdownMenuRadioGroup value="all">
-                <DropdownMenuRadioItem value="all">All files</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="starred">Starred</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="shared">Shared</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="all">全部文件</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="starred">已收藏</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="shared">已共享</DropdownMenuRadioItem>
               </DropdownMenuRadioGroup>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
@@ -47,17 +47,17 @@ export function FileManagerToolbar() {
               <DropdownMenuSub>
                 <DropdownMenuSubTrigger>
                   <SlidersHorizontal />
-                  File type
+                  文件类型
                 </DropdownMenuSubTrigger>
                 <DropdownMenuSubContent sideOffset={8}>
                   <DropdownMenuGroup>
                     <DropdownMenuRadioGroup value="all">
-                      <DropdownMenuRadioItem value="all">All types</DropdownMenuRadioItem>
-                      <DropdownMenuRadioItem value="archive">Archive</DropdownMenuRadioItem>
-                      <DropdownMenuRadioItem value="design">Design</DropdownMenuRadioItem>
-                      <DropdownMenuRadioItem value="document">Document</DropdownMenuRadioItem>
+                      <DropdownMenuRadioItem value="all">全部类型</DropdownMenuRadioItem>
+                      <DropdownMenuRadioItem value="archive">压缩文件</DropdownMenuRadioItem>
+                      <DropdownMenuRadioItem value="design">设计文件</DropdownMenuRadioItem>
+                      <DropdownMenuRadioItem value="document">文档</DropdownMenuRadioItem>
                       <DropdownMenuRadioItem value="pdf">PDF</DropdownMenuRadioItem>
-                      <DropdownMenuRadioItem value="spreadsheet">Spreadsheet</DropdownMenuRadioItem>
+                      <DropdownMenuRadioItem value="spreadsheet">电子表格</DropdownMenuRadioItem>
                     </DropdownMenuRadioGroup>
                   </DropdownMenuGroup>
                 </DropdownMenuSubContent>
@@ -65,14 +65,14 @@ export function FileManagerToolbar() {
               <DropdownMenuSub>
                 <DropdownMenuSubTrigger>
                   <ArrowUpDown />
-                  Sort by
+                  排序方式
                 </DropdownMenuSubTrigger>
                 <DropdownMenuSubContent sideOffset={8}>
                   <DropdownMenuGroup>
                     <DropdownMenuRadioGroup value="modified">
-                      <DropdownMenuRadioItem value="modified">Last modified</DropdownMenuRadioItem>
-                      <DropdownMenuRadioItem value="name">Name</DropdownMenuRadioItem>
-                      <DropdownMenuRadioItem value="size">File size</DropdownMenuRadioItem>
+                      <DropdownMenuRadioItem value="modified">最近修改</DropdownMenuRadioItem>
+                      <DropdownMenuRadioItem value="name">名称</DropdownMenuRadioItem>
+                      <DropdownMenuRadioItem value="size">文件大小</DropdownMenuRadioItem>
                     </DropdownMenuRadioGroup>
                   </DropdownMenuGroup>
                 </DropdownMenuSubContent>

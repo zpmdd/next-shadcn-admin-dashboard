@@ -8,8 +8,8 @@ export function QuoteCard() {
           <Quote className="size-6" />
         </div>
         <div className="flex flex-col gap-1">
-          <p className="text-xl leading-none tracking-tight">Small, consistent actions lead to big results.</p>
-          <p className="text-muted-foreground">Keep showing up. You&apos;ve got this.</p>
+          <p className="text-xl leading-none tracking-tight">保持每天的进度，逐步完成目标。</p>
+          <p className="text-muted-foreground">继续保持，你做得到。</p>
         </div>
       </div>
     </section>

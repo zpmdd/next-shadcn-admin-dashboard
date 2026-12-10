@@ -11,9 +11,8 @@ import { TasksSection } from "./_components/tasks-section";
 import { WeeklySummaryCard } from "./_components/weekly-summary-card";
 
 export const metadata: Metadata = {
-  title: "Open Source Productivity Dashboard with shadcn/ui",
-  description:
-    "Explore an open source productivity dashboard with tasks, projects, focus time, notes, schedules, and weekly progress.",
+  title: "工作效率看板 · Studio Admin",
+  description: "集中管理任务、项目、专注时间、笔记、日程和每周进度。",
   alternates: {
     canonical: "/dashboard/productivity",
   },
@@ -25,10 +24,8 @@ export default function Page() {
       <section className="lg:col-span-9">
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-2">
-            <h1 className="text-foreground text-3xl leading-none tracking-tight">Good morning, Arham.</h1>
-            <p className="text-muted-foreground text-lg leading-none">
-              Let&apos;s make today productive and meaningful.
-            </p>
+            <h1 className="text-foreground text-3xl leading-none tracking-tight">早上好，Arham。</h1>
+            <p className="text-muted-foreground text-lg leading-none">安排好今天的工作。</p>
           </div>
           <SummaryCards />
           <TasksSection />

@@ -15,7 +15,7 @@ export function NetWorth() {
             <span className="bg-muted grid size-7 place-content-center rounded-sm">
               <SaudiRiyal className="size-5" />
             </span>
-            Net Worth
+            净资产
           </div>
         </CardTitle>
       </CardHeader>
@@ -23,14 +23,14 @@ export function NetWorth() {
         <div className="space-y-0.5">
           <div className="flex items-center justify-between">
             <p className="text-xl font-medium tabular-nums">{formatCurrency(84250, { noDecimals: true })}</p>
-            <span className="text-xs">+$3,680 MoM</span>
+            <span className="text-xs">环比增加 $3,680</span>
           </div>
-          <p className="text-muted-foreground text-xs">This month</p>
+          <p className="text-muted-foreground text-xs">本月</p>
         </div>
 
         <Separator />
 
-        <p className="text-muted-foreground text-xs">Across all linked accounts</p>
+        <p className="text-muted-foreground text-xs">涵盖全部已关联账户</p>
       </CardContent>
     </Card>
   );

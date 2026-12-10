@@ -52,7 +52,7 @@ export function MailSidebar() {
                   variant="ghost"
                   size="icon-sm"
                   className={accountTriggerClassName}
-                  aria-label={`Open ${selectedAccount.label} menu`}
+                  aria-label={`打开 ${selectedAccount.label} 菜单`}
                 >
                   <AccountMarker account={selectedAccount} isSelected />
                 </Button>
@@ -84,7 +84,7 @@ export function MailSidebar() {
                     key={account.id}
                     className={accountTriggerClassName}
                     value={String(account.id)}
-                    aria-label={`Select ${account.label}`}
+                    aria-label={`选择 ${account.label}`}
                   >
                     <AccountMarker account={account} />
                   </ToggleGroupItem>
@@ -93,7 +93,7 @@ export function MailSidebar() {
 
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon-sm" aria-label="Open account menu">
+                  <Button variant="ghost" size="icon-sm" aria-label="打开账户菜单">
                     <EllipsisVertical />
                   </Button>
                 </DropdownMenuTrigger>
@@ -112,7 +112,7 @@ export function MailSidebar() {
 
         <Button size={isCollapsed ? "icon-sm" : "sm"} variant="outline" className="group-data-[state=expanded]:w-full">
           <PenLine data-icon="inline-start" />
-          <span className="group-data-[state=collapsed]:hidden">New email</span>
+          <span className="group-data-[state=collapsed]:hidden">写邮件</span>
         </Button>
       </SidebarHeader>
       <SidebarContent>
@@ -121,7 +121,7 @@ export function MailSidebar() {
         </SidebarGroup>
 
         <SidebarGroup>
-          <SidebarGroupLabel className="font-normal">Folders</SidebarGroupLabel>
+          <SidebarGroupLabel className="font-normal">文件夹</SidebarGroupLabel>
           <SidebarMenu className="gap-1">{mailNavigation.folders.map(renderNavItem)}</SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
@@ -184,7 +184,7 @@ function AccountMenuContent({
     <DropdownMenuContent className="w-56" {...props}>
       {showAccounts && (
         <>
-          <DropdownMenuLabel>Accounts</DropdownMenuLabel>
+          <DropdownMenuLabel>账户</DropdownMenuLabel>
           <DropdownMenuGroup>
             <DropdownMenuRadioGroup
               value={String(selectedAccountId)}
@@ -212,22 +212,22 @@ function AccountMenuContent({
       <DropdownMenuGroup>
         <DropdownMenuItem>
           <UserPlus />
-          Add account
+          添加账户
         </DropdownMenuItem>
         <DropdownMenuItem>
           <UsersRound />
-          Manage accounts
+          管理账户
         </DropdownMenuItem>
         <DropdownMenuItem>
           <Settings2 />
-          Account settings
+          账户设置
         </DropdownMenuItem>
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
       <DropdownMenuGroup>
         <DropdownMenuItem>
           <LogOut />
-          Sign out
+          退出登录
         </DropdownMenuItem>
       </DropdownMenuGroup>
     </DropdownMenuContent>

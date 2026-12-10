@@ -4,8 +4,8 @@ import { Roles } from "./_components/roles";
 import { roles } from "./_components/roles-table/data";
 
 export const metadata: Metadata = {
-  title: "Open Source Roles and Permissions UI with shadcn/ui",
-  description: "Explore an open source roles and permissions interface for reviewing access levels and managing roles.",
+  title: "角色与权限 · Studio Admin",
+  description: "查看访问级别并管理角色与权限。",
   alternates: {
     canonical: "/dashboard/roles",
   },

@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="flex h-full flex-col items-center justify-center space-y-2 text-center">
-      <h1 className="text-2xl font-semibold">Page not found.</h1>
-      <p className="text-muted-foreground">This page is under development and will be available in future updates.</p>
+      <h1 className="text-2xl font-semibold">页面未找到</h1>
+      <p className="text-muted-foreground">此页面正在开发，将在后续更新中开放。</p>
     </div>
   );
 }

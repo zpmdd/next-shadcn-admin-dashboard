@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { displayLabel } from "@/lib/display-labels";
 
 import type { Shipment } from "./shipment-data";
 import { ShipmentRouteMap } from "./shipment-route-map";
@@ -50,7 +51,7 @@ function getContactLabel(mode: Shipment["mode"]) {
     return "Call Airline Support";
   }
 
-  return "Call Captain";
+  return "联系船长";
 }
 
 function getTransportNumberLabel(mode: Shipment["mode"]) {
@@ -62,13 +63,13 @@ function getTransportNumberLabel(mode: Shipment["mode"]) {
     return "Flight number";
   }
 
-  return "Vessel number";
+  return "船舶编号";
 }
 
 function EmptyShipmentOverview() {
   return (
     <div className="text-muted-foreground grid min-h-48 place-items-center rounded-lg border border-dashed text-sm">
-      Select a shipment to view details.
+      选择运单查看详情。
     </div>
   );
 }
@@ -83,7 +84,7 @@ function ShipmentOverview({ shipment }: { shipment: Shipment }) {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <div className="flex items-center gap-2">
           <h1 className="text-lg font-medium tracking-tight tabular-nums sm:text-xl">#{shipment.id}</h1>
-          <Button variant="ghost" size="icon-sm" aria-label="Copy shipment ID">
+          <Button variant="ghost" size="icon-sm" aria-label="复制运单编号">
             <Copy />
           </Button>
         </div>
@@ -91,13 +92,13 @@ function ShipmentOverview({ shipment }: { shipment: Shipment }) {
         <div className="flex items-center gap-2 text-xs sm:text-sm">
           <Badge variant="outline" className={cn("gap-1.5", statusBadgeClasses[shipment.status])}>
             <span className={cn("size-1.5 rounded-full bg-current", progressRingClasses[shipment.status])} />
-            {shipment.status}
+            {displayLabel(shipment.status)}
           </Badge>
           <span className="text-muted-foreground">·</span>
-          <span className="text-foreground tabular-nums">{shipment.progress}% complete</span>
+          <span className="text-foreground tabular-nums">{shipment.progress}% 已完成</span>
           <span className="text-muted-foreground">·</span>
           <span className="text-foreground tabular-nums">
-            ETA: {shipment.eta} {shipment.etaMeta}
+            预计到达： {shipment.eta} {shipment.etaMeta}
           </span>
         </div>
       </div>
@@ -132,7 +133,7 @@ function ShipmentOverview({ shipment }: { shipment: Shipment }) {
 
       <div className="flex flex-col gap-8">
         <div className="flex items-start justify-between gap-4">
-          <h2 className="font-medium">Cargo details</h2>
+          <h2 className="font-medium">货物详情</h2>
 
           <Button variant="outline" size="sm">
             <ContactIcon data-icon="inline-start" />
@@ -142,19 +143,19 @@ function ShipmentOverview({ shipment }: { shipment: Shipment }) {
 
         <div className="grid grid-cols-2 gap-x-4 gap-y-5 md:grid-cols-[1.35fr_1fr_1.1fr_1.15fr_1fr]">
           <div className="col-span-2 flex flex-col gap-1 md:col-span-1 md:gap-2">
-            <div className="text-muted-foreground text-xs leading-none md:invisible md:text-sm">Cargo</div>
+            <div className="text-muted-foreground text-xs leading-none md:invisible md:text-sm">货物</div>
             <div className="text-sm leading-none whitespace-nowrap">{shipment.cargo}</div>
           </div>
 
           <div className="flex flex-col gap-2">
-            <div className="text-muted-foreground text-xs leading-none md:text-sm">Total weight</div>
+            <div className="text-muted-foreground text-xs leading-none md:text-sm">总重</div>
             <div className="text-sm leading-none">{shipment.weight}</div>
           </div>
 
           <div className="flex flex-col gap-2">
-            <div className="text-muted-foreground text-xs leading-none md:text-sm">Transport mode</div>
+            <div className="text-muted-foreground text-xs leading-none md:text-sm">运输方式</div>
             <div className="text-sm leading-none capitalize">
-              {shipment.mode} · {shipment.routeType}
+              {displayLabel(shipment.mode)} · {shipment.routeType}
             </div>
           </div>
 
@@ -164,8 +165,8 @@ function ShipmentOverview({ shipment }: { shipment: Shipment }) {
           </div>
 
           <div className="flex flex-col gap-2 md:text-right">
-            <div className="text-muted-foreground text-xs leading-none md:text-sm">Status</div>
-            <div className="text-sm leading-none">{shipment.progress}% complete</div>
+            <div className="text-muted-foreground text-xs leading-none md:text-sm">状态</div>
+            <div className="text-sm leading-none">{shipment.progress}% 已完成</div>
           </div>
         </div>
       </div>
@@ -227,19 +228,19 @@ export function ShipmentDetails({ shipment }: ShipmentDetailsProps) {
               variant="line"
             >
               <TabsTrigger className="flex-none" value="overview">
-                Overview
+                总览
               </TabsTrigger>
               <TabsTrigger className="flex-none" value="route">
-                Route
+                路线
               </TabsTrigger>
               <TabsTrigger className="flex-none" value="cargo">
-                Cargo
+                货物
               </TabsTrigger>
               <TabsTrigger className="flex-none" value="documents">
-                Documents
+                文档
               </TabsTrigger>
               <TabsTrigger className="flex-none" value="activity">
-                Activity
+                动态
               </TabsTrigger>
             </TabsList>
             <TabsContent className="min-h-0 overflow-auto p-4" value="overview">
@@ -247,22 +248,22 @@ export function ShipmentDetails({ shipment }: ShipmentDetailsProps) {
             </TabsContent>
             <TabsContent className="p-4" value="route">
               <div className="text-muted-foreground grid h-full place-items-center rounded-md border border-dashed text-sm">
-                Route view coming soon.
+                路线视图即将上线。
               </div>
             </TabsContent>
             <TabsContent className="p-4" value="cargo">
               <div className="text-muted-foreground grid h-full place-items-center rounded-md border border-dashed text-sm">
-                Cargo view coming soon.
+                货物视图即将上线。
               </div>
             </TabsContent>
             <TabsContent className="p-4" value="documents">
               <div className="text-muted-foreground grid h-full place-items-center rounded-md border border-dashed text-sm">
-                Documents view coming soon.
+                文档视图即将上线。
               </div>
             </TabsContent>
             <TabsContent className="p-4" value="activity">
               <div className="text-muted-foreground grid h-full place-items-center rounded-md border border-dashed text-sm">
-                Activity view coming soon.
+                动态视图即将上线。
               </div>
             </TabsContent>
           </Tabs>

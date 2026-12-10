@@ -7,9 +7,8 @@ import { MailComponent } from "./_components/mail";
 import { DEFAULT_MAIL_LAYOUT, MAIL_LAYOUT_COOKIE } from "./_components/mail-layout-config";
 
 export const metadata: Metadata = {
-  title: "Open Source Email Client with shadcn/ui",
-  description:
-    "Explore an open source email client with inbox navigation, message search, reading, replying, and archiving.",
+  title: "邮件 · Studio Admin",
+  description: "浏览收件箱、搜索、阅读、回复和归档邮件。",
   alternates: {
     canonical: "/mail",
   },

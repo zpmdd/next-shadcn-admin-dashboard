@@ -7,8 +7,8 @@ import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } f
 
 import { chartColors, monthlyPnl } from "./data";
 
-const chartConfig = { value: { label: "Realized P&L" } } satisfies ChartConfig;
-const currencyFormatter = new Intl.NumberFormat("en-US", {
+const chartConfig = { value: { label: "已实现损益" } } satisfies ChartConfig;
+const currencyFormatter = new Intl.NumberFormat("zh-CN", {
   style: "currency",
   currency: "USD",
   maximumFractionDigits: 0,
@@ -23,14 +23,14 @@ export function MonthlyPnl() {
   return (
     <Card size="sm" className="min-w-0">
       <CardHeader>
-        <CardTitle>Monthly P&amp;L</CardTitle>
+        <CardTitle>月度损益</CardTitle>
       </CardHeader>
       <CardContent className="flex min-h-0 flex-1 flex-col">
         <div className="relative min-h-64 flex-1">
           <ChartContainer
             config={chartConfig}
             className="absolute inset-0 aspect-auto h-full w-full"
-            aria-label="Monthly realized profit and loss"
+            aria-label="每月已实现损益"
           >
             <BarChart accessibilityLayer data={chartData} margin={{ top: 12, right: 4, left: -12, bottom: 4 }}>
               <CartesianGrid vertical={false} strokeDasharray="3 3" />

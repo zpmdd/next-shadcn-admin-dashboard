@@ -16,7 +16,7 @@ import {
 export function InvoicePaper({ invoice }: { invoice: InvoiceFormValues }) {
   const taxOption = getInvoiceTaxOption(invoice);
   const discountValue = Number.isFinite(invoice.discountValue) ? invoice.discountValue : 0;
-  const discountLabel = invoice.discountType === "percent" ? `Discount ${discountValue}%` : "Discount";
+  const discountLabel = invoice.discountType === "percent" ? `折扣 ${discountValue}%` : "折扣";
 
   return (
     <article
@@ -32,38 +32,38 @@ export function InvoicePaper({ invoice }: { invoice: InvoiceFormValues }) {
             <rect y="28" width="20" height="20" rx="3" fill="currentColor" />
             <rect x="28" y="28" width="20" height="20" rx="3" fill="currentColor" />
           </svg>
-          <h2 className="text-4xl tracking-widest uppercase">Invoice</h2>
+          <h2 className="text-4xl tracking-widest uppercase">发票</h2>
         </div>
 
         <section className="grid grid-cols-2 gap-14 text-sm leading-relaxed">
           <div>
-            <p>Reference: {invoice.referenceNumber}</p>
-            <p>Issued: {invoice.issuedDate}</p>
-            <p>Payment due: {invoice.paymentDueDate}</p>
+            <p>参考编号： {invoice.referenceNumber}</p>
+            <p>开票日期： {invoice.issuedDate}</p>
+            <p>付款截止： {invoice.paymentDueDate}</p>
           </div>
           <div>
-            <p>Payment account</p>
+            <p>收款账户</p>
             <p>{invoice.from.paymentAccountName}</p>
-            <p>Routing no. {invoice.from.routingNumber}</p>
+            <p>银行路由号 {invoice.from.routingNumber}</p>
           </div>
         </section>
 
         <section className="grid grid-cols-2 gap-14 text-sm leading-relaxed">
           <div>
-            <p className="mb-4 font-semibold uppercase">From</p>
+            <p className="mb-4 font-semibold uppercase">发件方</p>
             <p>{invoice.from.name}</p>
             {invoice.from.addressLines.map((line) => (
               <p key={line}>{line}</p>
             ))}
-            <p>Tax ID: {invoice.from.taxId}</p>
+            <p>税号： {invoice.from.taxId}</p>
           </div>
           <div>
-            <p className="mb-4 font-semibold uppercase">Bill to</p>
+            <p className="mb-4 font-semibold uppercase">收票方</p>
             <p>{invoice.to.name}</p>
             {invoice.to.addressLines.map((line) => (
               <p key={line}>{line}</p>
             ))}
-            <p>Tax ID: {invoice.to.taxId}</p>
+            <p>税号： {invoice.to.taxId}</p>
           </div>
         </section>
       </header>
@@ -71,10 +71,10 @@ export function InvoicePaper({ invoice }: { invoice: InvoiceFormValues }) {
       <div className="flex flex-col gap-5">
         <section className="text-sm">
           <div className="grid grid-cols-[1fr_74px_116px_116px] bg-stone-200 px-3 py-3 font-semibold uppercase">
-            <span>Description</span>
-            <span className="text-right">Units</span>
-            <span className="text-right">Unit cost</span>
-            <span className="text-right">Line total</span>
+            <span>说明</span>
+            <span className="text-right">数量</span>
+            <span className="text-right">单价</span>
+            <span className="text-right">小计</span>
           </div>
           {getInvoiceItems(invoice).map((item) => (
             <div
@@ -93,7 +93,7 @@ export function InvoicePaper({ invoice }: { invoice: InvoiceFormValues }) {
           <section className="col-start-2 space-y-2">
             <div>
               <div className="flex justify-between gap-8">
-                <span>Net amount</span>
+                <span>净额</span>
                 <span>{formatInvoiceCurrency(getInvoiceSubtotal(invoice))}</span>
               </div>
               <div className="flex justify-between gap-8">
@@ -109,7 +109,7 @@ export function InvoicePaper({ invoice }: { invoice: InvoiceFormValues }) {
             </div>
             <div className="border-y-2 border-current py-3">
               <div className="flex justify-between gap-8">
-                <span className="font-semibold uppercase">Balance due</span>
+                <span className="font-semibold uppercase">应付余额</span>
                 <span className="font-semibold">{formatInvoiceCurrency(getInvoiceTotal(invoice))}</span>
               </div>
             </div>
@@ -124,8 +124,8 @@ export function InvoicePaper({ invoice }: { invoice: InvoiceFormValues }) {
           <p>{invoice.from.website}</p>
         </div>
         <div>
-          <p>Prepared for prompt processing.</p>
-          <p>Issued by {invoice.from.issuerName}</p>
+          <p>此发票可用于快速办理付款。</p>
+          <p>开票方 {invoice.from.issuerName}</p>
         </div>
       </footer>
     </article>

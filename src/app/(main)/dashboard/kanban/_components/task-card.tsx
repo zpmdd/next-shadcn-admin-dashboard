@@ -7,6 +7,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
+import { displayLabel } from "@/lib/display-labels";
 import { getInitials } from "@/lib/utils";
 
 import { tagTones } from "./data";
@@ -51,7 +52,7 @@ export function TaskCard({
             )}
           >
             <PriorityIcon data-icon="inline-start" />
-            {task.priority}
+            {displayLabel(task.priority)}
           </Badge>
         </div>
         <p className="text-muted-foreground line-clamp-2 text-sm leading-5">{task.description}</p>
@@ -78,14 +79,14 @@ export function TaskCard({
         <div className="flex flex-col gap-3">
           <div className="space-y-1.5">
             <div className="text-muted-foreground flex items-center justify-between text-xs">
-              <span className="leading-none">Progress</span>
+              <span className="leading-none">进度</span>
               <span className="leading-none tabular-nums">{task.progress}%</span>
             </div>
             <Progress value={task.progress} />
           </div>
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center justify-between gap-3">
-              <span className="text-muted-foreground text-sm">Owner</span>
+              <span className="text-muted-foreground text-sm">所有者</span>
               <div className="flex items-center gap-1.5">
                 <span className="text-muted-foreground truncate text-sm">{owner.name}</span>
                 <Avatar className={cn("size-5 after:rounded-sm", owner.tone)}>
@@ -95,7 +96,7 @@ export function TaskCard({
             </div>
 
             <div className="flex items-center justify-between gap-3">
-              <span className="text-muted-foreground text-sm">Due date</span>
+              <span className="text-muted-foreground text-sm">截止日期</span>
               <span className="text-muted-foreground flex items-center gap-1.5">
                 <span className="truncate text-sm">{task.dueDate}</span>
                 <CalendarDays className="size-3" />
@@ -103,12 +104,12 @@ export function TaskCard({
             </div>
 
             <div className="flex items-center justify-between gap-3">
-              <span className="text-muted-foreground text-sm">Team</span>
+              <span className="text-muted-foreground text-sm">团队</span>
               <Badge
                 variant="secondary"
                 className={cn("rounded-md border-transparent px-2 font-medium", tagTones[task.team])}
               >
-                {task.team}
+                {displayLabel(task.team)}
               </Badge>
             </div>
           </div>
@@ -121,7 +122,7 @@ export function TaskCard({
         {isDone ? (
           <div className="flex items-center gap-1 text-sm font-medium text-green-700 dark:text-green-600">
             <BadgeCheck className="size-4" />
-            Done
+            已完成
           </div>
         ) : null}
 
@@ -134,6 +135,7 @@ export function TaskCard({
                 <span key={insight.label} className="flex items-center gap-1.5 text-sm">
                   <Icon className="size-3.5" />
                   {insight.count}
+                  <span className="sr-only">{displayLabel(insight.label)}</span>
                 </span>
               );
             })}

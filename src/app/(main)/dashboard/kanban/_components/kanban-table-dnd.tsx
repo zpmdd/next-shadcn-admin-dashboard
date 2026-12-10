@@ -78,7 +78,7 @@ export function SortableTaskTableRow({
               variant="ghost"
               size="icon-sm"
               className="text-muted-foreground cursor-grab touch-none active:cursor-grabbing"
-              aria-label={`Drag ${row.original.title}`}
+              aria-label={`拖动「${row.original.title}」`}
             >
               <GripVertical />
             </Button>

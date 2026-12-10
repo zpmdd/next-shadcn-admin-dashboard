@@ -6,9 +6,8 @@ import { PipelineActivity } from "./_components/pipeline-activity";
 import { TaskReminders } from "./_components/task-reminders";
 
 export const metadata: Metadata = {
-  title: "Open Source CRM Dashboard with shadcn/ui",
-  description:
-    "Explore an open source CRM dashboard with pipeline activity, opportunities, sales performance, and task reminders.",
+  title: "CRM 看板 · Studio Admin",
+  description: "分析销售管道、商机、业绩及任务提醒。",
   alternates: {
     canonical: "/dashboard/crm",
   },

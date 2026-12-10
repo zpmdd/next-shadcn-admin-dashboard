@@ -7,15 +7,15 @@ import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } f
 
 const forecastChartConfig = {
   closedWon: {
-    label: "Closed Won",
+    label: "已成交",
     color: "var(--chart-1)",
   },
   weightedPipeline: {
-    label: "Weighted Pipeline",
+    label: "加权销售管道",
     color: "var(--chart-2)",
   },
   target: {
-    label: "Target",
+    label: "目标",
     color: "var(--muted-foreground)",
   },
 } satisfies ChartConfig;
@@ -51,14 +51,14 @@ export function DriversForecastTarget() {
   return (
     <Card className="shadow-xs">
       <CardHeader>
-        <CardTitle>Forecast vs Target</CardTitle>
-        <CardDescription>12-week trend with attainment context</CardDescription>
+        <CardTitle>预测与目标对比</CardTitle>
+        <CardDescription>最近 12 周趋势及目标达成情况</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <MetricChip label="Attainment" value="72.4%" note="closed won / monthly target" />
-          <MetricChip label="Weighted Pipeline" value="$1,284,000" note="vs $668,000 remaining" />
-          <MetricChip label="Forecast Confidence" value="81.0%" note="volatility-adjusted confidence" />
+          <MetricChip label="达成率" value="72.4%" note="closed won / monthly target" />
+          <MetricChip label="加权销售管道" value="$1,284,000" note="vs $668,000 remaining" />
+          <MetricChip label="预测置信度" value="81.0%" note="volatility-adjusted confidence" />
         </div>
         <ChartContainer config={forecastChartConfig} className="h-68 w-full">
           <ComposedChart data={chartData} margin={{ left: 4, right: 8, top: 8, bottom: 0 }}>

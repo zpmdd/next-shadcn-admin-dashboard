@@ -6,6 +6,7 @@ import { useCalendarController } from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/react/daygrid";
 import interactionPlugin from "@fullcalendar/react/interaction";
 import listPlugin from "@fullcalendar/react/list";
+import zhCnLocale from "@fullcalendar/react/locales/zh-cn";
 import multiMonthPlugin from "@fullcalendar/react/multimonth";
 import timeGridPlugin from "@fullcalendar/react/timegrid";
 import { differenceInCalendarDays, endOfMonth, format, startOfMonth } from "date-fns";
@@ -19,17 +20,17 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 import { demoEvents } from "./events-data";
 
 const views = [
-  { key: "dayGridMonth", label: "Month" },
-  { key: "timeGridWeek", label: "Week" },
-  { key: "timeGridDay", label: "Day" },
+  { key: "dayGridMonth", label: "月" },
+  { key: "timeGridWeek", label: "周" },
+  { key: "timeGridDay", label: "日" },
 ];
 
 const calendars = [
-  { key: "all", label: "All calendars" },
-  { key: "work", label: "Work" },
-  { key: "personal", label: "Personal" },
-  { key: "team", label: "Team" },
-  { key: "focus", label: "Focus time" },
+  { key: "all", label: "全部日历" },
+  { key: "work", label: "工作" },
+  { key: "personal", label: "个人" },
+  { key: "team", label: "团队" },
+  { key: "focus", label: "专注时间" },
 ];
 
 const plugins = [dayGridPlugin, timeGridPlugin, listPlugin, interactionPlugin, multiMonthPlugin];
@@ -42,7 +43,7 @@ export function Calendar() {
     const now = new Date();
 
     return {
-      title: format(now, "MMMM yyyy"),
+      title: format(now, "yyyy年M月"),
       days: differenceInCalendarDays(endOfMonth(now), startOfMonth(now)) + 1,
     };
   });
@@ -55,7 +56,7 @@ export function Calendar() {
         <div className="flex min-w-0 shrink-0 flex-col gap-1">
           <div className="text-lg leading-none font-medium">{title}</div>
           <p className="text-muted-foreground text-sm">
-            {days} days - {eventCount} events
+            {days} 天 · {eventCount} 项活动
           </p>
         </div>
 
@@ -76,13 +77,13 @@ export function Calendar() {
             </SelectContent>
           </Select>
           <ButtonGroup>
-            <Button size="icon" variant="outline" onClick={() => controller.prev()}>
+            <Button size="icon" variant="outline" aria-label="上一时段" onClick={() => controller.prev()}>
               <ChevronLeft />
             </Button>
             <Button variant="outline" onClick={() => controller.today()}>
-              Today
+              今天
             </Button>
-            <Button size="icon" variant="outline" onClick={() => controller.next()}>
+            <Button size="icon" variant="outline" aria-label="下一时段" onClick={() => controller.next()}>
               <ChevronRight />
             </Button>
           </ButtonGroup>
@@ -107,7 +108,7 @@ export function Calendar() {
           </Select>
           <Button>
             <Plus />
-            Add event
+            添加活动
           </Button>
         </div>
       </div>
@@ -115,6 +116,7 @@ export function Calendar() {
       <EventCalendarViews
         controller={controller}
         initialView={views[0].key}
+        locale={zhCnLocale}
         plugins={[...plugins]}
         popoverCloseContent={() => <XIcon className="text-muted-foreground group-hover:text-foreground size-5" />}
         events={demoEvents}

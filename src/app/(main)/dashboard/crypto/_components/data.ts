@@ -3,7 +3,7 @@ import { siBitcoin, siEthereum, siLitecoin, siSolana, siTon, siXrp } from "simpl
 export const cryptoAssets = [
   {
     symbol: "BTC",
-    name: "Bitcoin",
+    name: "比特币",
     amount: 0.8,
     priceUsd: 75700.3,
     valueUsd: 60560.24,
@@ -14,7 +14,7 @@ export const cryptoAssets = [
   },
   {
     symbol: "ETH",
-    name: "Ethereum",
+    name: "以太坊",
     amount: 10,
     priceUsd: 2234.19,
     valueUsd: 22341.9,
@@ -36,7 +36,7 @@ export const cryptoAssets = [
   },
   {
     symbol: "LTC",
-    name: "Litecoin",
+    name: "莱特币",
     amount: 25,
     priceUsd: 52.68,
     valueUsd: 1317,
@@ -512,7 +512,7 @@ export const chartColors = {
 } as const;
 
 const pnlCurrentDate = new Date();
-const pnlMonthFormatter = new Intl.DateTimeFormat("en-US", {
+const pnlMonthFormatter = new Intl.DateTimeFormat("zh-CN", {
   month: "short",
   year: "numeric",
   timeZone: "UTC",

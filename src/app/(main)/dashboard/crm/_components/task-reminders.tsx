@@ -20,11 +20,11 @@ export function TaskReminders() {
     <section className="grid grid-cols-1 gap-4 xl:grid-cols-12">
       <Card className="xl:col-span-8">
         <CardHeader>
-          <CardTitle>Upcoming Meetings</CardTitle>
+          <CardTitle>即将举行的会议</CardTitle>
           <CardAction>
             <Button variant="outline" size="sm">
               <CalendarDays data-icon="inline-start" />
-              View Calendar
+              查看日历
             </Button>
           </CardAction>
         </CardHeader>
@@ -58,7 +58,7 @@ export function TaskReminders() {
                   </div>
                   <div className="min-w-0">
                     <div className="text-primary-foreground truncate text-xs leading-none font-medium">
-                      Product demo with Tim
+                      与 Tim 的产品演示
                     </div>
                     <div className="text-primary-foreground/75 truncate text-[10px]">Weblabs Studio</div>
                   </div>
@@ -72,14 +72,14 @@ export function TaskReminders() {
 
       <Card className="xl:col-span-4">
         <CardHeader>
-          <CardTitle>Monthly Proposal Goal</CardTitle>
+          <CardTitle>月度提案目标</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-1">
           <div className="flex items-end justify-between gap-3">
             <div className="text-2xl leading-none font-medium tabular-nums">
-              {proposalSent} <span className="text-muted-foreground text-base font-normal">sent</span>
+              {proposalSent} <span className="text-muted-foreground text-base font-normal">已发送</span>
             </div>
-            <div className="text-muted-foreground text-sm tabular-nums">{proposalGoal} target</div>
+            <div className="text-muted-foreground text-sm tabular-nums">{proposalGoal} 目标</div>
           </div>
           <div className="flex h-10 w-full items-end gap-0.5">
             {proposalGoalBars.map((bar) => (
@@ -93,9 +93,7 @@ export function TaskReminders() {
               </div>
             ))}
           </div>
-          <p className="text-muted-foreground text-sm">
-            {proposalProgressPercentage}% of this month&apos;s proposal target reached.
-          </p>
+          <p className="text-muted-foreground text-sm">{proposalProgressPercentage}% 的本月提案目标已达成。</p>
         </CardContent>
       </Card>
     </section>

@@ -3,9 +3,9 @@ import { ArrowRight, Clock3, Focus, TrendingUp } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const summaryCards = [
-  { title: "Today", value: "4", description: "tasks scheduled", icon: Clock3 },
-  { title: "This Week", value: "68%", description: "progress", icon: TrendingUp },
-  { title: "Focus", value: "Deep Work", description: "2 hours remaining", icon: Focus },
+  { title: "今天", value: "4", description: "项已安排任务", icon: Clock3 },
+  { title: "本周", value: "68%", description: "进度", icon: TrendingUp },
+  { title: "专注", value: "Deep Work", description: "还剩 2 小时", icon: Focus },
 ] as const;
 
 export function SummaryCards() {

@@ -8,6 +8,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import type { DataTableFeatures } from "@/lib/data-table-features";
+import { displayLabel } from "@/lib/display-labels";
 import { getInitials } from "@/lib/utils";
 
 import { tagTones } from "./data";
@@ -38,7 +39,7 @@ export function createTaskTableColumns(
     },
     {
       accessorKey: "title",
-      header: "Task",
+      header: "任务",
       size: 360,
       cell: ({ row }) => (
         <div className="flex min-w-0 items-center gap-4">
@@ -52,10 +53,10 @@ export function createTaskTableColumns(
                 const Icon = insightIcons[insight.label];
 
                 return (
-                  <span key={insight.label} className="flex items-center gap-1" title={insight.label}>
+                  <span key={insight.label} className="flex items-center gap-1" title={displayLabel(insight.label)}>
                     <Icon className="size-3.5" aria-hidden="true" />
                     {insight.count}
-                    <span className="sr-only">{insight.label.toLowerCase()}</span>
+                    <span className="sr-only">{displayLabel(insight.label)}</span>
                   </span>
                 );
               })}
@@ -66,7 +67,7 @@ export function createTaskTableColumns(
     {
       id: "status",
       accessorFn: (task) => task.status.title,
-      header: "Status",
+      header: "状态",
       size: 140,
       cell: ({ row }) => {
         const Icon = statusIcons[row.original.status.id];
@@ -84,7 +85,7 @@ export function createTaskTableColumns(
             <SelectTrigger
               size="sm"
               className="w-fit gap-1.5 border-transparent bg-transparent px-0 shadow-none"
-              aria-label={`Change status for ${row.original.title}`}
+              aria-label={`更改「${row.original.title}」的状态`}
             >
               <Icon className="text-muted-foreground size-3.5 shrink-0" aria-hidden="true" />
               <SelectValue />
@@ -104,7 +105,7 @@ export function createTaskTableColumns(
     },
     {
       accessorKey: "priority",
-      header: "Priority",
+      header: "优先级",
       size: 120,
       cell: ({ row }) => {
         const priority = priorityBadgeConfig[row.original.priority];
@@ -113,25 +114,25 @@ export function createTaskTableColumns(
         return (
           <Badge variant={priority.variant} className={cn("rounded-md px-2", priority.className)}>
             <Icon data-icon="inline-start" aria-hidden="true" />
-            {row.original.priority}
+            {displayLabel(row.original.priority)}
           </Badge>
         );
       },
     },
     {
       accessorKey: "team",
-      header: "Team",
+      header: "团队",
       size: 140,
       cell: ({ row }) => (
         <Badge variant="secondary" className={tagTones[row.original.team]}>
-          {row.original.team}
+          {displayLabel(row.original.team)}
         </Badge>
       ),
     },
     {
       id: "owner",
       accessorFn: (task) => task.owner.name,
-      header: "Owner",
+      header: "所有者",
       size: 190,
       cell: ({ row }) => (
         <span className="flex items-center gap-1.5">
@@ -146,7 +147,7 @@ export function createTaskTableColumns(
     },
     {
       accessorKey: "dueDate",
-      header: "Due date",
+      header: "截止日期",
       size: 160,
       cell: ({ row }) => <span className="text-muted-foreground tabular-nums">{row.original.dueDate}</span>,
     },

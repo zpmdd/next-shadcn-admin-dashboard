@@ -16,30 +16,30 @@ const upcomingPayments = [
   {
     id: 1,
     icon: Home,
-    title: "Apartment Rent",
+    title: "公寓租金",
     amount: 1200,
-    date: `Due on ${format(addDays(now, 2), "do MMMM yyyy")}`,
+    date: `Due on ${format(addDays(now, 2), "yyyy年M月d日")}`,
   },
   {
     id: 2,
     icon: Zap,
-    title: "Electricity Bill",
+    title: "电费账单",
     amount: 75,
-    date: `Due on ${format(addDays(now, 2), "do MMMM yyyy")}`,
+    date: `Due on ${format(addDays(now, 2), "yyyy年M月d日")}`,
   },
   {
     id: 3,
     icon: Sparkles,
     title: "ChatGPT Plus",
     amount: 20,
-    date: `Due on ${format(addDays(now, 7), "do MMMM yyyy")}`,
+    date: `Due on ${format(addDays(now, 7), "yyyy年M月d日")}`,
   },
   {
     id: 4,
     icon: Receipt,
-    title: "Credit Card Payment",
+    title: "信用卡还款",
     amount: 420,
-    date: `Due on ${format(addDays(now, 9), "do MMMM yyyy")}`,
+    date: `Due on ${format(addDays(now, 9), "yyyy年M月d日")}`,
   },
 ];
 
@@ -47,8 +47,8 @@ export function CardOverview() {
   return (
     <Card className="shadow-xs">
       <CardHeader className="items-center">
-        <CardTitle>My Card</CardTitle>
-        <CardDescription>1 of 4 cards added · Overview of your primary card and upcoming payments</CardDescription>
+        <CardTitle>我的卡片</CardTitle>
+        <CardDescription>已添加 1 张卡片（共 4 张）· 查看主卡和即将到期的付款</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
@@ -71,7 +71,7 @@ export function CardOverview() {
                   </p>
                   <div className="flex gap-6">
                     <div>
-                      <p className="text-primary-foreground/80 text-[10px] tracking-wider uppercase">Valid Thru</p>
+                      <p className="text-primary-foreground/80 text-[10px] tracking-wider uppercase">有效期至</p>
                       <p className="text-primary-foreground/80 font-mono text-xs">06/30</p>
                     </div>
                     <div>
@@ -87,36 +87,36 @@ export function CardOverview() {
 
           <div className="space-y-2 text-sm">
             <div className="flex items-center justify-between">
-              <span className="text-muted-foreground">Card type</span>
-              <span className="font-medium tabular-nums">Virtual</span>
+              <span className="text-muted-foreground">卡片类型</span>
+              <span className="font-medium tabular-nums">虚拟卡</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-muted-foreground">Billing cycle</span>
-              <span className="font-medium tabular-nums">21st monthly</span>
+              <span className="text-muted-foreground">账单周期</span>
+              <span className="font-medium tabular-nums">每月 21 日</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-muted-foreground">Card Limit</span>
+              <span className="text-muted-foreground">卡片额度</span>
               <span className="font-medium tabular-nums">$62,000.00</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-muted-foreground">Available Balance</span>
+              <span className="text-muted-foreground">可用余额</span>
               <span className="font-medium tabular-nums">$13,100.06</span>
             </div>
           </div>
 
           <div className="space-y-1">
             <Button className="w-full" size="sm">
-              Manage Card
+              管理卡片
             </Button>
 
             <Button className="w-full" variant="outline" size="sm">
-              Add Card
+              添加卡片
             </Button>
           </div>
           <Separator />
 
           <div className="space-y-4">
-            <h6 className="text-muted-foreground text-sm uppercase">Upcoming Payments</h6>
+            <h6 className="text-muted-foreground text-sm uppercase">即将到期的付款</h6>
 
             <div className="space-y-4">
               {upcomingPayments.map((transaction) => (
@@ -142,7 +142,7 @@ export function CardOverview() {
             </div>
 
             <Button className="w-full" size="sm" variant="outline">
-              View All Payments
+              查看全部付款
             </Button>
           </div>
         </div>

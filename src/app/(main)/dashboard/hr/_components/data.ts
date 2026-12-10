@@ -14,17 +14,17 @@ export const departments = [
 export const overtimePeriods = [
   {
     value: "this-month",
-    label: "This month",
+    label: "本月",
     data: { approved: 98, pending: 20, rejected: 8 },
   },
   {
     value: "last-month",
-    label: "Last month",
+    label: "上月",
     data: { approved: 84, pending: 10, rejected: 6 },
   },
   {
     value: "last-3-months",
-    label: "Last 3 months",
+    label: "最近 3 个月",
     data: { approved: 254, pending: 36, rejected: 20 },
   },
 ];
@@ -57,35 +57,35 @@ export const hiringPipeline = [
 
 export const kpiMetrics = [
   {
-    label: "Total employees",
+    label: "员工总数",
     value: "272",
     icon: Users,
     change: "+6%",
     comparison: "vs last month",
   },
   {
-    label: "New hires",
+    label: "新入职",
     value: "18",
     icon: UserRoundPlus,
     change: "+4",
     comparison: "vs last month",
   },
   {
-    label: "Open positions",
+    label: "开放岗位",
     value: "12",
     icon: BriefcaseBusiness,
     change: "",
     comparison: "5 departments hiring",
   },
   {
-    label: "On leave today",
+    label: "今日休假",
     value: "8",
     icon: CalendarDays,
     change: "",
     comparison: "3 returning tomorrow",
   },
   {
-    label: "Employees left",
+    label: "已离职员工",
     value: "6",
     icon: UserRoundMinus,
     change: "",

@@ -9,7 +9,7 @@ export function KpiCards() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm">Students Taught</CardTitle>
+            <CardTitle className="text-sm">授课学生数</CardTitle>
             <CardAction>
               <Info className="text-muted-foreground size-3" />
             </CardAction>
@@ -22,13 +22,13 @@ export function KpiCards() {
                 2.8%
               </Badge>
             </div>
-            <div className="text-muted-foreground text-right text-xs">across 5 Grade 11 sections</div>
+            <div className="text-muted-foreground text-right text-xs">覆盖 11 年级 5 个班</div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm">Avg. Attendance</CardTitle>
+            <CardTitle className="text-sm">平均出勤率</CardTitle>
             <CardAction>
               <Info className="text-muted-foreground size-3" />
             </CardAction>
@@ -41,13 +41,13 @@ export function KpiCards() {
                 1.1%
               </Badge>
             </div>
-            <div className="text-muted-foreground text-right text-xs">vs last month</div>
+            <div className="text-muted-foreground text-right text-xs">对比上月</div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm">Assignments</CardTitle>
+            <CardTitle className="text-sm">作业</CardTitle>
             <CardAction>
               <Info className="text-muted-foreground size-3" />
             </CardAction>
@@ -55,13 +55,13 @@ export function KpiCards() {
           <CardContent className="flex flex-col">
             <div className="text-foreground text-3xl leading-none tracking-tight">81</div>
 
-            <div className="text-muted-foreground text-right text-xs">63 pending · 18 overdue</div>
+            <div className="text-muted-foreground text-right text-xs">63 项待提交 · 18 项已逾期</div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm">Classes Today</CardTitle>
+            <CardTitle className="text-sm">今日课程</CardTitle>
             <CardAction>
               <Info className="text-muted-foreground size-3" />
             </CardAction>
@@ -69,7 +69,7 @@ export function KpiCards() {
           <CardContent className="flex flex-col">
             <div className="text-foreground text-3xl leading-none tracking-tight">5</div>
 
-            <div className="text-muted-foreground text-right text-xs">1 in progress · 3 upcoming · 1 cancelled</div>
+            <div className="text-muted-foreground text-right text-xs">1 节进行中 · 3 节即将开始 · 1 节已取消</div>
           </CardContent>
         </Card>
       </div>

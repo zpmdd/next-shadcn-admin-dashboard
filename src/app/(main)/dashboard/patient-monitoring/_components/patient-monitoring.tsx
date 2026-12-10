@@ -71,7 +71,7 @@ export function PatientMonitoring({ patients }: PatientMonitoringProps) {
             <AlertTitle>{selectedPatient.alarm}</AlertTitle>
             {selectedPatient.alarmDuration && (
               <AlertDescription className={cn(hasActiveAlarm && "text-amber-950")}>
-                Active for {selectedPatient.alarmDuration}
+                持续 {selectedPatient.alarmDuration}
               </AlertDescription>
             )}
             <AlertAction className="top-1/2 -translate-y-1/2">
@@ -82,7 +82,7 @@ export function PatientMonitoring({ patients }: PatientMonitoringProps) {
                 size="sm"
                 variant="secondary"
               >
-                {acknowledged ? "Acknowledged" : "Acknowledge"}
+                {acknowledged ? "已确认" : "确认"}
               </Button>
             </AlertAction>
           </Alert>
@@ -95,24 +95,24 @@ export function PatientMonitoring({ patients }: PatientMonitoringProps) {
             className="*:border-border w-full justify-start gap-0 border-b p-0 *:h-full *:max-w-32 *:rounded-none *:border-0 *:border-r *:after:-bottom-px!"
             variant="line"
           >
-            <TabsTrigger value="real-time">Real time</TabsTrigger>
-            <TabsTrigger value="events">Event review</TabsTrigger>
-            <TabsTrigger value="trends">Trends</TabsTrigger>
-            <TabsTrigger value="disclosure">Full disclosure</TabsTrigger>
+            <TabsTrigger value="real-time">实时</TabsTrigger>
+            <TabsTrigger value="events">事件回顾</TabsTrigger>
+            <TabsTrigger value="trends">趋势</TabsTrigger>
+            <TabsTrigger value="disclosure">完整波形</TabsTrigger>
           </TabsList>
 
           <TabsContent
             className="m-0 flex flex-col items-center justify-center gap-1 px-4 text-center"
             value="real-time"
           >
-            <p className="text-sm font-medium">Live monitoring is active</p>
-            <p className="text-muted-foreground text-xs">Waveforms and vital signs update continuously above.</p>
+            <p className="text-sm font-medium">实时监测正在运行</p>
+            <p className="text-muted-foreground text-xs">上方波形和生命体征会持续更新。</p>
           </TabsContent>
           <TabsContent className="m-0" value="events">
             <div className="min-h-44">
               <div className="bg-muted/40 text-muted-foreground grid grid-cols-[4rem_1fr] px-4 py-2 text-xs font-medium">
-                <span>Time</span>
-                <span>Event</span>
+                <span>时间</span>
+                <span>事件</span>
               </div>
               <Separator />
               {selectedPatient.recentEvents.map((event, index) => (
@@ -133,10 +133,8 @@ export function PatientMonitoring({ patients }: PatientMonitoringProps) {
             className="m-0 flex flex-col items-center justify-center gap-1 px-4 text-center"
             value="disclosure"
           >
-            <p className="text-sm font-medium">Full disclosure recording is active</p>
-            <p className="text-muted-foreground text-xs">
-              Continuous waveform history is available for the last 24 hours.
-            </p>
+            <p className="text-sm font-medium">完整波形录制中</p>
+            <p className="text-muted-foreground text-xs">可查看最近 24 小时的连续波形记录。</p>
           </TabsContent>
         </Tabs>
       </div>

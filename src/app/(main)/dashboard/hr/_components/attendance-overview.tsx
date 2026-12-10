@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { format, parseISO } from "date-fns";
+import { zhCN } from "date-fns/locale";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -20,15 +21,15 @@ import { attendanceData } from "./data";
 
 const chartConfig = {
   present: {
-    label: "Present",
+    label: "已出勤",
     theme: { light: "var(--color-blue-500)", dark: "var(--color-blue-600)" },
   },
   onLeave: {
-    label: "On leave",
+    label: "休假中",
     theme: { light: "var(--color-amber-400)", dark: "var(--color-amber-600)" },
   },
   absent: {
-    label: "Absent",
+    label: "缺勤",
     theme: { light: "var(--color-red-400)", dark: "var(--color-red-600)" },
   },
 } satisfies ChartConfig;
@@ -40,23 +41,23 @@ export function AttendanceOverview() {
   return (
     <Card className="min-w-0 gap-2 xl:col-span-2">
       <CardHeader>
-        <CardTitle>Attendance overview</CardTitle>
+        <CardTitle>出勤总览</CardTitle>
         <CardAction>
           <Select value={period} onValueChange={setPeriod}>
-            <SelectTrigger size="sm" aria-label="Attendance period">
+            <SelectTrigger size="sm" aria-label="出勤统计时段">
               <SelectValue />
             </SelectTrigger>
             <SelectContent position="popper" align="end">
               <SelectGroup>
-                <SelectItem value="week">This week</SelectItem>
-                <SelectItem value="month">This month</SelectItem>
+                <SelectItem value="week">本周</SelectItem>
+                <SelectItem value="month">本月</SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>
         </CardAction>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig} className="aspect-auto h-72 w-full" aria-label="Daily employee attendance">
+        <ChartContainer config={chartConfig} className="aspect-auto h-72 w-full" aria-label="每日员工出勤情况">
           <BarChart accessibilityLayer data={chartData} margin={{ top: 8, right: 4, left: 0, bottom: 0 }}>
             <CartesianGrid vertical={false} strokeDasharray="3 3" />
             <XAxis
@@ -65,7 +66,7 @@ export function AttendanceOverview() {
               axisLine={false}
               tickMargin={10}
               minTickGap={24}
-              tickFormatter={(value: string) => format(parseISO(value), "MMM d")}
+              tickFormatter={(value: string) => format(parseISO(value), "M月d日")}
             />
             <YAxis tickLine={false} axisLine={false} width={36} domain={[0, 300]} ticks={[0, 75, 150, 225, 300]} />
             <ChartTooltip
@@ -75,7 +76,7 @@ export function AttendanceOverview() {
                   active={active}
                   payload={payload}
                   label={label}
-                  labelFormatter={(value) => format(parseISO(String(value)), "EEEE, d MMM yyyy")}
+                  labelFormatter={(value) => format(parseISO(String(value)), "yyyy年M月d日 EEEE", { locale: zhCN })}
                   indicator="dot"
                   className="min-w-48"
                 />

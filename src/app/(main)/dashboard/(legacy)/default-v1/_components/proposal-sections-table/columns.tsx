@@ -38,6 +38,7 @@ import { Separator } from "@/components/ui/separator";
 import { TableCell, TableRow } from "@/components/ui/table";
 import { useIsMobile } from "@/hooks/use-mobile";
 import type { DataTableFeatures } from "@/lib/data-table-features";
+import { displayLabel } from "@/lib/display-labels";
 
 import type { ProposalSectionsRow } from "./schema";
 
@@ -52,11 +53,11 @@ const chartData = [
 
 const chartConfig = {
   desktop: {
-    label: "Desktop",
+    label: "桌面端",
     color: "var(--primary)",
   },
   mobile: {
-    label: "Mobile",
+    label: "话费",
     color: "var(--primary)",
   },
 } satisfies ChartConfig;
@@ -77,7 +78,7 @@ function DragHandle() {
   return (
     <Button ref={handleRef} variant="ghost" size="icon" className="text-muted-foreground size-7 hover:bg-transparent">
       <GripVerticalIcon />
-      <span className="sr-only">Drag to reorder</span>
+      <span className="sr-only">拖动调整顺序</span>
     </Button>
   );
 }
@@ -95,7 +96,7 @@ function ProposalSectionDetailViewer({ item }: { item: ProposalSectionsRow }) {
       <DrawerContent>
         <DrawerHeader className="gap-1">
           <DrawerTitle>{item.header}</DrawerTitle>
-          <DrawerDescription>Showing total visitors for the last 6 months</DrawerDescription>
+          <DrawerDescription>显示最近 6 个月的访客总数</DrawerDescription>
         </DrawerHeader>
         <div className="flex flex-col gap-4 overflow-y-auto px-4 text-sm">
           {!isMobile && (
@@ -140,11 +141,10 @@ function ProposalSectionDetailViewer({ item }: { item: ProposalSectionsRow }) {
               <Separator />
               <div className="grid gap-2">
                 <div className="flex gap-2 leading-none font-medium">
-                  Trending up by 5.2% this month <TrendingUpIcon />
+                  本月增长 5.2% <TrendingUpIcon />
                 </div>
                 <div className="text-muted-foreground">
-                  Showing total visitors for the last 6 months. This is just some random text to test the layout. It
-                  spans multiple lines and should wrap around.
+                  显示最近 6 个月的访客总数。这段示例内容用于检查多行文字的自动换行效果。
                 </div>
               </div>
               <Separator />
@@ -152,41 +152,41 @@ function ProposalSectionDetailViewer({ item }: { item: ProposalSectionsRow }) {
           )}
           <form className="flex flex-col gap-4">
             <div className="flex flex-col gap-3">
-              <Label htmlFor="header">Header</Label>
+              <Label htmlFor="header">表头</Label>
               <Input id="header" defaultValue={item.header} />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="flex flex-col gap-3">
-                <Label htmlFor="type">Type</Label>
+                <Label htmlFor="type">类型</Label>
                 <Select defaultValue={item.type}>
                   <SelectTrigger id="type" className="w-full">
-                    <SelectValue placeholder="Select a type" />
+                    <SelectValue placeholder="选择类型" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectGroup>
-                      <SelectItem value="Table of Contents">Table of Contents</SelectItem>
-                      <SelectItem value="Executive Summary">Executive Summary</SelectItem>
-                      <SelectItem value="Technical Approach">Technical Approach</SelectItem>
-                      <SelectItem value="Design">Design</SelectItem>
-                      <SelectItem value="Capabilities">Capabilities</SelectItem>
-                      <SelectItem value="Focus Documents">Focus Documents</SelectItem>
-                      <SelectItem value="Narrative">Narrative</SelectItem>
-                      <SelectItem value="Cover Page">Cover Page</SelectItem>
+                      <SelectItem value="Table of Contents">目录</SelectItem>
+                      <SelectItem value="Executive Summary">执行摘要</SelectItem>
+                      <SelectItem value="Technical Approach">技术方案</SelectItem>
+                      <SelectItem value="Design">设计文件</SelectItem>
+                      <SelectItem value="Capabilities">能力</SelectItem>
+                      <SelectItem value="Focus Documents">重点文档</SelectItem>
+                      <SelectItem value="Narrative">概述</SelectItem>
+                      <SelectItem value="Cover Page">封面</SelectItem>
                     </SelectGroup>
                   </SelectContent>
                 </Select>
               </div>
               <div className="flex flex-col gap-3">
-                <Label htmlFor="status">Status</Label>
+                <Label htmlFor="status">状态</Label>
                 <Select defaultValue={item.status}>
                   <SelectTrigger id="status" className="w-full">
-                    <SelectValue placeholder="Select a status" />
+                    <SelectValue placeholder="选择状态" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectGroup>
-                      <SelectItem value="Done">Done</SelectItem>
-                      <SelectItem value="In Progress">In Progress</SelectItem>
-                      <SelectItem value="Not Started">Not Started</SelectItem>
+                      <SelectItem value="Done">已完成</SelectItem>
+                      <SelectItem value="In Progress">进行中</SelectItem>
+                      <SelectItem value="Not Started">未开始</SelectItem>
                     </SelectGroup>
                   </SelectContent>
                 </Select>
@@ -194,19 +194,19 @@ function ProposalSectionDetailViewer({ item }: { item: ProposalSectionsRow }) {
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="flex flex-col gap-3">
-                <Label htmlFor="target">Target</Label>
+                <Label htmlFor="target">目标</Label>
                 <Input id="target" defaultValue={item.target} />
               </div>
               <div className="flex flex-col gap-3">
-                <Label htmlFor="limit">Limit</Label>
+                <Label htmlFor="limit">限额</Label>
                 <Input id="limit" defaultValue={item.limit} />
               </div>
             </div>
             <div className="flex flex-col gap-3">
-              <Label htmlFor="reviewer">Reviewer</Label>
+              <Label htmlFor="reviewer">审查人</Label>
               <Select defaultValue={item.reviewer}>
                 <SelectTrigger id="reviewer" className="w-full">
-                  <SelectValue placeholder="Select a reviewer" />
+                  <SelectValue placeholder="选择审查人" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
@@ -220,9 +220,9 @@ function ProposalSectionDetailViewer({ item }: { item: ProposalSectionsRow }) {
           </form>
         </div>
         <DrawerFooter>
-          <Button>Submit</Button>
+          <Button>提交</Button>
           <DrawerClose asChild>
-            <Button variant="outline">Done</Button>
+            <Button variant="outline">已完成</Button>
           </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
@@ -236,7 +236,7 @@ function createInlineSaveHandler(header: string) {
     toast.promise(new Promise((resolve) => setTimeout(resolve, 1000)), {
       loading: `Saving ${header}`,
       success: "Done",
-      error: "Error",
+      error: "错误",
     });
   };
 }
@@ -264,7 +264,7 @@ export const proposalSectionsColumns: ColumnDef<DataTableFeatures, ProposalSecti
             <Checkbox
               checked={checked}
               onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-              aria-label="Select all"
+              aria-label="全选"
             />
           )}
         </Subscribe>
@@ -277,7 +277,7 @@ export const proposalSectionsColumns: ColumnDef<DataTableFeatures, ProposalSecti
             <Checkbox
               checked={checked}
               onCheckedChange={(value) => row.toggleSelected(!!value)}
-              aria-label="Select row"
+              aria-label="选择此行"
             />
           )}
         </Subscribe>
@@ -288,24 +288,24 @@ export const proposalSectionsColumns: ColumnDef<DataTableFeatures, ProposalSecti
   },
   {
     accessorKey: "header",
-    header: "Header",
+    header: "表头",
     cell: ({ row }) => <ProposalSectionDetailViewer item={row.original} />,
     enableHiding: false,
   },
   {
     accessorKey: "type",
-    header: "Section Type",
+    header: "章节类型",
     cell: ({ row }) => (
       <div className="w-32">
         <Badge variant="outline" className="text-muted-foreground px-1.5">
-          {row.original.type}
+          {displayLabel(row.original.type)}
         </Badge>
       </div>
     ),
   },
   {
     accessorKey: "status",
-    header: "Status",
+    header: "状态",
     cell: ({ row }) => (
       <Badge variant="outline" className="text-muted-foreground px-1.5">
         {row.original.status === "Done" ? (
@@ -313,17 +313,17 @@ export const proposalSectionsColumns: ColumnDef<DataTableFeatures, ProposalSecti
         ) : (
           <LoaderIcon />
         )}
-        {row.original.status}
+        {displayLabel(row.original.status)}
       </Badge>
     ),
   },
   {
     accessorKey: "target",
-    header: () => <div className="w-full text-right">Target</div>,
+    header: () => <div className="w-full text-right">目标</div>,
     cell: ({ row }) => (
       <form onSubmit={createInlineSaveHandler(row.original.header)}>
         <Label htmlFor={`${row.original.id}-target`} className="sr-only">
-          Target
+          目标
         </Label>
         <Input
           id={`${row.original.id}-target`}
@@ -335,11 +335,11 @@ export const proposalSectionsColumns: ColumnDef<DataTableFeatures, ProposalSecti
   },
   {
     accessorKey: "limit",
-    header: () => <div className="w-full text-right">Limit</div>,
+    header: () => <div className="w-full text-right">限额</div>,
     cell: ({ row }) => (
       <form onSubmit={createInlineSaveHandler(row.original.header)}>
         <Label htmlFor={`${row.original.id}-limit`} className="sr-only">
-          Limit
+          限额
         </Label>
         <Input
           id={`${row.original.id}-limit`}
@@ -351,7 +351,7 @@ export const proposalSectionsColumns: ColumnDef<DataTableFeatures, ProposalSecti
   },
   {
     accessorKey: "reviewer",
-    header: "Reviewer",
+    header: "审查人",
     cell: ({ row }) => {
       const isAssigned = row.original.reviewer !== "Assign reviewer";
 
@@ -362,7 +362,7 @@ export const proposalSectionsColumns: ColumnDef<DataTableFeatures, ProposalSecti
       return (
         <>
           <Label htmlFor={`${row.original.id}-reviewer`} className="sr-only">
-            Reviewer
+            审查人
           </Label>
           <Select>
             <SelectTrigger
@@ -370,7 +370,7 @@ export const proposalSectionsColumns: ColumnDef<DataTableFeatures, ProposalSecti
               className="w-38 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate"
               size="sm"
             >
-              <SelectValue placeholder="Assign reviewer" />
+              <SelectValue placeholder="分配审查人" />
             </SelectTrigger>
             <SelectContent align="end">
               <SelectGroup>
@@ -390,15 +390,15 @@ export const proposalSectionsColumns: ColumnDef<DataTableFeatures, ProposalSecti
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" className="text-muted-foreground data-[state=open]:bg-muted flex size-8" size="icon">
             <EllipsisVerticalIcon />
-            <span className="sr-only">Open menu</span>
+            <span className="sr-only">打开菜单</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-32">
-          <DropdownMenuItem>Edit</DropdownMenuItem>
-          <DropdownMenuItem>Make a copy</DropdownMenuItem>
-          <DropdownMenuItem>Favorite</DropdownMenuItem>
+          <DropdownMenuItem>编辑</DropdownMenuItem>
+          <DropdownMenuItem>创建副本</DropdownMenuItem>
+          <DropdownMenuItem>收藏</DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
+          <DropdownMenuItem variant="destructive">删除</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     ),

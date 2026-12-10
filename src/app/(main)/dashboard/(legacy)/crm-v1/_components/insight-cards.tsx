@@ -20,7 +20,7 @@ export function InsightCards() {
     <div className="grid grid-cols-1 gap-4 *:data-[slot=card]:shadow-xs sm:grid-cols-2 xl:grid-cols-5">
       <Card className="col-span-1 xl:col-span-2">
         <CardHeader>
-          <CardTitle>Leads by Source</CardTitle>
+          <CardTitle>各渠道线索</CardTitle>
         </CardHeader>
         <CardContent className="flex items-center gap-6">
           <ChartContainer config={leadsBySourceChartConfig} className="mx-auto aspect-square max-h-48 flex-1">
@@ -53,10 +53,10 @@ export function InsightCards() {
                             y={viewBox.cy}
                             className="fill-foreground text-3xl font-bold tabular-nums"
                           >
-                            {totalLeads.toLocaleString()}
+                            {totalLeads.toLocaleString("zh-CN")}
                           </tspan>
                           <tspan x={viewBox.cx} y={(viewBox.cy || 0) + 24} className="fill-muted-foreground">
-                            Leads
+                            线索
                           </tspan>
                         </text>
                       );
@@ -89,17 +89,17 @@ export function InsightCards() {
         </CardContent>
         <CardFooter className="gap-2">
           <Button size="sm" variant="outline" className="basis-1/2">
-            View Full Report
+            查看完整报告
           </Button>
           <Button size="sm" variant="outline" className="basis-1/2">
-            Download CSV
+            下载 CSV
           </Button>
         </CardFooter>
       </Card>
 
       <Card className="col-span-1 xl:col-span-3">
         <CardHeader>
-          <CardTitle>Project Revenue vs. Target</CardTitle>
+          <CardTitle>项目营收与目标对比</CardTitle>
         </CardHeader>
         <CardContent className="size-full max-h-52">
           <ChartContainer config={projectRevenueChartConfig} className="size-full">
@@ -142,7 +142,7 @@ export function InsightCards() {
           </ChartContainer>
         </CardContent>
         <CardFooter>
-          <p className="text-muted-foreground text-xs">Average progress: 78% · 2 projects above target</p>
+          <p className="text-muted-foreground text-xs">平均完成度 78% · 2 个项目超出目标</p>
         </CardFooter>
       </Card>
     </div>

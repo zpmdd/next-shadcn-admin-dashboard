@@ -39,7 +39,7 @@ export function FileGridView({ files }: FileGridViewProps) {
                     "absolute top-2 right-2 opacity-0 group-hover/file:opacity-100 focus-visible:opacity-100",
                     file.starred && "opacity-100",
                   )}
-                  aria-label={file.starred ? `Unstar ${file.name}` : `Star ${file.name}`}
+                  aria-label={file.starred ? `取消收藏 ${file.name}` : `收藏 ${file.name}`}
                   onClick={() => toggleStar(file.id)}
                 >
                   <Star className={cn(file.starred && "fill-current")} />
@@ -53,7 +53,7 @@ export function FileGridView({ files }: FileGridViewProps) {
             <CardHeader>
               <CardTitle className="truncate">{file.name}</CardTitle>
               <CardDescription className="truncate">
-                Modified {file.modifiedAt} by {file.owner}
+                修改时间 {file.modifiedAt} 由 {file.owner}
               </CardDescription>
               <CardAction>
                 <FileActions file={file} onToggleStar={() => toggleStar(file.id)} />

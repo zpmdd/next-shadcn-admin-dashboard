@@ -74,16 +74,16 @@ export function Roles({ roles }: { roles: Role[] }) {
     <div className="flex h-full flex-col gap-4">
       <div className="flex flex-col items-start gap-4 sm:flex-row sm:justify-between">
         <div className="flex flex-col gap-1">
-          <h1 className="text-3xl tracking-tight">Roles & Permissions</h1>
-          <p className="text-muted-foreground text-sm">Manage access roles and permissions across your organization.</p>
+          <h1 className="text-3xl tracking-tight">角色与权限</h1>
+          <p className="text-muted-foreground text-sm">管理组织中的访问角色和权限。</p>
         </div>
 
         <div className="flex items-center gap-2">
           <Button size="sm" variant="outline">
             <FileUp data-icon="inline-start" />
-            Import JSON
+            导入 JSON
           </Button>
-          <Button size="sm">Create role</Button>
+          <Button size="sm">创建角色</Button>
         </div>
       </div>
 
@@ -92,20 +92,20 @@ export function Roles({ roles }: { roles: Role[] }) {
           variant="line"
           className="w-full justify-start gap-2 border-b ps-0 *:data-[slot=tabs-trigger]:flex-none"
         >
-          <TabsTrigger value="roles">Roles</TabsTrigger>
-          <TabsTrigger value="permission-sets">Permission sets</TabsTrigger>
-          <TabsTrigger value="access-reviews">Access reviews</TabsTrigger>
+          <TabsTrigger value="roles">角色</TabsTrigger>
+          <TabsTrigger value="permission-sets">权限集</TabsTrigger>
+          <TabsTrigger value="access-reviews">访问审查</TabsTrigger>
         </TabsList>
 
         <TabsContent value="roles">
           <div className="flex flex-col gap-4">
             <Alert className="border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-50">
               <AlertTriangle className="size-4" />
-              <AlertTitle>Review required</AlertTitle>
-              <AlertDescription>3 roles have unreviewed permission changes.</AlertDescription>
+              <AlertTitle>需要审查</AlertTitle>
+              <AlertDescription>有 3 个角色的权限变更尚未审查。</AlertDescription>
               <AlertAction>
                 <Button size="sm" variant="link">
-                  Review changes
+                  审查变更
                   <ChevronRight data-icon="inline-end" />
                 </Button>
               </AlertAction>
@@ -119,7 +119,7 @@ export function Roles({ roles }: { roles: Role[] }) {
                   </InputGroupAddon>
                   <InputGroupInput
                     className="h-7"
-                    placeholder="Search roles..."
+                    placeholder="搜索角色…"
                     value={search}
                     onChange={(e) => {
                       table.getColumn("search")?.setFilterValue(e.target.value || undefined);
@@ -137,14 +137,14 @@ export function Roles({ roles }: { roles: Role[] }) {
                     }}
                   >
                     <SelectTrigger size="sm">
-                      <span className="text-muted-foreground">Type:</span>
-                      <SelectValue placeholder="All" />
+                      <span className="text-muted-foreground">类型：</span>
+                      <SelectValue placeholder="全部" />
                     </SelectTrigger>
                     <SelectContent position="popper" align="start">
                       <SelectGroup>
-                        <SelectItem value="All">All</SelectItem>
-                        <SelectItem value="System">System</SelectItem>
-                        <SelectItem value="Custom">Custom</SelectItem>
+                        <SelectItem value="All">全部</SelectItem>
+                        <SelectItem value="System">跟随系统</SelectItem>
+                        <SelectItem value="Custom">自定义</SelectItem>
                       </SelectGroup>
                     </SelectContent>
                   </Select>
@@ -157,13 +157,13 @@ export function Roles({ roles }: { roles: Role[] }) {
                     }}
                   >
                     <SelectTrigger size="sm">
-                      <span className="text-muted-foreground">Owner:</span>
-                      <SelectValue placeholder="All" />
+                      <span className="text-muted-foreground">所有者：</span>
+                      <SelectValue placeholder="全部" />
                     </SelectTrigger>
                     <SelectContent position="popper" align="start">
                       <SelectGroup>
-                        <SelectItem value="All">All</SelectItem>
-                        <SelectItem value="System">System</SelectItem>
+                        <SelectItem value="All">全部</SelectItem>
+                        <SelectItem value="System">跟随系统</SelectItem>
                         <SelectItem value="Jane Doe">Jane Doe</SelectItem>
                         <SelectItem value="Alex Kim">Alex Kim</SelectItem>
                         <SelectItem value="Chris Lee">Chris Lee</SelectItem>
@@ -179,14 +179,14 @@ export function Roles({ roles }: { roles: Role[] }) {
                     }}
                   >
                     <SelectTrigger size="sm">
-                      <span className="text-muted-foreground">Status:</span>
-                      <SelectValue placeholder="All" />
+                      <span className="text-muted-foreground">状态：</span>
+                      <SelectValue placeholder="全部" />
                     </SelectTrigger>
                     <SelectContent position="popper" align="start">
                       <SelectGroup>
-                        <SelectItem value="All">All</SelectItem>
-                        <SelectItem value="Active">Active</SelectItem>
-                        <SelectItem value="Needs review">Needs review</SelectItem>
+                        <SelectItem value="All">全部</SelectItem>
+                        <SelectItem value="Active">活跃</SelectItem>
+                        <SelectItem value="Needs review">待审查</SelectItem>
                       </SelectGroup>
                     </SelectContent>
                   </Select>
@@ -199,12 +199,12 @@ export function Roles({ roles }: { roles: Role[] }) {
         </TabsContent>
         <TabsContent value="permission-sets">
           <div className="text-muted-foreground flex h-full items-center justify-center rounded-md border border-dashed text-sm">
-            Permission Sets Coming Soon
+            权限集即将上线
           </div>
         </TabsContent>
         <TabsContent value="access-reviews">
           <div className="text-muted-foreground flex h-full items-center justify-center rounded-md border border-dashed text-sm">
-            Access Reviews Coming Soon
+            访问审查即将上线
           </div>
         </TabsContent>
       </Tabs>
