@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import type { DataTableFeatures } from "@/lib/data-table-features";
+import { displayLabel } from "@/lib/display-labels";
 
 import { TaskPriorityFilter } from "./task-priority-filter";
 import { TaskStatusFilter } from "./task-status-filter";
@@ -77,11 +78,10 @@ export function TasksToolbar<TData extends RowData>({ table }: TasksToolbarProps
               {hideableColumns.map((column) => (
                 <DropdownMenuCheckboxItem
                   key={column.id}
-                  className="capitalize"
                   checked={column.getIsVisible()}
                   onCheckedChange={(value) => column.toggleVisibility(!!value)}
                 >
-                  {column.id}
+                  {typeof column.columnDef.header === "string" ? column.columnDef.header : displayLabel(column.id)}
                 </DropdownMenuCheckboxItem>
               ))}
             </DropdownMenuGroup>

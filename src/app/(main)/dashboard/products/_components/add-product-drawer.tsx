@@ -39,21 +39,21 @@ const productSchema = z.object({
   sku: z
     .string()
     .trim()
-    .min(1, "Enter a SKU.")
-    .max(40, "Use 40 characters or fewer.")
-    .regex(/^[A-Za-z0-9_-]+$/, "Use letters, numbers, hyphens, or underscores."),
+    .min(1, "请输入 SKU。")
+    .max(40, "SKU 最多填写 40 个字符。")
+    .regex(/^[A-Za-z0-9_-]+$/, "SKU 只能包含英文字母、数字、连字符或下划线。"),
   category: z.enum(categories),
   status: z.enum(statuses),
   price: z
     .string()
-    .min(1, "Enter a price.")
-    .regex(/^\d+(\.\d{1,2})?$/, "Enter a non-negative price with up to two decimal places.")
-    .refine((value) => Number(value) <= 1_000_000, "Price must not exceed $1,000,000."),
+    .min(1, "请输入价格。")
+    .regex(/^\d+(\.\d{1,2})?$/, "价格须为非负数，最多保留两位小数。")
+    .refine((value) => Number(value) <= 1_000_000, "价格不能超过 1,000,000 美元。"),
   stock: z
     .string()
-    .min(1, "Enter a stock quantity.")
-    .regex(/^\d+$/, "Enter a non-negative whole number.")
-    .refine((value) => Number(value) <= 1_000_000, "Stock must not exceed 1,000,000."),
+    .min(1, "请输入库存数量。")
+    .regex(/^\d+$/, "库存须为非负整数。")
+    .refine((value) => Number(value) <= 1_000_000, "库存不能超过 1,000,000 件。"),
 });
 
 type ProductFormValues = z.infer<typeof productSchema>;

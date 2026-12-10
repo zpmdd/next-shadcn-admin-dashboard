@@ -23,7 +23,7 @@ export function MailInbox({ mails, onSelectMail }: MailInboxProps) {
     <div className="flex h-full min-h-0 flex-col gap-3 pt-3">
       <div className="flex items-center justify-between gap-4 px-2">
         <div className="flex items-center">
-          <SidebarTrigger />
+          <SidebarTrigger aria-label="切换邮件侧栏" />
           <Separator orientation="vertical" className="mr-2 ml-1 h-4 data-vertical:self-center" />
           <h1 className="text-xl leading-none font-medium">收件箱</h1>
         </div>

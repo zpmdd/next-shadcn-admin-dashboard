@@ -2,7 +2,10 @@
 
 import * as React from "react";
 
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { XIcon } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 
 import { shipments } from "./shipment-data";
 import { ShipmentDetails } from "./shipment-details";
@@ -42,6 +45,7 @@ export function Logistics() {
       <Sheet open={detailsOpen} onOpenChange={setDetailsOpen}>
         <SheetContent
           side="right"
+          showCloseButton={false}
           className="gap-0 p-0 data-[side=right]:w-full data-[side=right]:sm:max-w-none data-[side=right]:md:w-3/4"
         >
           <SheetHeader className="sr-only">
@@ -49,6 +53,11 @@ export function Logistics() {
             <SheetDescription>所选运单的详细信息和路线图。</SheetDescription>
           </SheetHeader>
           <ShipmentDetails shipment={selectedShipment} />
+          <SheetClose asChild>
+            <Button variant="ghost" size="icon-sm" className="absolute top-3 right-3" aria-label="关闭运单详情">
+              <XIcon />
+            </Button>
+          </SheetClose>
         </SheetContent>
       </Sheet>
     </>

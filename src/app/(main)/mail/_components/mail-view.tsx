@@ -216,7 +216,7 @@ export function MailView({ mail, onClose }: MailDisplayProps) {
                         "data-[state=open]:text-muted-foreground data-[state=open]:bg-transparent",
                       )}
                     >
-                      附件（{mail.attachments.length})
+                      附件（{mail.attachments.length}）
                       <ChevronDown className="group-data-[state=open]:rotate-180" />
                     </Button>
                   </CollapsibleTrigger>

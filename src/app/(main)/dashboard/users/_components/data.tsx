@@ -1,3 +1,5 @@
+import { displayLabel } from "@/lib/display-labels";
+
 export type UserStatus = "Active" | "Pending invite" | "Deactivated" | "Locked" | "Suspended";
 
 const teamValues = [
@@ -12,6 +14,10 @@ const teamValues = [
 ] as const;
 
 export type UserTeam = (typeof teamValues)[number];
+
+export function displayTeam(team: string) {
+  return team === "Growth" ? "增长" : displayLabel(team);
+}
 
 export type UserRow = {
   email: string;

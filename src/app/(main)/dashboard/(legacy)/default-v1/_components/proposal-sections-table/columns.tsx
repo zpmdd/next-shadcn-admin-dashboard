@@ -248,9 +248,9 @@ function createInlineSaveHandler(header: string) {
   return (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     toast.promise(new Promise((resolve) => setTimeout(resolve, 1000)), {
-      loading: `Saving ${header}`,
-      success: "Done",
-      error: "错误",
+      loading: `正在保存「${header}」…`,
+      success: "已保存",
+      error: "保存失败",
     });
   };
 }

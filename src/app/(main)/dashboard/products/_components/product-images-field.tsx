@@ -42,9 +42,9 @@ export function ProductImagesField({ files, onChange, onBlur, inputRef, error }:
 
   useEffect(() => {
     const images = files.map((file): ProductImagePreview => {
-      if (!productImageTypes.includes(file.type)) return { file, rejection: "Use JPG, PNG, or WebP images." };
-      if (file.size === 0) return { file, rejection: "This file is empty." };
-      if (file.size > maxProductImageSize) return { file, rejection: "Image exceeds the 5 MB limit." };
+      if (!productImageTypes.includes(file.type)) return { file, rejection: "请选择 JPG、PNG 或 WebP 图片。" };
+      if (file.size === 0) return { file, rejection: "文件为空。" };
+      if (file.size > maxProductImageSize) return { file, rejection: "图片大小超过 5 MB。" };
       return { file, url: URL.createObjectURL(file) };
     });
     setPreviews(images);
@@ -112,11 +112,11 @@ export function ProductImagesField({ files, onChange, onBlur, inputRef, error }:
               </AttachmentMedia>
               <AttachmentContent>
                 <AttachmentTitle title={file.name}>{file.name}</AttachmentTitle>
-                <AttachmentDescription title={rejection}>
+                <AttachmentDescription className="whitespace-normal" title={rejection}>
                   {rejection}
                   {!rejection && (
                     <>
-                      {Math.max(1, Math.round(file.size / 1024))} KB{index === 0 && " · Cover image"}
+                      {Math.max(1, Math.round(file.size / 1024))} KB{index === 0 && " · 封面图"}
                     </>
                   )}
                 </AttachmentDescription>

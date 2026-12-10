@@ -59,7 +59,7 @@ export function ProjectEnvironments({ group }: { group: InfrastructureGroup }) {
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="icon-sm">
+              <Button variant="outline" size="icon-sm" aria-label={`${group.organization} 的项目操作`}>
                 <EllipsisVertical />
               </Button>
             </DropdownMenuTrigger>
@@ -216,7 +216,7 @@ function EnvironmentTable({ rows }: { rows: InfrastructureEnvironment[] }) {
               <TableCell className="text-right">
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon-sm" className="-mr-2">
+                    <Button variant="ghost" size="icon-sm" className="-mr-2" aria-label={`${row.domain} 的环境操作`}>
                       <SquareTerminal />
                     </Button>
                   </DropdownMenuTrigger>

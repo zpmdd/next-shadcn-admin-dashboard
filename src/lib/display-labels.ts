@@ -1,4 +1,11 @@
 const labels: Readonly<Record<string, string>> = {
+  All: "全部",
+  administrator: "管理员",
+  "Human resources": "人力资源",
+  Sandbox: "沙盒",
+  title: "标题",
+  target: "目标",
+  limit: "限额",
   Expired: "已到期",
   Pinned: "已置顶",
   Today: "今天",

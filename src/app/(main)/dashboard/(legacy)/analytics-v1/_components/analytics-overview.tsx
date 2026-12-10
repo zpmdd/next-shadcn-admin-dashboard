@@ -95,7 +95,7 @@ export function AnalyticsOverview() {
   };
 
   const handleDateRangeChange = (value: DateRange | undefined) => {
-    if (!value?.from || !value?.to) {
+    if (!value?.from || !value.to) {
       return;
     }
     const nextDateRange = { from: value.from, to: value.to };
@@ -240,7 +240,7 @@ function RiskViewSelect() {
       </PopoverTrigger>
       <PopoverContent className="w-54 p-0">
         <Command>
-          <CommandList id={listId}>
+          <CommandList id={listId} label="风险视图选项">
             <CommandGroup>
               {riskViews.map((view) => (
                 <CommandItem
@@ -340,7 +340,7 @@ function FilterToggle({
 
 function summarizeFilterState(selectedFilters: FilterToggleKey[]) {
   if (selectedFilters.length === 0) {
-    return "All deals";
+    return "全部商机";
   }
   return FILTER_OPTIONS.filter((item) => selectedFilters.includes(item.key))
     .map((item) => item.summaryLabel)

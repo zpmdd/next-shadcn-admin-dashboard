@@ -85,7 +85,7 @@ function ExchangeAmountField({
         <ExchangeAssetSelect
           asset={asset}
           excludedSymbol={excludedSymbol}
-          label={`${label} 资产`}
+          label={`${label}资产`}
           onChange={onAssetChange}
         />
       </div>
@@ -132,8 +132,8 @@ export function ExchangeCard() {
   const receiveAmount = invalidAmount ? 0 : (payValueUsd - feeUsd) / receiveAsset.priceUsd;
   const rate = payAsset.priceUsd / receiveAsset.priceUsd;
   let amountError: string | undefined;
-  if (invalidAmount) amountError = "Enter a valid amount.";
-  else if (insufficientBalance) amountError = `Insufficient ${paySymbol} balance.`;
+  if (invalidAmount) amountError = "请输入有效的数量。";
+  else if (insufficientBalance) amountError = `${paySymbol} 余额不足。`;
 
   function swapAssets() {
     setPaySymbol(receiveSymbol);

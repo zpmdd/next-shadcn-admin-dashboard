@@ -5,6 +5,7 @@ import * as React from "react";
 import { cn } from "cn";
 import { Check, EllipsisVertical, LogOut, PenLine, Settings2, UserPlus, UsersRound } from "lucide-react";
 
+import { NavigationSidebar } from "@/components/navigation-sidebar";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -19,7 +20,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Separator } from "@/components/ui/separator";
 import {
-  Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
@@ -42,7 +42,11 @@ export function MailSidebar() {
   const [selectedAccount, setSelectedAccount] = React.useState(accounts[0]);
 
   return (
-    <Sidebar collapsible="icon" className="**:data-[sidebar=sidebar]:bg-background absolute inset-y-0 h-full">
+    <NavigationSidebar
+      label="邮件导航"
+      collapsible="icon"
+      className="**:data-[sidebar=sidebar]:bg-background absolute inset-y-0 h-full"
+    >
       <SidebarHeader className="gap-3 py-3 pb-1">
         <div className="flex items-center justify-between">
           {isCollapsed ? (
@@ -128,7 +132,7 @@ export function MailSidebar() {
       <SidebarFooter>
         <SidebarMenu className="gap-1">{mailNavigation.navFooter.map(renderNavItem)}</SidebarMenu>
       </SidebarFooter>
-    </Sidebar>
+    </NavigationSidebar>
   );
 }
 

@@ -20,13 +20,13 @@ import type { DataTableFeatures } from "@/lib/data-table-features";
 import { displayLabel } from "@/lib/display-labels";
 import { getInitials } from "@/lib/utils";
 
-import { statusMeta, type UserRow } from "./data";
+import { displayTeam, statusMeta, type UserRow } from "./data";
 
 function RoleCell({ role, team }: { role: string; team: string }) {
   return (
     <div className="grid gap-0.5">
       <span className="whitespace-nowrap">{displayLabel(role)}</span>
-      <span className="text-muted-foreground text-xs">{displayLabel(team)}</span>
+      <span className="text-muted-foreground text-xs">{displayTeam(team)}</span>
     </div>
   );
 }
@@ -184,7 +184,7 @@ export const usersColumns: ColumnDef<DataTableFeatures, UserRow>[] = [
     accessorKey: "team",
     header: "团队",
     filterFn: "equalsString",
-    cell: ({ row }) => <div className="text-sm">{displayLabel(row.original.team)}</div>,
+    cell: ({ row }) => <div className="text-sm">{displayTeam(row.original.team)}</div>,
   },
   {
     accessorKey: "workspace",

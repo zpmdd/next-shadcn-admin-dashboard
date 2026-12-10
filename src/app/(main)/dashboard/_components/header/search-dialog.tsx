@@ -33,7 +33,7 @@ type SearchItem = {
 const sidebarGroupLabels = new Set(sidebarItems.flatMap((group) => (group.label ? [group.label] : [])));
 
 function getSubItemGroup(groupLabel: string | undefined, itemTitle: string) {
-  return sidebarGroupLabels.has(itemTitle) ? (groupLabel ?? "Other") : itemTitle;
+  return sidebarGroupLabels.has(itemTitle) ? (groupLabel ?? "其他") : itemTitle;
 }
 
 const searchItems: SearchItem[] = sidebarItems.flatMap((group) =>
@@ -52,7 +52,7 @@ const searchItems: SearchItem[] = sidebarItems.flatMap((group) =>
     return [
       {
         id: item.id,
-        group: group.label ?? "Other",
+        group: group.label ?? "其他",
         label: item.title,
         url: item.url,
         icon: item.icon,
@@ -146,13 +146,14 @@ export function SearchDialog() {
       </Button>
       <CommandDialog
         title="全局搜索"
+        className="max-h-[calc(100dvh-2rem)] [@media(max-height:36rem)]:top-4"
         description="搜索并打开看板和管理页面。"
         open={open}
         onOpenChange={handleOpenChange}
       >
-        <Command>
+        <Command label="全局搜索" className="min-h-0">
           <CommandInput placeholder="搜索看板、用户及其他页面…" value={query} onValueChange={setQuery} />
-          <CommandList>
+          <CommandList label="搜索结果">
             <CommandEmpty>未找到结果。</CommandEmpty>
             {query ? renderGroups(searchItems) : renderGroups(recommendations)}
           </CommandList>

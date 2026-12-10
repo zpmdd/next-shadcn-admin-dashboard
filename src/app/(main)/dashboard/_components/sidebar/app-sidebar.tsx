@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useShallow } from "zustand/react/shallow";
 
 import { AppLogo } from "@/components/app-logo";
+import { NavigationSidebar } from "@/components/navigation-sidebar";
 import {
-  Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
@@ -23,7 +23,7 @@ import { NavMain } from "./nav-main";
 import { NavUser } from "./nav-user";
 import { SupportCard } from "./support-card";
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+export function AppSidebar({ ...props }: Omit<React.ComponentProps<typeof NavigationSidebar>, "label">) {
   const { sidebarVariant, sidebarCollapsible, isSynced } = usePreferencesStore(
     useShallow((s) => ({
       sidebarVariant: s.values.sidebar_variant,
@@ -36,7 +36,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const collapsible = isSynced ? sidebarCollapsible : props.collapsible;
 
   return (
-    <Sidebar {...props} variant={variant} collapsible={collapsible}>
+    <NavigationSidebar label="看板导航" {...props} variant={variant} collapsible={collapsible}>
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
@@ -56,6 +56,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SupportCard />
         <NavUser user={rootUser} />
       </SidebarFooter>
-    </Sidebar>
+    </NavigationSidebar>
   );
 }

@@ -124,7 +124,7 @@ export const rolesColumns: ColumnDef<DataTableFeatures, Role>[] = [
       return (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon-sm">
+            <Button variant="ghost" size="icon-sm" aria-label={`「${displayLabel(row.original.role)}」的角色操作`}>
               <MoreVertical />
             </Button>
           </DropdownMenuTrigger>

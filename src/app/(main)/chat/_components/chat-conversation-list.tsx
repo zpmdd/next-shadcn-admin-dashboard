@@ -46,6 +46,7 @@ export function ChatConversationList({ conversations, onSelectConversation, clas
           <Button
             variant="ghost"
             size="icon-sm"
+            aria-label="切换聊天侧栏"
             onClick={toggleSidebar}
             className="[&_svg]:transition-transform [&_svg]:duration-300"
           >

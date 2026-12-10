@@ -3,6 +3,7 @@
 import { EllipsisVertical, LogOut, Settings, UserRound } from "lucide-react";
 import { siFacebook, siInstagram, siWhatsapp } from "simple-icons";
 
+import { NavigationSidebar } from "@/components/navigation-sidebar";
 import { SimpleIcon } from "@/components/simple-icon";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
@@ -16,7 +17,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Separator } from "@/components/ui/separator";
 import {
-  Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
@@ -42,7 +42,8 @@ export function ChatSidebar() {
   const _isCollapsed = state === "collapsed";
 
   return (
-    <Sidebar
+    <NavigationSidebar
+      label="聊天导航"
       collapsible="offcanvas"
       className="**:data-[sidebar=sidebar]:bg-background top-(--header-height) h-[calc(100svh-var(--header-height))]!"
     >
@@ -149,6 +150,6 @@ export function ChatSidebar() {
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
-    </Sidebar>
+    </NavigationSidebar>
   );
 }

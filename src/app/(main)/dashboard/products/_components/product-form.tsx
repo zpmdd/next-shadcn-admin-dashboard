@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { XIcon } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -38,7 +40,7 @@ export function ProductForm({ product, products, onClose, onSave }: ProductFormP
         if (!open) onClose();
       }}
     >
-      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
+      <DialogContent showCloseButton={false} className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{product ? "编辑商品" : "添加商品"}</DialogTitle>
           <DialogDescription>更新演示商品目录，改动在重新加载页面前有效。</DialogDescription>
@@ -55,11 +57,11 @@ export function ProductForm({ product, products, onClose, onSave }: ProductFormP
             const price = Number(form.get("price"));
             const stock = Number(form.get("stock"));
             if (!name || !sku || !Number.isFinite(price) || price < 0 || !Number.isSafeInteger(stock) || stock < 0) {
-              setError("Enter a name, unique SKU, valid price, and whole-number stock quantity.");
+              setError("请填写商品名称和唯一的 SKU，价格须为非负数，库存须为非负整数。");
               return;
             }
             if (products.some((p) => p.id !== product?.id && p.sku.toUpperCase() === sku)) {
-              setError("This SKU is already in use. Enter a unique SKU.");
+              setError("该 SKU 已被使用，请填写其他 SKU。");
               return;
             }
             onSave({
@@ -165,6 +167,11 @@ export function ProductForm({ product, products, onClose, onSave }: ProductFormP
             <Button type="submit">{product ? "保存更改" : "添加商品"}</Button>
           </DialogFooter>
         </form>
+        <DialogClose asChild>
+          <Button variant="ghost" size="icon-sm" className="absolute top-2 right-2" aria-label="关闭商品表单">
+            <XIcon />
+          </Button>
+        </DialogClose>
       </DialogContent>
     </Dialog>
   );

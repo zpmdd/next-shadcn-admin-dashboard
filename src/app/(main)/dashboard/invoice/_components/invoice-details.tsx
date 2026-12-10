@@ -87,10 +87,13 @@ function DatePicker({ id, value, onChange }: { id: string; value: string; onChan
           <CalendarIcon className="text-muted-foreground" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-(--radix-popover-trigger-width) p-0" align="start">
+      <PopoverContent
+        align="start"
+        collisionPadding={8}
+        className="max-h-(--radix-popover-content-available-height) w-fit overflow-y-auto p-0"
+      >
         <Calendar
           locale={zhCN}
-          className="w-full"
           mode="single"
           selected={date}
           onSelect={(selectedDate) => {

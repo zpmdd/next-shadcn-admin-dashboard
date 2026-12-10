@@ -19,7 +19,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { dataTableFeatures } from "@/lib/data-table-features";
 import { displayLabel } from "@/lib/display-labels";
 
-import { filters, type UserRow } from "./data";
+import { displayTeam, filters, type UserRow } from "./data";
 import { usersColumns } from "./users-columns";
 import { UsersTable } from "./users-table";
 
@@ -135,7 +135,7 @@ export function Users({ users }: { users: UserRow[] }) {
                 <SelectGroup>
                   {filters.team.map((option) => (
                     <SelectItem key={option} value={option}>
-                      {displayLabel(option)}
+                      {displayTeam(option)}
                     </SelectItem>
                   ))}
                 </SelectGroup>

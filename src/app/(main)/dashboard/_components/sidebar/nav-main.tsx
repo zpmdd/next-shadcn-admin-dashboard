@@ -72,7 +72,10 @@ interface NavCollapsibleItemProps {
 
 function CollapsedIconFallback({ title }: { title: string }) {
   return (
-    <span className="flex size-4 shrink-0 items-center justify-center rounded-xs text-[10px] font-medium outline">
+    <span
+      aria-hidden="true"
+      className="flex size-4 shrink-0 items-center justify-center rounded-xs text-[10px] font-medium outline"
+    >
       {title.slice(0, 1)}
     </span>
   );
