@@ -1,8 +1,10 @@
 # Studio Admin 简体中文版
 
-本分支基于 Studio Admin 的 Radix 版本，界面语言为简体中文。当前对齐的上游提交为 `0574f01d`。
+本手册用于维护 `zpmdd/next-shadcn-admin-dashboard` 的简体中文分支 `codex/zh-cn`。汉化起点是上游 Radix UI 版的提交 [0574f01d](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/commit/0574f01d1d91ac844c538c9a51e38b1cbd73bc1c)。业务数据来源和持久化方案见[数据库接入建议](database.md)。
 
 ## 本地运行
+
+首次克隆请使用[项目首页的命令](../../README.md#本地运行)。已有工作副本可在仓库根目录执行
 
 ```sh
 npm ci
@@ -44,14 +46,26 @@ npm run dev -- --hostname 127.0.0.1 --port 3301
 
 ## 跟进上游更新
 
-在中文分支中查看新版本涉及的页面、组件、数据和配置，并记下待合入的上游提交。
+维护工作副本的 `origin` 指向 `zpmdd/next-shadcn-admin-dashboard`，`upstream` 指向原作者仓库。从本仓库克隆后，用 `git remote -v` 查看配置。首次配置 `upstream` 时执行
 
 ```sh
-git fetch origin main
-git diff --name-status HEAD...origin/main -- src/app src/components src/config src/data src/lib src/navigation src/styles
-git diff HEAD...origin/main -- src/app src/navigation
+git remote add upstream https://github.com/arhamkhnz/next-shadcn-admin-dashboard.git
 ```
 
-合入更新时，保留路由、表单字段、图表数据键、筛选枚举和状态值。共享状态的中文显示维护在 `src/lib/display-labels.ts`，页面专用按钮、提示和演示内容跟随各自页面维护。日历使用组件自带的中文区域设置，货币、数量和时区遵循原始数据。
+工作区中的改动提交后，切到中文分支并查看上游新增的提交和文件。
+
+```sh
+git switch codex/zh-cn
+git pull --ff-only origin codex/zh-cn
+git fetch upstream main
+git log --oneline HEAD..upstream/main
+git diff --name-status HEAD...upstream/main
+```
+
+决定合入时运行 `git merge upstream/main`。若出现冲突，逐项核对上游功能和中文文案，暂存处理好的文件后运行 `git merge --continue`。若 `package-lock.json` 更新，重新执行 `npm ci`。
+
+合入时保留路由、表单字段、图表数据键、筛选枚举和状态值。共享状态的中文显示维护在 `src/lib/display-labels.ts`，页面专用按钮、提示和演示内容跟随各自页面维护。日历使用组件自带的中文区域设置，货币、数量和时区遵循原始数据。
 
 每次更新先复查新增的菜单、空状态、下拉选项、日期和图表提示。按上表复测核心交互，并在侧栏展开时重点检查平板宽度，再打开手机侧栏核对账户栏。翻页时对比实际行数据，切换日期时对比实际样本和曲线。将共用界面、业务页面和验收修复分批提交，便于定位回归。
+
+复测完成后，用 `git push origin codex/zh-cn` 更新个人 fork。可用 `git rev-parse HEAD` 与 `git ls-remote origin refs/heads/codex/zh-cn` 核对本地和 GitHub 的提交。

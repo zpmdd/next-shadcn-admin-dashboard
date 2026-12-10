@@ -1,127 +1,24 @@
-# Contributing to Studio Admin
+# 参与 Studio Admin 中文版维护
 
-Thanks for showing interest in improving **Studio Admin** (repo: `next-shadcn-admin-dashboard`).  
-This guide will help you set up your environment and understand how to contribute.
+中文界面、文档和验收修复集中在 `zpmdd/next-shadcn-admin-dashboard` 的 `codex/zh-cn` 分支。开发环境和首次克隆命令见[项目首页](README.md)。
 
----
+## 修改位置
 
-## Overview
+| 修改内容 | 目录 |
+| --- | --- |
+| 看板和管理页面 | `src/app/(main)/dashboard/<页面>/`，页面私有组件和示例数据在 `_components/` |
+| 登录、注册、独立邮件和聊天页面 | `src/app/(main)/auth/`、`src/app/(main)/mail/`、`src/app/(main)/chat/` |
+| 侧栏导航和公共界面 | `src/navigation/sidebar/`、`src/app/(main)/dashboard/_components/` |
+| 共享状态的中文名称 | `src/lib/display-labels.ts` |
+| 验收说明和截图 | `docs/zh-CN/` |
 
-This project is built with **Next.js 16**, **TypeScript**, **Tailwind CSS v4**, and **Shadcn UI**.  
-The goal is to keep the codebase modular, scalable, and easy to extend.
+汉化时保留路由、表单字段、状态枚举及图表数据键。更改状态名称时，同时核对表格单元格、筛选选项和选中值。通用 UI 组件的定制在调用处完成，页面拆分和样式约定见[项目开发说明](AGENTS.md)。
 
----
+## 提交改动
 
-## Project Layout
+1. 从最新的 `codex/zh-cn` 建立工作分支。外部贡献者可先 fork 中文仓库，再把工作分支推到自己的 fork。
+2. 用 `npm ci` 安装锁定版本的依赖。运行开发服务，从正常页面入口验证更改。涉及菜单、弹窗或表格时，在 Chrome 中分别检查桌面和手机宽度，记录实际操作与结果。
+3. 将翻译、交互修复和文档按目的提交。提交说明可使用 `fix:`、`feat:` 或 `docs:` 前缀。仓库的提交钩子会生成主题预设，并让 Biome 检查暂存的代码。
+4. 发起 PR 时，目标仓库选 `zpmdd/next-shadcn-admin-dashboard`，目标分支选 `codex/zh-cn`。说明受影响的页面、验证方式，并为可见的布局变化附上截图。
 
-We use a **colocation-based file system**. Each feature keeps its own pages, components, and logic.
-
-```
-src
-├── app               # Next.js routes (App Router)
-│   ├── (auth)        # Auth layouts & screens
-│   ├── (main)        # Main dashboard routes
-│   │   └── (dashboard)
-│   │       ├── crm
-│   │       ├── finance
-│   │       ├── default
-│   │       └── ...
-│   └── layout.tsx
-├── components        # Shared UI components
-├── hooks             # Reusable hooks
-├── lib               # Config & utilities
-├── styles            # Tailwind / theme setup
-└── types             # TypeScript definitions
-```
-
-If you’d like a more detailed example of this setup, check out the [Next Colocation Template](https://github.com/arhamkhnz/next-colocation-template), where the full structure is explained with examples.
-
----
-
-## Getting Started
-
-### Fork and Clone the Repository
-
-1. Fork the Repository
-   
-   Click [here](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/fork) to fork the repository.
-
-2. Clone the Repository  
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/next-shadcn-admin-dashboard.git
-   ```
-   
-3. Navigate into the Project  
-   ```bash
-   cd next-shadcn-admin-dashboard
-   ```
-
-4. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-5. **Run the dev server**
-   ```bash
-   npm run dev
-   ```
-   App will be available at [http://localhost:3000](http://localhost:3000).
-
----
-
-## Contribution Flow
-
-- Always create a new branch before working on changes:
-  ```bash
-  git checkout -b feature/my-update
-  ```
-
-- Use clear commit messages:
-  ```bash
-  git commit -m "feat: add finance dashboard screen"
-  ```
-
-- Open a Pull Request once ready.
-- If your change adds a new UI screen or component, include a screenshot in your PR description.
-
----
-
-## Where to Contribute
-
-- **External Pages**: Landing pages or other non-dashboard routes → `src/app/(external)/`  
-- **Auth Screens**: Login, register, and authentication layouts → `src/app/(main)/auth/`  
-- **Dashboard Screens**: Feature dashboards like CRM, Finance, Analytics → `src/app/(main)/dashboard/`
-- **Components**: Reusable UI goes in `src/components/`  
-- **Hooks**: Custom logic goes in `src/hooks/`  
-- **Themes**: New presets under `src/styles/presets/`  
-
----
-
-## Guidelines
-
-- Prefer **TypeScript types** over `any`
-- Husky pre-commit hooks are enabled - linting and formatting run automatically when you commit, and if there are errors the commit will be blocked until they are fixed. 
-- Follow **Shadcn UI** style & Tailwind v4 conventions
-- Keep accessibility in mind (ARIA, keyboard nav)
-- Use clear commit messages with conventional prefixes (`feat:`, `fix:`, `chore:`, etc.)
-- Avoid unnecessary dependencies — prefer existing utilities where possible
-
----
-
-## Submitting PRs
-
-- Open a Pull Request once your changes are ready.  
-- Ensure your branch is up to date with `main` before submitting.  
-- Reference any related issue in your PR for context.
-
----
-
-## Questions & Support
-
-- Report bugs, suggestions, or issues via [GitHub Issues](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/issues)
-
----
-
-Your contributions keep this project growing. 🚀
-
-**Happy Vibe Coding!**
+上游同步和合入后的检查项目见[中文维护与验收记录](docs/zh-CN/README.md#跟进上游更新)。向原作者提交通用改进时，可参考[上游英文贡献指南](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/blob/main/CONTRIBUTING.md)。

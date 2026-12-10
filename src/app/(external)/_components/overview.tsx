@@ -1,7 +1,5 @@
 import Link from "next/link";
 
-import { APP_CONFIG } from "@/config/app-config";
-
 const includedScreens = [
   { name: "数据分析", href: "/dashboard/analytics" },
   { name: "CRM", href: "/dashboard/crm" },
@@ -51,10 +49,10 @@ export function Overview() {
             <p className="text-muted-foreground text-sm leading-6">
               安装说明请参阅{" "}
               <a
-                href={`${APP_CONFIG.repository}#getting-started`}
+                href="https://github.com/zpmdd/next-shadcn-admin-dashboard#本地运行"
                 className="text-foreground underline underline-offset-4"
               >
-                GitHub 安装指南
+                中文版安装指南
               </a>
               。
             </p>
