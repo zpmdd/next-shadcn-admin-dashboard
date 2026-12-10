@@ -56,14 +56,14 @@ export function Overview() {
               >
                 GitHub 安装指南
               </a>
-              .
+              。
             </p>
             <p className="text-muted-foreground text-sm leading-6">
               单独的界面模块请查看{" "}
               <a href="https://studio-blocks.arhamkhnz.com/" className="text-foreground underline underline-offset-4">
                 Studio Blocks
               </a>
-              .
+              。
             </p>
           </div>
         </div>

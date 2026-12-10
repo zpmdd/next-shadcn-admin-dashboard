@@ -20,6 +20,7 @@ import { SimpleIcon } from "@/components/simple-icon";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { displayLabel } from "@/lib/display-labels";
 
 import {
   type ChartRange,
@@ -58,6 +59,8 @@ const candleBody = (entry: MarketCandle): [number, number] => [
   Math.min(entry.open, entry.close),
   Math.max(entry.open, entry.close),
 ];
+const candleLabels = { open: "开盘", high: "最高", low: "最低", close: "收盘" } as const;
+
 const candleWick = (entry: MarketCandle): [number, number] => {
   const bodyTop = Math.max(entry.open, entry.close);
   return [bodyTop - entry.low, entry.high - bodyTop];
@@ -78,7 +81,7 @@ function MarketTooltip({ active, payload }: Pick<ComponentProps<typeof ChartTool
         <dl className="grid w-full gap-1.5">
           {(["open", "high", "low", "close"] as const).map((key) => (
             <div key={key} className="flex justify-between gap-5">
-              <dt className="text-muted-foreground capitalize">{key}</dt>
+              <dt className="text-muted-foreground">{candleLabels[key]}</dt>
               <dd className="font-medium tabular-nums">
                 {(candle[key] >= 10 ? tooltipPriceFormatter : priceFormatter).format(candle[key])}
               </dd>
@@ -207,6 +210,7 @@ export function PriceChart() {
             size="sm"
             variant="outline"
             spacing={0}
+            className="max-w-full flex-wrap"
             value={rangeValue}
             aria-label="图表时间范围"
             onValueChange={(value) => {
@@ -216,7 +220,7 @@ export function PriceChart() {
           >
             {chartRanges.map((item) => (
               <ToggleGroupItem key={item} value={item} className="min-w-10">
-                {item}
+                {displayLabel(item)}
               </ToggleGroupItem>
             ))}
           </ToggleGroup>
@@ -232,7 +236,7 @@ export function PriceChart() {
         <ChartContainer
           config={chartConfig}
           className="aspect-auto h-72 w-full sm:h-80"
-          aria-label={`${asset.name} 价格图表，周期 ${rangeValue}。演示数据。`}
+          aria-label={`${asset.name} 价格图表，周期 ${displayLabel(rangeValue)}。演示数据。`}
         >
           <ComposedChart data={data} margin={{ top: 8, right: 0, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} strokeDasharray="3 3" />

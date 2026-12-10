@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { ChartContainer } from "@/components/ui/chart";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Progress } from "@/components/ui/progress";
+import { displayLabel } from "@/lib/display-labels";
 import { formatCurrency } from "@/lib/utils";
 
 import { actionItems, regionSalesData, salesPipelineChartConfig, salesPipelineChartData } from "./crm.config";
@@ -98,7 +99,7 @@ export function OperationalCards() {
                       item.priority === "Low" && "bg-green-500/20 text-green-500",
                     )}
                   >
-                    {item.priority}
+                    {displayLabel(item.priority)}
                   </span>
                 </div>
                 <div className="text-muted-foreground text-xs font-medium">{item.desc}</div>

@@ -93,14 +93,16 @@ export function OpportunitiesSection() {
 
   return (
     <section>
-      <Card>
-        <CardHeader>
-          <CardTitle className="leading-none">近期商机</CardTitle>
-          <CardDescription>跟踪符合条件的线索从需求沟通、方案提交到成交的进展。</CardDescription>
-          <CardAction>
-            <div className="flex items-center gap-2">
+      <Card className="@container/card">
+        <CardHeader className="flex flex-col gap-3 @2xl/card:flex-row @2xl/card:justify-between">
+          <div className="grid gap-1">
+            <CardTitle className="leading-none">近期商机</CardTitle>
+            <CardDescription>跟踪符合条件的线索从需求沟通、方案提交到成交的进展。</CardDescription>
+          </div>
+          <CardAction className="w-full @2xl/card:w-auto">
+            <div className="flex flex-wrap items-center gap-2">
               <Input
-                className="h-7 w-44 md:w-52"
+                className="h-7 w-full @md/card:w-48"
                 placeholder="搜索商机…"
                 value={searchQuery}
                 onChange={(event) => {
@@ -194,9 +196,9 @@ export function OpportunitiesSection() {
               </TableBody>
             </Table>
           </div>
-          <div className="flex items-center justify-between gap-4 px-4 pb-1">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 pb-1">
             <p className="text-muted-foreground text-sm">
-              显示 {visibleOpportunityCount} 共 {filteredOpportunityCount.toLocaleString("zh-CN")} 个商机
+              本页显示 {visibleOpportunityCount} 个商机，共 {filteredOpportunityCount.toLocaleString("zh-CN")} 个
             </p>
 
             <Pagination aria-label="分页" className="mx-0 w-auto justify-end">

@@ -7,20 +7,20 @@ export function DriversCoverageTriage() {
     {
       key: "deal",
       label: "增加 1 个企业商机",
-      value: "+$72,133 weighted",
-      context: "32% of gap",
+      value: "加权增加 $72,133",
+      context: "可填补 32% 的缺口",
     },
     {
       key: "conversion",
       label: "转化率提高 5 个百分点",
-      value: "+$49,182/month",
-      context: "22% of gap",
+      value: "每月增加 $49,182",
+      context: "可填补 22% 的缺口",
     },
     {
       key: "cycle",
       label: "周期缩短 4 天",
-      value: "+$90,167/day",
-      context: "40% of gap",
+      value: "每天增加 $90,167",
+      context: "可填补 40% 的缺口",
     },
   ] as const;
 

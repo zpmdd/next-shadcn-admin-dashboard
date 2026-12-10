@@ -42,13 +42,32 @@ import { displayLabel } from "@/lib/display-labels";
 
 import type { ProposalSectionsRow } from "./schema";
 
+const sectionTypes = [
+  "Cover page",
+  "Table of contents",
+  "Narrative",
+  "Technical content",
+  "Plain language",
+  "Legal",
+  "Visual",
+  "Financial",
+  "Research",
+  "Planning",
+  "Executive Summary",
+  "Technical Approach",
+  "Design",
+  "Capabilities",
+  "Focus Documents",
+];
+const reviewers = ["Eddie Lake", "Jamik Tashpulatov", "Emily Whalen"];
+
 const chartData = [
-  { month: "January", desktop: 186, mobile: 80 },
-  { month: "February", desktop: 305, mobile: 200 },
-  { month: "March", desktop: 237, mobile: 120 },
-  { month: "April", desktop: 73, mobile: 190 },
-  { month: "May", desktop: 209, mobile: 130 },
-  { month: "June", desktop: 214, mobile: 140 },
+  { month: "1月", desktop: 186, mobile: 80 },
+  { month: "2月", desktop: 305, mobile: 200 },
+  { month: "3月", desktop: 237, mobile: 120 },
+  { month: "4月", desktop: 73, mobile: 190 },
+  { month: "5月", desktop: 209, mobile: 130 },
+  { month: "6月", desktop: 214, mobile: 140 },
 ];
 
 const chartConfig = {
@@ -57,7 +76,7 @@ const chartConfig = {
     color: "var(--primary)",
   },
   mobile: {
-    label: "话费",
+    label: "移动端",
     color: "var(--primary)",
   },
 } satisfies ChartConfig;
@@ -111,14 +130,7 @@ function ProposalSectionDetailViewer({ item }: { item: ProposalSectionsRow }) {
                   }}
                 >
                   <CartesianGrid vertical={false} />
-                  <XAxis
-                    dataKey="month"
-                    tickLine={false}
-                    axisLine={false}
-                    tickMargin={8}
-                    tickFormatter={(value) => value.slice(0, 3)}
-                    hide
-                  />
+                  <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} hide />
                   <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
                   <Area
                     dataKey="mobile"
@@ -164,14 +176,11 @@ function ProposalSectionDetailViewer({ item }: { item: ProposalSectionsRow }) {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectGroup>
-                      <SelectItem value="Table of Contents">目录</SelectItem>
-                      <SelectItem value="Executive Summary">执行摘要</SelectItem>
-                      <SelectItem value="Technical Approach">技术方案</SelectItem>
-                      <SelectItem value="Design">设计文件</SelectItem>
-                      <SelectItem value="Capabilities">能力</SelectItem>
-                      <SelectItem value="Focus Documents">重点文档</SelectItem>
-                      <SelectItem value="Narrative">概述</SelectItem>
-                      <SelectItem value="Cover Page">封面</SelectItem>
+                      {sectionTypes.map((type) => (
+                        <SelectItem key={type} value={type}>
+                          {displayLabel(type)}
+                        </SelectItem>
+                      ))}
                     </SelectGroup>
                   </SelectContent>
                 </Select>
@@ -185,7 +194,7 @@ function ProposalSectionDetailViewer({ item }: { item: ProposalSectionsRow }) {
                   <SelectContent>
                     <SelectGroup>
                       <SelectItem value="Done">已完成</SelectItem>
-                      <SelectItem value="In Progress">进行中</SelectItem>
+                      <SelectItem value="In Process">进行中</SelectItem>
                       <SelectItem value="Not Started">未开始</SelectItem>
                     </SelectGroup>
                   </SelectContent>
@@ -204,15 +213,20 @@ function ProposalSectionDetailViewer({ item }: { item: ProposalSectionsRow }) {
             </div>
             <div className="flex flex-col gap-3">
               <Label htmlFor="reviewer">审查人</Label>
-              <Select defaultValue={item.reviewer}>
+              <Select defaultValue={item.reviewer === "Assign reviewer" ? undefined : item.reviewer}>
                 <SelectTrigger id="reviewer" className="w-full">
                   <SelectValue placeholder="选择审查人" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectItem value="Eddie Lake">Eddie Lake</SelectItem>
-                    <SelectItem value="Jamik Tashpulatov">Jamik Tashpulatov</SelectItem>
-                    <SelectItem value="Emily Whalen">Emily Whalen</SelectItem>
+                    {(item.reviewer === "Assign reviewer" || reviewers.includes(item.reviewer)
+                      ? reviewers
+                      : [...reviewers, item.reviewer]
+                    ).map((reviewer) => (
+                      <SelectItem key={reviewer} value={reviewer}>
+                        {reviewer}
+                      </SelectItem>
+                    ))}
                   </SelectGroup>
                 </SelectContent>
               </Select>

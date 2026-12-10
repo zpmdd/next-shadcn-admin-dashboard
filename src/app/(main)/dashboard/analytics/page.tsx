@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { AnalyticsKpiStrip } from "./_components/analytics-kpi-strip";
+import { getAnalyticsPeriod } from "./_components/analytics-period";
 import { AnalyticsToolbar } from "./_components/analytics-toolbar";
 import { RealtimeVisitors } from "./_components/realtime-visitors";
 import { TopPages } from "./_components/top-pages";
@@ -20,7 +21,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ period?: string | string[] }> }) {
+  const period = getAnalyticsPeriod((await searchParams).period);
   return (
     <div className="flex flex-col gap-4">
       <div className="space-y-1">
@@ -38,7 +40,7 @@ export default function Page() {
             <TabsTrigger value="conversions">转化</TabsTrigger>
           </TabsList>
 
-          <AnalyticsToolbar />
+          <AnalyticsToolbar period={period} />
         </div>
 
         <TabsContent value="overview" className="flex flex-col gap-4">
@@ -46,7 +48,7 @@ export default function Page() {
 
           <div className="grid grid-cols-1 items-stretch gap-4 xl:grid-cols-12">
             <div className="xl:col-span-7">
-              <TrafficQuality />
+              <TrafficQuality period={period} />
             </div>
             <div className="xl:col-span-5">
               <RealtimeVisitors />

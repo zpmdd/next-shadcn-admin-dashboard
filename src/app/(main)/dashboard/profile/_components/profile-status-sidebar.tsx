@@ -17,7 +17,7 @@ export function ProfileStatusSidebar({ profile }: { profile: ProfileRecord }) {
           </div>
         </div>
         <p className="text-muted-foreground text-xs">
-          已更新 {profile.updatedAt} 由 {profile.updatedBy}
+          {profile.updatedBy} 更新于 {profile.updatedAt}
         </p>
       </div>
 

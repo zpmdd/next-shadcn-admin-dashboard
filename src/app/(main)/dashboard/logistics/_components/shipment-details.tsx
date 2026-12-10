@@ -44,11 +44,11 @@ type ShipmentDetailsProps = {
 
 function getContactLabel(mode: Shipment["mode"]) {
   if (mode === "land") {
-    return "Call Driver";
+    return "联系司机";
   }
 
   if (mode === "air") {
-    return "Call Airline Support";
+    return "联系航司客服";
   }
 
   return "联系船长";
@@ -56,11 +56,11 @@ function getContactLabel(mode: Shipment["mode"]) {
 
 function getTransportNumberLabel(mode: Shipment["mode"]) {
   if (mode === "land") {
-    return "Vehicle number";
+    return "车牌号";
   }
 
   if (mode === "air") {
-    return "Flight number";
+    return "航班号";
   }
 
   return "船舶编号";
@@ -123,7 +123,7 @@ function ShipmentOverview({ shipment }: { shipment: Shipment }) {
         <div className="flex flex-col items-end gap-1">
           <Badge variant="secondary">
             <Star />
-            {shipment.customer.tier}
+            {displayLabel(shipment.customer.tier)}
           </Badge>
           <div className="text-muted-foreground text-xs leading-none">{shipment.customer.tierLabel}</div>
         </div>
@@ -155,7 +155,7 @@ function ShipmentOverview({ shipment }: { shipment: Shipment }) {
           <div className="flex flex-col gap-2">
             <div className="text-muted-foreground text-xs leading-none md:text-sm">运输方式</div>
             <div className="text-sm leading-none capitalize">
-              {displayLabel(shipment.mode)} · {shipment.routeType}
+              {displayLabel(shipment.mode)} · {displayLabel(shipment.routeType)}
             </div>
           </div>
 

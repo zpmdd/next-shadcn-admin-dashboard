@@ -83,14 +83,14 @@ function ShipmentCard({ shipment, active, onSelectShipment }: ShipmentCardProps)
         <div className="flex items-center gap-1.5">
           <div className={cn(`flag:${shipment.origin.countryCode.toUpperCase()}`, "rounded-xs text-3xl outline")} />
           <div className="flex flex-col gap-0.5">
-            <div className="text-xs leading-none font-medium">{shipment.origin.country},</div>
+            <div className="text-xs leading-none font-medium">{shipment.origin.country}</div>
             <div className="text-muted-foreground text-xs">{shipment.origin.display}</div>
           </div>
         </div>
 
         <div className="flex items-center gap-1.5 text-right">
           <div className="flex flex-col gap-0.5">
-            <div className="text-xs leading-none font-medium">{shipment.destination.country},</div>
+            <div className="text-xs leading-none font-medium">{shipment.destination.country}</div>
             <div className="text-muted-foreground text-xs">{shipment.destination.display}</div>
           </div>
           <div

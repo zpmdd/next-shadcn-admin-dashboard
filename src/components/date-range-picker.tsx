@@ -3,12 +3,13 @@
 import * as React from "react";
 
 import { format, subDays } from "date-fns";
-import { zhCN } from "date-fns/locale";
 import type { DateRange } from "react-day-picker";
+import { zhCN } from "react-day-picker/locale";
 
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface DateRangePickerProps {
   value?: DateRange;
@@ -16,6 +17,7 @@ interface DateRangePickerProps {
 }
 
 export function DateRangePicker({ value, onChange }: DateRangePickerProps) {
+  const isMobile = useIsMobile();
   const [open, setOpen] = React.useState(false);
   const [internalDateRange, setInternalDateRange] = React.useState<DateRange | undefined>(() => {
     const to = new Date();
@@ -47,14 +49,17 @@ export function DateRangePicker({ value, onChange }: DateRangePickerProps) {
           {dateRangeLabel}
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-auto overflow-hidden p-0" align="end">
+      <PopoverContent
+        className="max-h-[var(--radix-popover-content-available-height)] w-auto overflow-y-auto p-0"
+        align="end"
+      >
         <Calendar
           locale={zhCN}
           mode="range"
           defaultMonth={dateRange?.from}
           selected={dateRange}
           onSelect={handleDateChange}
-          numberOfMonths={2}
+          numberOfMonths={isMobile ? 1 : 2}
         />
       </PopoverContent>
     </Popover>

@@ -20,8 +20,8 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className="grid gap-6 lg:grid-cols-12">
-      <section className="lg:col-span-9">
+    <div className="grid gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(15rem,1fr)]">
+      <section className="min-w-0">
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-2">
             <h1 className="text-foreground text-3xl leading-none tracking-tight">早上好，Arham。</h1>
@@ -35,7 +35,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="flex flex-col gap-6 lg:col-span-3">
+      <section className="flex min-w-0 flex-col gap-6">
         <CalendarPanel />
         <FocusCard />
         <RecentNotesCard />

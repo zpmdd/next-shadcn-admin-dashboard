@@ -35,12 +35,12 @@ const LEDGER_ROWS: LedgerRow[] = [
     account: "Oscorp Labs",
     dealId: "OPP-489",
     stage: "Legal",
-    blocker: "Close date overdue by 35 days",
+    blocker: "预计成交日期已过 35 天",
     owner: "Leila Zhang",
     idleDays: 36,
     closeVariance: "35d overdue",
     priority: "Escalate",
-    nextAction: "Join next customer call and reset close plan.",
+    nextAction: "参加下次客户电话会议，重新商定成交计划。",
     riskScore: 81,
   },
   {
@@ -48,12 +48,12 @@ const LEDGER_ROWS: LedgerRow[] = [
     account: "Hooli AI",
     dealId: "OPP-475",
     stage: "Qualification",
-    blocker: "Close date overdue by 28 days",
+    blocker: "预计成交日期已过 28 天",
     owner: "Omar Ali",
     idleDays: 33,
     closeVariance: "28d overdue",
     priority: "Coach",
-    nextAction: "Review deal strategy and unblock stage exit.",
+    nextAction: "复盘商机策略，解决阻碍阶段推进的问题。",
     riskScore: 76,
   },
   {
@@ -61,12 +61,12 @@ const LEDGER_ROWS: LedgerRow[] = [
     account: "Globex Systems",
     dealId: "OPP-447",
     stage: "Qualification",
-    blocker: "Close date overdue by 37 days",
+    blocker: "预计成交日期已过 37 天",
     owner: "Sofia Bautista",
     idleDays: 34,
     closeVariance: "37d overdue",
     priority: "Coach",
-    nextAction: "Review deal strategy and unblock stage exit.",
+    nextAction: "复盘商机策略，解决阻碍阶段推进的问题。",
     riskScore: 75,
   },
   {
@@ -74,12 +74,12 @@ const LEDGER_ROWS: LedgerRow[] = [
     account: "Umbrella Corp",
     dealId: "OPP-459",
     stage: "Legal",
-    blocker: "Close date overdue by 24 days",
+    blocker: "预计成交日期已过 24 天",
     owner: "Leila Zhang",
     idleDays: 29,
     closeVariance: "24d overdue",
     priority: "Coach",
-    nextAction: "Review deal strategy and unblock stage exit.",
+    nextAction: "复盘商机策略，解决阻碍阶段推进的问题。",
     riskScore: 72,
   },
   {
@@ -87,12 +87,12 @@ const LEDGER_ROWS: LedgerRow[] = [
     account: "Acme Industries",
     dealId: "OPP-421",
     stage: "Negotiation",
-    blocker: "Close date overdue by 32 days",
+    blocker: "预计成交日期已过 32 天",
     owner: "Leila Zhang",
     idleDays: 31,
     closeVariance: "32d overdue",
     priority: "Coach",
-    nextAction: "Review deal strategy and unblock stage exit.",
+    nextAction: "复盘商机策略，解决阻碍阶段推进的问题。",
     riskScore: 69,
   },
   {
@@ -100,12 +100,12 @@ const LEDGER_ROWS: LedgerRow[] = [
     account: "Wayne Devices",
     dealId: "OPP-471",
     stage: "Proposal",
-    blocker: "Close date overdue by 22 days",
+    blocker: "预计成交日期已过 22 天",
     owner: "Sofia Bautista",
     idleDays: 32,
     closeVariance: "22d overdue",
     priority: "Reforecast",
-    nextAction: "Adjust forecast category and expected close.",
+    nextAction: "调整预测分类和预计成交日期。",
     riskScore: 56,
   },
   {
@@ -113,12 +113,12 @@ const LEDGER_ROWS: LedgerRow[] = [
     account: "Aperture Health",
     dealId: "OPP-497",
     stage: "Proposal",
-    blocker: "Close date overdue by 20 days",
+    blocker: "预计成交日期已过 20 天",
     owner: "Omar Ali",
     idleDays: 30,
     closeVariance: "20d overdue",
     priority: "Reforecast",
-    nextAction: "Adjust forecast category and expected close.",
+    nextAction: "调整预测分类和预计成交日期。",
     riskScore: 50,
   },
   {
@@ -126,12 +126,12 @@ const LEDGER_ROWS: LedgerRow[] = [
     account: "Northwind Labs",
     dealId: "OPP-438",
     stage: "Proposal",
-    blocker: "Close date overdue by 14 days",
+    blocker: "预计成交日期已过 14 天",
     owner: "Julian Singh",
     idleDays: 23,
     closeVariance: "14d overdue",
     priority: null,
-    nextAction: "No immediate intervention required.",
+    nextAction: "当前无需干预。",
     riskScore: 42,
   },
   {
@@ -139,12 +139,12 @@ const LEDGER_ROWS: LedgerRow[] = [
     account: "Stark Logistics",
     dealId: "OPP-463",
     stage: "Negotiation",
-    blocker: "Close date overdue by 10 days",
+    blocker: "预计成交日期已过 10 天",
     owner: "Julian Singh",
     idleDays: 21,
     closeVariance: "10d overdue",
     priority: null,
-    nextAction: "No immediate intervention required.",
+    nextAction: "当前无需干预。",
     riskScore: 39,
   },
   {
@@ -152,12 +152,12 @@ const LEDGER_ROWS: LedgerRow[] = [
     account: "Soylent Foods",
     dealId: "OPP-482",
     stage: "Negotiation",
-    blocker: "Close date overdue by 5 days",
+    blocker: "预计成交日期已过 5 天",
     owner: "Julian Singh",
     idleDays: 24,
     closeVariance: "5d overdue",
     priority: null,
-    nextAction: "No immediate intervention required.",
+    nextAction: "当前无需干预。",
     riskScore: 31,
   },
 ];
@@ -208,7 +208,7 @@ const ledgerColumns: ColumnDef<DataTableFeatures, LedgerRow>[] = [
       <div className="flex max-w-64 flex-col gap-1 whitespace-normal">
         {row.original.priority ? (
           <Badge variant="outline" className={cn("text-[10px] uppercase", priorityTone[row.original.priority])}>
-            {row.original.priority}
+            {displayLabel(row.original.priority)}
           </Badge>
         ) : null}
         <p className="text-xs">{row.original.nextAction}</p>
@@ -273,14 +273,14 @@ export function ActionsRiskLedger() {
       </CardHeader>
 
       <CardContent className="space-y-4">
-        <div className="bg-muted/20 sm:divide-border/60 grid gap-3 rounded-lg border p-3 text-sm sm:grid-cols-4 sm:divide-x">
-          <LedgerStat label="关键风险账户" value="1" detail="Risk Ladder >= 80 (current window)" />
-          <LedgerStat label="待升级事项" value="1" detail="Next 7 days" />
-          <LedgerStat label="无活动天数中位数" value="31d" detail="Current filter window" />
+        <div className="bg-muted/20 grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-3 rounded-lg border p-3 text-sm">
+          <LedgerStat label="关键风险账户" value="1" detail="本期风险评分达到 80 分" />
+          <LedgerStat label="待升级事项" value="1" detail="未来 7 天" />
+          <LedgerStat label="无活动天数中位数" value="31 天" detail="当前筛选时段" />
           <LedgerStat
             label="逾期营收"
             value={formatCurrency(1084000, { noDecimals: true })}
-            detail="Close date already exceeded"
+            detail="已超过预计成交日期"
           />
         </div>
 
@@ -317,7 +317,7 @@ export function ActionsRiskLedger() {
 
 function LedgerStat({ label, value, detail }: { label: string; value: string; detail: string }) {
   return (
-    <div className="flex flex-col gap-1 px-0 sm:px-3 first:sm:pl-0 last:sm:pr-0">
+    <div className="flex min-w-0 flex-col gap-1">
       <p className="text-muted-foreground text-xs">{label}</p>
       <p className="text-base font-semibold tabular-nums">{value}</p>
       <p className="text-muted-foreground text-xs">{detail}</p>

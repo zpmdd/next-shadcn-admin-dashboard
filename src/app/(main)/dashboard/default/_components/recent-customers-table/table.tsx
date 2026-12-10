@@ -118,9 +118,9 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative w-full lg:w-80">
+      <div className="flex flex-wrap items-center gap-2 xl:justify-between">
+        <div className="contents xl:flex xl:flex-wrap xl:items-center xl:gap-2">
+          <div className="relative w-full xl:w-80">
             <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
             <Input
               className="h-7 rounded-[min(var(--radius-md),12px)] pl-8"
@@ -179,7 +179,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center xl:w-auto">
+        <div className="contents xl:flex xl:items-center xl:gap-2">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm">
@@ -294,7 +294,9 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
             </Select>
           </div>
           <div className="flex w-fit items-center justify-center text-sm font-medium">
-            第 {table.state.pagination.pageIndex + 1} 页，共 {table.getPageCount()} 页
+            {table.getPageCount()
+              ? `第 ${table.state.pagination.pageIndex + 1} 页，共 ${table.getPageCount()} 页`
+              : "暂无分页"}
           </div>
           <div className="ml-auto flex items-center gap-2 lg:ml-0">
             <Button

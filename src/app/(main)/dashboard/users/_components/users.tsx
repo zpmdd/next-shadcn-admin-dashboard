@@ -71,12 +71,12 @@ export function Users({ users }: { users: UserRow[] }) {
   }
 
   return (
-    <Card>
-      <CardHeader className="border-b has-data-[slot=card-action]:grid-cols-1 md:has-data-[slot=card-action]:grid-cols-[1fr_auto]">
+    <Card className="@container/card">
+      <CardHeader className="border-b has-data-[slot=card-action]:grid-cols-1 @3xl/card:has-data-[slot=card-action]:grid-cols-[1fr_auto]">
         <CardTitle className="text-xl leading-none">用户</CardTitle>
         <CardDescription className="max-w-sm leading-snug">管理组织成员及其访问权限。</CardDescription>
-        <CardAction className="col-start-1 row-start-auto flex w-full flex-wrap justify-start gap-2 justify-self-stretch md:col-start-2 md:row-span-2 md:row-start-1 md:w-auto md:flex-nowrap md:justify-end md:justify-self-end">
-          <InputGroup className="h-7 w-full md:w-64">
+        <CardAction className="col-start-1 row-start-auto flex w-full flex-wrap justify-start gap-2 justify-self-stretch @3xl/card:col-start-2 @3xl/card:row-span-2 @3xl/card:row-start-1 @3xl/card:w-auto @3xl/card:justify-end @3xl/card:justify-self-end">
+          <InputGroup className="h-7 w-full @2xl/card:w-64">
             <InputGroupAddon align="inline-start">
               <Search className="size-3.5" />
             </InputGroupAddon>

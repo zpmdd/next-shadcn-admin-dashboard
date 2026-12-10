@@ -53,7 +53,7 @@ export function FileGridView({ files }: FileGridViewProps) {
             <CardHeader>
               <CardTitle className="truncate">{file.name}</CardTitle>
               <CardDescription className="truncate">
-                修改时间 {file.modifiedAt} 由 {file.owner}
+                {file.owner} · {file.modifiedAt}更新
               </CardDescription>
               <CardAction>
                 <FileActions file={file} onToggleStar={() => toggleStar(file.id)} />

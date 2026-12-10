@@ -65,7 +65,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <TooltipProvider>
           <PreferencesStoreProvider initialValues={PREFERENCE_DEFAULTS}>
             {children}
-            <Toaster />
+            <Toaster containerAriaLabel="通知" />
           </PreferencesStoreProvider>
         </TooltipProvider>
       </body>

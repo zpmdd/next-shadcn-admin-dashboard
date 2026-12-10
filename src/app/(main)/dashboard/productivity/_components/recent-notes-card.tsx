@@ -7,8 +7,8 @@ import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/componen
 const today = new Date();
 
 function formatNoteDate(date: Date) {
-  if (isToday(date)) return "Today";
-  if (isYesterday(date)) return "Yesterday";
+  if (isToday(date)) return "今天";
+  if (isYesterday(date)) return "昨天";
   return format(date, "M月d日");
 }
 

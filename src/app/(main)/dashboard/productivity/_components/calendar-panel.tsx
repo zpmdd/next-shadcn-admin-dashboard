@@ -3,7 +3,7 @@
 import * as React from "react";
 
 import { startOfMonth, startOfToday } from "date-fns";
-import { zhCN } from "date-fns/locale";
+import { zhCN } from "react-day-picker/locale";
 
 import { Calendar } from "@/components/ui/calendar";
 import { Card, CardContent } from "@/components/ui/card";

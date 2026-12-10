@@ -232,15 +232,17 @@ const chartConfig = {
 export function PerformanceOverview() {
   return (
     <Card className="@container/card">
-      <CardHeader>
-        <CardTitle className="leading-none">客户活动</CardTitle>
-        <CardDescription>
-          <span className="hidden @[540px]/card:block">最近 3 个月的客户活动</span>
-          <span className="@[540px]/card:hidden">最近 3 个月</span>
-        </CardDescription>
-        <CardAction className="flex items-center gap-2">
+      <CardHeader className="flex flex-col gap-3 @lg/card:flex-row @lg/card:justify-between">
+        <div className="grid gap-1">
+          <CardTitle className="leading-none">客户活动</CardTitle>
+          <CardDescription>
+            <span className="hidden @[540px]/card:block">最近 3 个月的客户活动</span>
+            <span className="@[540px]/card:hidden">最近 3 个月</span>
+          </CardDescription>
+        </div>
+        <CardAction className="flex max-w-full flex-wrap items-center gap-2">
           <Select defaultValue="quarter">
-            <SelectTrigger size="sm" className="w-28">
+            <SelectTrigger size="sm" aria-label="时间范围" className="w-auto min-w-20 @lg/card:w-28">
               <SelectValue placeholder="3 个月" />
             </SelectTrigger>
             <SelectContent>
@@ -252,7 +254,7 @@ export function PerformanceOverview() {
           </Select>
 
           <Select defaultValue="all">
-            <SelectTrigger size="sm" className="w-32">
+            <SelectTrigger size="sm" aria-label="客户分组" className="w-auto min-w-24 @lg/card:w-32">
               <SelectValue placeholder="全部分组" />
             </SelectTrigger>
             <SelectContent>

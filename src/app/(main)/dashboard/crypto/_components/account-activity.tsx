@@ -22,6 +22,7 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { dataTableFeatures } from "@/lib/data-table-features";
+import { displayLabel } from "@/lib/display-labels";
 
 import { activityColumns } from "./activity-columns";
 import { accountActivities } from "./data";
@@ -57,11 +58,11 @@ export function AccountActivityTable() {
   const lastRow = Math.min((pagination.pageIndex + 1) * pagination.pageSize, activityCount);
 
   return (
-    <Card size="sm" id="crypto-activity" className="gap-4">
-      <CardHeader>
+    <Card size="sm" id="crypto-activity" className="@container/activity gap-4">
+      <CardHeader className="flex flex-col gap-3 @2xl/activity:flex-row @2xl/activity:justify-between">
         <CardTitle>账户动态</CardTitle>
-        <CardAction className="flex max-w-full flex-wrap items-center gap-2 max-sm:col-start-1 max-sm:row-start-2 max-sm:justify-self-start">
-          <InputGroup className="h-7 w-full sm:w-48">
+        <CardAction className="flex w-full flex-wrap items-center gap-2 @2xl/activity:w-auto">
+          <InputGroup className="h-7 w-full @2xl/activity:w-48">
             <InputGroupAddon>
               <Search />
             </InputGroupAddon>
@@ -80,6 +81,7 @@ export function AccountActivityTable() {
             size="sm"
             variant="outline"
             spacing={0}
+            className="max-w-full flex-wrap"
             value={range}
             aria-label="账户动态时间范围"
             onValueChange={(value) => {
@@ -91,7 +93,7 @@ export function AccountActivityTable() {
           >
             {activityRanges.map((item) => (
               <ToggleGroupItem key={item} value={item} className="min-w-10">
-                {item}
+                {displayLabel(item)}
               </ToggleGroupItem>
             ))}
           </ToggleGroup>

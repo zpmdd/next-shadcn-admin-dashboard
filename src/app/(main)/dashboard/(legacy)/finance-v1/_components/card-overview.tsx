@@ -18,28 +18,28 @@ const upcomingPayments = [
     icon: Home,
     title: "公寓租金",
     amount: 1200,
-    date: `Due on ${format(addDays(now, 2), "yyyy年M月d日")}`,
+    date: `到期日 ${format(addDays(now, 2), "yyyy年M月d日")}`,
   },
   {
     id: 2,
     icon: Zap,
     title: "电费账单",
     amount: 75,
-    date: `Due on ${format(addDays(now, 2), "yyyy年M月d日")}`,
+    date: `到期日 ${format(addDays(now, 2), "yyyy年M月d日")}`,
   },
   {
     id: 3,
     icon: Sparkles,
     title: "ChatGPT Plus",
     amount: 20,
-    date: `Due on ${format(addDays(now, 7), "yyyy年M月d日")}`,
+    date: `到期日 ${format(addDays(now, 7), "yyyy年M月d日")}`,
   },
   {
     id: 4,
     icon: Receipt,
     title: "信用卡还款",
     amount: 420,
-    date: `Due on ${format(addDays(now, 9), "yyyy年M月d日")}`,
+    date: `到期日 ${format(addDays(now, 9), "yyyy年M月d日")}`,
   },
 ];
 

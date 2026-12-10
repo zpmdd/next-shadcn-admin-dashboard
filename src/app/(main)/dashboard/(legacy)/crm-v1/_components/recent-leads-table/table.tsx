@@ -37,12 +37,12 @@ import { recentLeadsColumns } from "./columns";
 import type { RecentLeadRow } from "./schema";
 
 const COLUMN_LABELS: Record<string, string> = {
-  id: "Ref",
+  id: "编号",
   name: "名称",
-  company: "Company",
-  status: "Status",
-  source: "Source",
-  lastActivity: "Last Activity",
+  company: "公司",
+  status: "状态",
+  source: "来源",
+  lastActivity: "最近动态",
 };
 
 export function RecentLeadsTable({ data }: { data: RecentLeadRow[] }) {
@@ -179,7 +179,9 @@ export function RecentLeadsTable({ data }: { data: RecentLeadRow[] }) {
               </Select>
             </div>
             <div className="flex w-fit items-center justify-center text-sm font-medium">
-              第 {table.state.pagination.pageIndex + 1} 页，共 {table.getPageCount()} 页
+              {table.getPageCount()
+                ? `第 ${table.state.pagination.pageIndex + 1} 页，共 ${table.getPageCount()} 页`
+                : "暂无分页"}
             </div>
             <div className="ml-auto flex items-center gap-2 lg:ml-0">
               <Button

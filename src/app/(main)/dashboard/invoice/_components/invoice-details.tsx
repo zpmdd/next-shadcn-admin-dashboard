@@ -1,8 +1,8 @@
 import * as React from "react";
 
 import { format, parseISO } from "date-fns";
-import { zhCN } from "date-fns/locale";
 import { CalendarIcon, Hash } from "lucide-react";
+import { zhCN } from "react-day-picker/locale";
 import { Controller, useFormContext } from "react-hook-form";
 
 import { Button } from "@/components/ui/button";
@@ -89,6 +89,7 @@ function DatePicker({ id, value, onChange }: { id: string; value: string; onChan
       </PopoverTrigger>
       <PopoverContent className="w-(--radix-popover-trigger-width) p-0" align="start">
         <Calendar
+          locale={zhCN}
           className="w-full"
           mode="single"
           selected={date}

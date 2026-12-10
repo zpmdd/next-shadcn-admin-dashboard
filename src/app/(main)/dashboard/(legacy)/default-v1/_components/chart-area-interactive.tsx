@@ -113,7 +113,7 @@ const chartConfig = {
     color: "var(--chart-1)",
   },
   mobile: {
-    label: "话费",
+    label: "移动端",
     color: "var(--chart-2)",
   },
 } satisfies ChartConfig;

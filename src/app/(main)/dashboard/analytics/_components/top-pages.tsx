@@ -4,11 +4,11 @@ import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/componen
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 const pages = [
-  { bounce: "24%", path: "/dashboard", time: "3m 12s", views: "64.2k" },
-  { bounce: "31%", path: "/pricing", time: "2m 08s", views: "41.8k" },
-  { bounce: "18%", path: "/docs/getting-started", time: "4m 44s", views: "28.6k" },
-  { bounce: "22%", path: "/blog/analytics-guide", time: "5m 06s", views: "19.3k" },
-  { bounce: "42%", path: "/contact", time: "1m 18s", views: "8.9k" },
+  { bounce: "24%", path: "/dashboard", time: "3 分 12 秒", views: "64.2k" },
+  { bounce: "31%", path: "/pricing", time: "2 分 8 秒", views: "41.8k" },
+  { bounce: "18%", path: "/docs/getting-started", time: "4 分 44 秒", views: "28.6k" },
+  { bounce: "22%", path: "/blog/analytics-guide", time: "5 分 6 秒", views: "19.3k" },
+  { bounce: "42%", path: "/contact", time: "1 分 18 秒", views: "8.9k" },
 ];
 
 export function TopPages() {

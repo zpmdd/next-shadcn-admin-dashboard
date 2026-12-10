@@ -53,7 +53,7 @@ export function PatientMonitoring({ patients }: PatientMonitoringProps) {
             <span className="text-lg">{selectedPatient.name}</span>
           </div>
           <div className="text-muted-foreground text-sm">
-            {selectedPatient.age} {selectedPatient.sex} · {selectedPatient.diagnosis}
+            {selectedPatient.age} 岁 · {selectedPatient.sex === "F" ? "女" : "男"} · {selectedPatient.diagnosis}
           </div>
         </div>
         <Separator />

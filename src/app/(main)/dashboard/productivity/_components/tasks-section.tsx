@@ -17,11 +17,11 @@ type Task = {
 };
 
 const tasks: Task[] = [
-  { title: "确定第二季度路线图", tag: "Work", time: "10:00 AM", checked: false },
-  { title: "查看设计系统更新", tag: "Design", time: "11:30 AM", checked: true },
-  { title: "回复重要邮件", tag: "Admin", time: "2:00 PM", checked: false },
-  { title: "规划本周创作内容", tag: "Content", time: "4:30 PM", checked: false },
-  { title: "准备每周团队同步笔记", tag: "Planning", time: "6:00 PM", checked: false },
+  { title: "确定第二季度路线图", tag: "工作", time: "10:00", checked: false },
+  { title: "查看设计系统更新", tag: "设计", time: "11:30", checked: true },
+  { title: "回复重要邮件", tag: "行政", time: "14:00", checked: false },
+  { title: "规划本周创作内容", tag: "内容", time: "16:30", checked: false },
+  { title: "准备每周团队同步笔记", tag: "规划", time: "18:00", checked: false },
 ];
 
 export function TasksSection() {

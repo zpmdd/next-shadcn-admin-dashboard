@@ -55,25 +55,25 @@ const RISK_SUMMARY_METRICS = [
     key: "stalled",
     label: "停滞商机",
     value: "8",
-    comparatorLabel: "vs previous period",
+    comparatorLabel: "较上一周期",
   },
   {
     key: "risk",
     label: "风险营收",
     value: "$1,151,000",
-    comparatorLabel: "vs previous period",
+    comparatorLabel: "较上一周期",
   },
   {
     key: "win-rate",
     label: "赢单率趋势",
-    value: "+8.3pp",
-    comparatorLabel: "vs previous period",
+    value: "+8.3 个百分点",
+    comparatorLabel: "较上一周期",
   },
   {
     key: "cycle",
     label: "销售周期偏移",
-    value: "+2.3 days",
-    comparatorLabel: "vs previous period",
+    value: "+2.3 天",
+    comparatorLabel: "较上一周期",
   },
 ] as const;
 

@@ -241,7 +241,9 @@ export function ProposalSectionsTable({ data: initialData }: { data: ProposalSec
               </Select>
             </div>
             <div className="flex w-fit items-center justify-center text-sm font-medium">
-              第 {table.state.pagination.pageIndex + 1} 页，共 {table.getPageCount()} 页
+              {table.getPageCount()
+                ? `第 ${table.state.pagination.pageIndex + 1} 页，共 ${table.getPageCount()} 页`
+                : "暂无分页"}
             </div>
             <div className="ml-auto flex items-center gap-2 lg:ml-0">
               <Button

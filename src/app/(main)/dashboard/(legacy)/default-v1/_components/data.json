@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "header": "Cover page",
+    "header": "封面",
     "type": "Cover page",
     "status": "In Process",
     "target": "18",
@@ -10,7 +10,7 @@
   },
   {
     "id": 2,
-    "header": "Table of contents",
+    "header": "目录",
     "type": "Table of contents",
     "status": "Done",
     "target": "29",
@@ -19,7 +19,7 @@
   },
   {
     "id": 3,
-    "header": "Executive summary",
+    "header": "执行摘要",
     "type": "Narrative",
     "status": "Done",
     "target": "10",
@@ -28,7 +28,7 @@
   },
   {
     "id": 4,
-    "header": "Technical approach",
+    "header": "技术方案",
     "type": "Narrative",
     "status": "Done",
     "target": "27",
@@ -37,7 +37,7 @@
   },
   {
     "id": 5,
-    "header": "Design",
+    "header": "设计",
     "type": "Narrative",
     "status": "In Process",
     "target": "2",
@@ -46,7 +46,7 @@
   },
   {
     "id": 6,
-    "header": "Capabilities",
+    "header": "能力概览",
     "type": "Narrative",
     "status": "In Process",
     "target": "20",
@@ -55,7 +55,7 @@
   },
   {
     "id": 7,
-    "header": "Integration with existing systems",
+    "header": "现有系统集成",
     "type": "Narrative",
     "status": "In Process",
     "target": "19",
@@ -64,7 +64,7 @@
   },
   {
     "id": 8,
-    "header": "Innovation and Advantages",
+    "header": "创新与优势",
     "type": "Narrative",
     "status": "Done",
     "target": "25",
@@ -73,7 +73,7 @@
   },
   {
     "id": 9,
-    "header": "Overview of EMR's Innovative Solutions",
+    "header": "EMR 创新解决方案概述",
     "type": "Technical content",
     "status": "Done",
     "target": "7",
@@ -82,7 +82,7 @@
   },
   {
     "id": 10,
-    "header": "Advanced Algorithms and Machine Learning",
+    "header": "高级算法与机器学习",
     "type": "Narrative",
     "status": "Done",
     "target": "30",
@@ -91,7 +91,7 @@
   },
   {
     "id": 11,
-    "header": "Adaptive Communication Protocols",
+    "header": "自适应通信协议",
     "type": "Narrative",
     "status": "Done",
     "target": "9",
@@ -100,7 +100,7 @@
   },
   {
     "id": 12,
-    "header": "Advantages Over Current Technologies",
+    "header": "与现有技术相比的优势",
     "type": "Narrative",
     "status": "Done",
     "target": "12",
@@ -109,7 +109,7 @@
   },
   {
     "id": 13,
-    "header": "Past Performance",
+    "header": "历史表现",
     "type": "Narrative",
     "status": "Done",
     "target": "22",
@@ -118,7 +118,7 @@
   },
   {
     "id": 14,
-    "header": "Customer Feedback and Satisfaction Levels",
+    "header": "客户反馈与满意度",
     "type": "Narrative",
     "status": "Done",
     "target": "15",
@@ -127,7 +127,7 @@
   },
   {
     "id": 15,
-    "header": "Implementation Challenges and Solutions",
+    "header": "实施难点及解决方案",
     "type": "Narrative",
     "status": "Done",
     "target": "3",
@@ -136,7 +136,7 @@
   },
   {
     "id": 16,
-    "header": "Security Measures and Data Protection Policies",
+    "header": "安全措施与数据保护政策",
     "type": "Narrative",
     "status": "In Process",
     "target": "6",
@@ -145,7 +145,7 @@
   },
   {
     "id": 17,
-    "header": "Scalability and Future Proofing",
+    "header": "可扩展性与未来演进",
     "type": "Narrative",
     "status": "Done",
     "target": "4",
@@ -154,7 +154,7 @@
   },
   {
     "id": 18,
-    "header": "Cost-Benefit Analysis",
+    "header": "成本效益分析",
     "type": "Plain language",
     "status": "Done",
     "target": "14",
@@ -163,7 +163,7 @@
   },
   {
     "id": 19,
-    "header": "User Training and Onboarding Experience",
+    "header": "用户培训与入门体验",
     "type": "Narrative",
     "status": "Done",
     "target": "17",
@@ -172,7 +172,7 @@
   },
   {
     "id": 20,
-    "header": "Future Development Roadmap",
+    "header": "未来开发路线图",
     "type": "Narrative",
     "status": "Done",
     "target": "11",
@@ -181,7 +181,7 @@
   },
   {
     "id": 21,
-    "header": "System Architecture Overview",
+    "header": "系统架构概览",
     "type": "Technical content",
     "status": "In Process",
     "target": "24",
@@ -190,7 +190,7 @@
   },
   {
     "id": 22,
-    "header": "Risk Management Plan",
+    "header": "风险管理计划",
     "type": "Narrative",
     "status": "Done",
     "target": "15",
@@ -199,7 +199,7 @@
   },
   {
     "id": 23,
-    "header": "Compliance Documentation",
+    "header": "合规文档",
     "type": "Legal",
     "status": "In Process",
     "target": "31",
@@ -208,7 +208,7 @@
   },
   {
     "id": 24,
-    "header": "API Documentation",
+    "header": "API 文档",
     "type": "Technical content",
     "status": "Done",
     "target": "8",
@@ -217,7 +217,7 @@
   },
   {
     "id": 25,
-    "header": "User Interface Mockups",
+    "header": "用户界面设计稿",
     "type": "Visual",
     "status": "In Process",
     "target": "19",
@@ -226,7 +226,7 @@
   },
   {
     "id": 26,
-    "header": "Database Schema",
+    "header": "数据库结构",
     "type": "Technical content",
     "status": "Done",
     "target": "22",
@@ -235,7 +235,7 @@
   },
   {
     "id": 27,
-    "header": "Testing Methodology",
+    "header": "测试方法",
     "type": "Technical content",
     "status": "In Process",
     "target": "17",
@@ -244,7 +244,7 @@
   },
   {
     "id": 28,
-    "header": "Deployment Strategy",
+    "header": "部署策略",
     "type": "Narrative",
     "status": "Done",
     "target": "26",
@@ -253,7 +253,7 @@
   },
   {
     "id": 29,
-    "header": "Budget Breakdown",
+    "header": "预算明细",
     "type": "Financial",
     "status": "In Process",
     "target": "13",
@@ -262,7 +262,7 @@
   },
   {
     "id": 30,
-    "header": "Market Analysis",
+    "header": "市场分析",
     "type": "Research",
     "status": "Done",
     "target": "29",
@@ -271,7 +271,7 @@
   },
   {
     "id": 31,
-    "header": "Competitor Comparison",
+    "header": "竞争对手比较",
     "type": "Research",
     "status": "In Process",
     "target": "21",
@@ -280,7 +280,7 @@
   },
   {
     "id": 32,
-    "header": "Maintenance Plan",
+    "header": "维护计划",
     "type": "Technical content",
     "status": "Done",
     "target": "16",
@@ -289,7 +289,7 @@
   },
   {
     "id": 33,
-    "header": "User Personas",
+    "header": "用户画像",
     "type": "Research",
     "status": "In Process",
     "target": "27",
@@ -298,7 +298,7 @@
   },
   {
     "id": 34,
-    "header": "Accessibility Compliance",
+    "header": "无障碍合规",
     "type": "Legal",
     "status": "Done",
     "target": "18",
@@ -307,7 +307,7 @@
   },
   {
     "id": 35,
-    "header": "Performance Metrics",
+    "header": "性能指标",
     "type": "Technical content",
     "status": "In Process",
     "target": "23",
@@ -316,7 +316,7 @@
   },
   {
     "id": 36,
-    "header": "Disaster Recovery Plan",
+    "header": "灾难恢复计划",
     "type": "Technical content",
     "status": "Done",
     "target": "14",
@@ -325,7 +325,7 @@
   },
   {
     "id": 37,
-    "header": "Third-party Integrations",
+    "header": "第三方集成",
     "type": "Technical content",
     "status": "In Process",
     "target": "25",
@@ -334,7 +334,7 @@
   },
   {
     "id": 38,
-    "header": "User Feedback Summary",
+    "header": "用户反馈摘要",
     "type": "Research",
     "status": "Done",
     "target": "20",
@@ -343,7 +343,7 @@
   },
   {
     "id": 39,
-    "header": "Localization Strategy",
+    "header": "本地化策略",
     "type": "Narrative",
     "status": "In Process",
     "target": "12",
@@ -352,7 +352,7 @@
   },
   {
     "id": 40,
-    "header": "Mobile Compatibility",
+    "header": "移动端兼容性",
     "type": "Technical content",
     "status": "Done",
     "target": "28",
@@ -361,7 +361,7 @@
   },
   {
     "id": 41,
-    "header": "Data Migration Plan",
+    "header": "数据迁移计划",
     "type": "Technical content",
     "status": "In Process",
     "target": "19",
@@ -370,7 +370,7 @@
   },
   {
     "id": 42,
-    "header": "Quality Assurance Protocols",
+    "header": "质量保证规程",
     "type": "Technical content",
     "status": "Done",
     "target": "30",
@@ -379,7 +379,7 @@
   },
   {
     "id": 43,
-    "header": "Stakeholder Analysis",
+    "header": "利益相关方分析",
     "type": "Research",
     "status": "In Process",
     "target": "11",
@@ -388,7 +388,7 @@
   },
   {
     "id": 44,
-    "header": "Environmental Impact Assessment",
+    "header": "环境影响评估",
     "type": "Research",
     "status": "Done",
     "target": "24",
@@ -397,7 +397,7 @@
   },
   {
     "id": 45,
-    "header": "Intellectual Property Rights",
+    "header": "知识产权",
     "type": "Legal",
     "status": "In Process",
     "target": "17",
@@ -406,7 +406,7 @@
   },
   {
     "id": 46,
-    "header": "Customer Support Framework",
+    "header": "客户支持体系",
     "type": "Narrative",
     "status": "Done",
     "target": "22",
@@ -415,7 +415,7 @@
   },
   {
     "id": 47,
-    "header": "Version Control Strategy",
+    "header": "版本控制策略",
     "type": "Technical content",
     "status": "In Process",
     "target": "15",
@@ -424,7 +424,7 @@
   },
   {
     "id": 48,
-    "header": "Continuous Integration Pipeline",
+    "header": "持续集成流水线",
     "type": "Technical content",
     "status": "Done",
     "target": "26",
@@ -433,7 +433,7 @@
   },
   {
     "id": 49,
-    "header": "Regulatory Compliance",
+    "header": "法规合规",
     "type": "Legal",
     "status": "In Process",
     "target": "13",
@@ -442,7 +442,7 @@
   },
   {
     "id": 50,
-    "header": "User Authentication System",
+    "header": "用户身份验证系统",
     "type": "Technical content",
     "status": "Done",
     "target": "28",
@@ -451,7 +451,7 @@
   },
   {
     "id": 51,
-    "header": "Data Analytics Framework",
+    "header": "数据分析框架",
     "type": "Technical content",
     "status": "In Process",
     "target": "21",
@@ -460,7 +460,7 @@
   },
   {
     "id": 52,
-    "header": "Cloud Infrastructure",
+    "header": "云基础设施",
     "type": "Technical content",
     "status": "Done",
     "target": "16",
@@ -469,7 +469,7 @@
   },
   {
     "id": 53,
-    "header": "Network Security Measures",
+    "header": "网络安全措施",
     "type": "Technical content",
     "status": "In Process",
     "target": "29",
@@ -478,7 +478,7 @@
   },
   {
     "id": 54,
-    "header": "Project Timeline",
+    "header": "项目时间表",
     "type": "Planning",
     "status": "Done",
     "target": "14",
@@ -487,7 +487,7 @@
   },
   {
     "id": 55,
-    "header": "Resource Allocation",
+    "header": "资源分配",
     "type": "Planning",
     "status": "In Process",
     "target": "27",
@@ -496,7 +496,7 @@
   },
   {
     "id": 56,
-    "header": "Team Structure and Roles",
+    "header": "团队结构与职责",
     "type": "Planning",
     "status": "Done",
     "target": "20",
@@ -505,7 +505,7 @@
   },
   {
     "id": 57,
-    "header": "Communication Protocols",
+    "header": "通信协议",
     "type": "Planning",
     "status": "In Process",
     "target": "15",
@@ -514,7 +514,7 @@
   },
   {
     "id": 58,
-    "header": "Success Metrics",
+    "header": "成功衡量指标",
     "type": "Planning",
     "status": "Done",
     "target": "30",
@@ -523,7 +523,7 @@
   },
   {
     "id": 59,
-    "header": "Internationalization Support",
+    "header": "国际化支持",
     "type": "Technical content",
     "status": "In Process",
     "target": "23",
@@ -532,7 +532,7 @@
   },
   {
     "id": 60,
-    "header": "Backup and Recovery Procedures",
+    "header": "备份与恢复流程",
     "type": "Technical content",
     "status": "Done",
     "target": "18",
@@ -541,7 +541,7 @@
   },
   {
     "id": 61,
-    "header": "Monitoring and Alerting System",
+    "header": "监控与告警系统",
     "type": "Technical content",
     "status": "In Process",
     "target": "25",
@@ -550,7 +550,7 @@
   },
   {
     "id": 62,
-    "header": "Code Review Guidelines",
+    "header": "代码审查指南",
     "type": "Technical content",
     "status": "Done",
     "target": "12",
@@ -559,7 +559,7 @@
   },
   {
     "id": 63,
-    "header": "Documentation Standards",
+    "header": "文档规范",
     "type": "Technical content",
     "status": "In Process",
     "target": "27",
@@ -568,7 +568,7 @@
   },
   {
     "id": 64,
-    "header": "Release Management Process",
+    "header": "发布管理流程",
     "type": "Planning",
     "status": "Done",
     "target": "22",
@@ -577,7 +577,7 @@
   },
   {
     "id": 65,
-    "header": "Feature Prioritization Matrix",
+    "header": "功能优先级矩阵",
     "type": "Planning",
     "status": "In Process",
     "target": "19",
@@ -586,7 +586,7 @@
   },
   {
     "id": 66,
-    "header": "Technical Debt Assessment",
+    "header": "技术债务评估",
     "type": "Technical content",
     "status": "Done",
     "target": "24",
@@ -595,7 +595,7 @@
   },
   {
     "id": 67,
-    "header": "Capacity Planning",
+    "header": "容量规划",
     "type": "Planning",
     "status": "In Process",
     "target": "21",
@@ -604,7 +604,7 @@
   },
   {
     "id": 68,
-    "header": "Service Level Agreements",
+    "header": "服务级别协议",
     "type": "Legal",
     "status": "Done",
     "target": "26",

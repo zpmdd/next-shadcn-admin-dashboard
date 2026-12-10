@@ -41,7 +41,7 @@ export function Chat({ conversations }: ChatProps) {
           conversations={conversations}
           className={cn(
             "transition-transform duration-300 ease-out will-change-transform max-md:col-start-1 max-md:row-start-1",
-            showThread && "max-md:pointer-events-none max-md:-translate-x-full",
+            showThread && "max-md:invisible max-md:-translate-x-full",
           )}
           onSelectConversation={() => setShowThread(true)}
         />
@@ -53,14 +53,14 @@ export function Chat({ conversations }: ChatProps) {
           onOpenContact={() => setShowContact(true)}
           className={cn(
             "transition-transform duration-300 ease-out will-change-transform max-md:col-start-1 max-md:row-start-1",
-            showThread ? "max-md:translate-x-0" : "max-md:pointer-events-none max-md:translate-x-full",
+            showThread ? "max-md:translate-x-0" : "max-md:invisible max-md:translate-x-full",
           )}
         />
         <div
           aria-hidden={!showContact}
           className={cn(
             "hidden overflow-hidden border-l transition-colors duration-300 lg:block",
-            !showContact && "pointer-events-none border-l-transparent",
+            !showContact && "invisible border-l-transparent",
           )}
         >
           <div

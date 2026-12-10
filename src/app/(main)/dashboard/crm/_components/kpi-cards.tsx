@@ -20,7 +20,7 @@ export function KpiCards() {
             </CardAction>
           </CardHeader>
           <CardContent className="space-y-2">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="text-3xl leading-none tracking-tight">$284,500</span>
 
               <Badge
@@ -46,7 +46,7 @@ export function KpiCards() {
             </CardAction>
           </CardHeader>
           <CardContent className="space-y-2">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="text-3xl leading-none tracking-tight">28.4%</span>
 
               <Badge variant="outline" className="border-destructive/20 bg-destructive/10 text-destructive">
@@ -69,7 +69,7 @@ export function KpiCards() {
             </CardAction>
           </CardHeader>
           <CardContent className="space-y-2">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="text-3xl leading-none tracking-tight">42</span>
 
               <Badge
@@ -95,7 +95,7 @@ export function KpiCards() {
             </CardAction>
           </CardHeader>
           <CardContent className="space-y-2">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="text-3xl leading-none tracking-tight">18.1%</span>
 
               <Badge

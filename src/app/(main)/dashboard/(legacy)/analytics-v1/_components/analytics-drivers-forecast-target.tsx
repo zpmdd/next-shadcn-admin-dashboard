@@ -29,18 +29,18 @@ type TrendPoint = {
 };
 
 const CHART_DATA: TrendPoint[] = [
-  { period: "W1", closedWon: 68.6, weightedPipeline: 152.4, target: 100 },
-  { period: "W2", closedWon: 87.1, weightedPipeline: 158.1, target: 100 },
-  { period: "W3", closedWon: 77.1, weightedPipeline: 154.8, target: 100 },
-  { period: "W4", closedWon: 94.3, weightedPipeline: 162.2, target: 100 },
-  { period: "W5", closedWon: 80.6, weightedPipeline: 160.4, target: 100 },
-  { period: "W6", closedWon: 100, weightedPipeline: 168.5, target: 100 },
-  { period: "W7", closedWon: 87.5, weightedPipeline: 172.1, target: 100 },
-  { period: "W8", closedWon: 95.8, weightedPipeline: 178.3, target: 100 },
-  { period: "W9", closedWon: 100, weightedPipeline: 181.0, target: 100 },
-  { period: "W10", closedWon: 95.9, weightedPipeline: 185.4, target: 100 },
-  { period: "W11", closedWon: 104.1, weightedPipeline: 188.7, target: 100 },
-  { period: "W12", closedWon: 109.5, weightedPipeline: 192.1, target: 100, deltaLabel: "+9.5pp" },
+  { period: "第 1 周", closedWon: 68.6, weightedPipeline: 152.4, target: 100 },
+  { period: "第 2 周", closedWon: 87.1, weightedPipeline: 158.1, target: 100 },
+  { period: "第 3 周", closedWon: 77.1, weightedPipeline: 154.8, target: 100 },
+  { period: "第 4 周", closedWon: 94.3, weightedPipeline: 162.2, target: 100 },
+  { period: "第 5 周", closedWon: 80.6, weightedPipeline: 160.4, target: 100 },
+  { period: "第 6 周", closedWon: 100, weightedPipeline: 168.5, target: 100 },
+  { period: "第 7 周", closedWon: 87.5, weightedPipeline: 172.1, target: 100 },
+  { period: "第 8 周", closedWon: 95.8, weightedPipeline: 178.3, target: 100 },
+  { period: "第 9 周", closedWon: 100, weightedPipeline: 181.0, target: 100 },
+  { period: "第 10 周", closedWon: 95.9, weightedPipeline: 185.4, target: 100 },
+  { period: "第 11 周", closedWon: 104.1, weightedPipeline: 188.7, target: 100 },
+  { period: "第 12 周", closedWon: 109.5, weightedPipeline: 192.1, target: 100, deltaLabel: "+9.5pp" },
 ];
 
 export function DriversForecastTarget() {
@@ -56,9 +56,9 @@ export function DriversForecastTarget() {
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <MetricChip label="达成率" value="72.4%" note="closed won / monthly target" />
-          <MetricChip label="加权销售管道" value="$1,284,000" note="vs $668,000 remaining" />
-          <MetricChip label="预测置信度" value="81.0%" note="volatility-adjusted confidence" />
+          <MetricChip label="达成率" value="72.4%" note="已成交金额占月度目标的比例" />
+          <MetricChip label="加权销售管道" value="$1,284,000" note="距目标还差 $668,000" />
+          <MetricChip label="预测置信度" value="81.0%" note="已根据波动程度调整" />
         </div>
         <ChartContainer config={forecastChartConfig} className="h-68 w-full">
           <ComposedChart data={chartData} margin={{ left: 4, right: 8, top: 8, bottom: 0 }}>
@@ -91,7 +91,7 @@ export function DriversForecastTarget() {
             <ReferenceLine y={100} stroke="var(--color-target)" strokeWidth={2} strokeDasharray="6 5" />
             <Bar
               dataKey="closedWon"
-              name="Closed won"
+              name="已成交"
               fill="var(--color-closedWon)"
               fillOpacity={0.22}
               stroke="var(--color-closedWon)"
@@ -105,7 +105,7 @@ export function DriversForecastTarget() {
               type="monotone"
               yAxisId="pipeline"
               dataKey="weightedPipeline"
-              name="Pipeline vs target"
+              name="销售管道与目标对比"
               strokeOpacity={0}
               strokeWidth={0}
               stroke="var(--color-weightedPipeline)"

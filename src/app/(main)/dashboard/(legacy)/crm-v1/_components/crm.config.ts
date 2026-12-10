@@ -40,18 +40,18 @@ export const proposalsChartConfig = {
 } as ChartConfig;
 
 export const revenueChartData = [
-  { month: "Jul 2024", revenue: 6700 },
-  { month: "Aug 2024", revenue: 7100 },
-  { month: "Sep 2024", revenue: 6850 },
-  { month: "Oct 2024", revenue: 7500 },
-  { month: "Nov 2024", revenue: 8000 },
-  { month: "Dec 2024", revenue: 8300 },
-  { month: "Jan 2025", revenue: 7900 },
-  { month: "Feb 2025", revenue: 8400 },
-  { month: "Mar 2025", revenue: 8950 },
-  { month: "Apr 2025", revenue: 9700 },
-  { month: "May 2025", revenue: 11200 },
-  { month: "Jun 2025", revenue: 9500 },
+  { month: "2024年7月", revenue: 6700 },
+  { month: "2024年8月", revenue: 7100 },
+  { month: "2024年9月", revenue: 6850 },
+  { month: "2024年10月", revenue: 7500 },
+  { month: "2024年11月", revenue: 8000 },
+  { month: "2024年12月", revenue: 8300 },
+  { month: "2025年1月", revenue: 7900 },
+  { month: "2025年2月", revenue: 8400 },
+  { month: "2025年3月", revenue: 8950 },
+  { month: "2025年4月", revenue: 9700 },
+  { month: "2025年5月", revenue: 11200 },
+  { month: "2025年6月", revenue: 9500 },
 ];
 
 export const revenueChartConfig = {
@@ -141,35 +141,35 @@ export const salesPipelineChartConfig = {
 
 export const regionSalesData = [
   {
-    region: "North America",
+    region: "北美",
     sales: 37800,
     percentage: 31,
     growth: "-3.2%",
     isPositive: false,
   },
   {
-    region: "Europe",
+    region: "欧洲",
     sales: 40100,
     percentage: 34,
     growth: "+9.4%",
     isPositive: true,
   },
   {
-    region: "Asia Pacific",
+    region: "亚太",
     sales: 30950,
     percentage: 26,
     growth: "+12.8%",
     isPositive: true,
   },
   {
-    region: "Latin America",
+    region: "拉丁美洲",
     sales: 12200,
     percentage: 7,
     growth: "-1.7%",
     isPositive: false,
   },
   {
-    region: "Middle East & Africa",
+    region: "中东和非洲",
     sales: 2450,
     percentage: 2,
     growth: "+6.0%",
@@ -181,8 +181,8 @@ export const actionItems = [
   {
     id: 1,
     title: "发送启动文档",
-    desc: "Send onboarding documents and timeline",
-    due: "Due today",
+    desc: "发送入职文件和时间安排",
+    due: "今天截止",
     priority: "High",
     priorityColor: "bg-red-100 text-red-700",
     checked: false,
@@ -190,8 +190,8 @@ export const actionItems = [
   {
     id: 2,
     title: "SaaS MVP 演示会议",
-    desc: "Book Zoom call with client",
-    due: "Due tomorrow",
+    desc: "与客户预约 Zoom 会议",
+    due: "明天截止",
     priority: "Medium",
     priorityColor: "bg-yellow-100 text-yellow-700",
     checked: true,
@@ -199,8 +199,8 @@ export const actionItems = [
   {
     id: 3,
     title: "更新案例研究",
-    desc: "Add latest LLM project",
-    due: "Due this week",
+    desc: "添加最新的大模型项目",
+    due: "本周截止",
     priority: "Low",
     priorityColor: "bg-green-100 text-green-700",
     checked: false,
@@ -214,7 +214,7 @@ export const recentLeadsData = [
     company: "Vercel",
     status: "Qualified",
     source: "Website",
-    lastActivity: "30m ago",
+    lastActivity: "30 分钟前",
   },
   {
     id: "L-1018",
@@ -222,7 +222,7 @@ export const recentLeadsData = [
     company: "Mail0",
     status: "Qualified",
     source: "Website",
-    lastActivity: "35m ago",
+    lastActivity: "35 分钟前",
   },
   {
     id: "L-1005",
@@ -230,7 +230,7 @@ export const recentLeadsData = [
     company: "Tweakcn",
     status: "Negotiation",
     source: "Website",
-    lastActivity: "1h ago",
+    lastActivity: "1 小时前",
   },
   {
     id: "L-1001",
@@ -238,7 +238,7 @@ export const recentLeadsData = [
     company: "Shadcn/ui",
     status: "Qualified",
     source: "Website",
-    lastActivity: "2h ago",
+    lastActivity: "2 小时前",
   },
   {
     id: "L-1003",
@@ -246,7 +246,7 @@ export const recentLeadsData = [
     company: "OpenAI",
     status: "Proposal Sent",
     source: "Social Media",
-    lastActivity: "4h ago",
+    lastActivity: "4 小时前",
   },
   {
     id: "L-1008",
@@ -254,7 +254,7 @@ export const recentLeadsData = [
     company: "Lexington Themes",
     status: "Contacted",
     source: "Social Media",
-    lastActivity: "5h ago",
+    lastActivity: "5 小时前",
   },
   {
     id: "L-1016",
@@ -262,7 +262,7 @@ export const recentLeadsData = [
     company: "Animate UI",
     status: "Proposal Sent",
     source: "Referral",
-    lastActivity: "7h ago",
+    lastActivity: "7 小时前",
   },
   {
     id: "L-1007",
@@ -270,7 +270,7 @@ export const recentLeadsData = [
     company: "Weblabs Studio",
     status: "Won",
     source: "Website",
-    lastActivity: "6h ago",
+    lastActivity: "6 小时前",
   },
   {
     id: "L-1011",
@@ -278,7 +278,7 @@ export const recentLeadsData = [
     company: "Medusa",
     status: "Proposal Sent",
     source: "Referral",
-    lastActivity: "10h ago",
+    lastActivity: "10 小时前",
   },
   {
     id: "L-1014",
@@ -286,7 +286,7 @@ export const recentLeadsData = [
     company: "Astro",
     status: "Contacted",
     source: "Social Media",
-    lastActivity: "12h ago",
+    lastActivity: "12 小时前",
   },
   {
     id: "L-1010",
@@ -294,7 +294,7 @@ export const recentLeadsData = [
     company: "Cal.com",
     status: "New",
     source: "Other",
-    lastActivity: "8h ago",
+    lastActivity: "8 小时前",
   },
   {
     id: "L-1002",
@@ -302,7 +302,7 @@ export const recentLeadsData = [
     company: "BE",
     status: "Contacted",
     source: "Referral",
-    lastActivity: "1d ago",
+    lastActivity: "1 天前",
   },
   {
     id: "L-1015",
@@ -310,7 +310,7 @@ export const recentLeadsData = [
     company: "Shadcn UI Kit ",
     status: "Negotiation",
     source: "Other",
-    lastActivity: "2d ago",
+    lastActivity: "2 天前",
   },
   {
     id: "L-1006",
@@ -318,7 +318,7 @@ export const recentLeadsData = [
     company: "React Bits",
     status: "Qualified",
     source: "Referral",
-    lastActivity: "2d ago",
+    lastActivity: "2 天前",
   },
   {
     id: "L-1004",
@@ -326,6 +326,6 @@ export const recentLeadsData = [
     company: "Align UI",
     status: "New",
     source: "Cold Outreach",
-    lastActivity: "3d ago",
+    lastActivity: "3 天前",
   },
 ];

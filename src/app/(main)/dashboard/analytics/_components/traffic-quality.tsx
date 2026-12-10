@@ -1,10 +1,13 @@
 "use client";
 
+import { addDays, differenceInCalendarDays, format, parseISO, startOfYear, subDays, subMonths } from "date-fns";
 import { Ellipsis } from "lucide-react";
 import { CartesianGrid, ComposedChart, Line, XAxis, YAxis } from "recharts";
 
-import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
+
+import type { AnalyticsPeriod } from "./analytics-period";
 
 const qualitySeries = [
   { date: "2026-04-01T00:00:00.000Z", actualQuality: 0.4, baselineQuality: -1.2 },
@@ -104,24 +107,43 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
-const chartData = qualitySeries.map((item, index) => ({
-  ...item,
-  dayIndex: 1 + (index * 27) / (qualitySeries.length - 1),
-}));
+const chartData = qualitySeries.map((sample) => ({ ...sample, timestamp: Date.parse(sample.date) }));
+const lastSample = qualitySeries[qualitySeries.length - 1];
+// Resolve calendar boundaries against the newest UTC sample in the demo.
+const lastDay = parseISO(lastSample.date.slice(0, 10));
+const firstDays: Record<AnalyticsPeriod, Date> = {
+  "last-7-days": subDays(lastDay, 6),
+  "last-4-weeks": subDays(lastDay, 27),
+  "last-3-months": addDays(subMonths(lastDay, 3), 1),
+  "year-to-date": startOfYear(lastDay),
+};
+const dateLabel = new Intl.DateTimeFormat("zh-CN", { month: "short", day: "numeric", timeZone: "UTC" });
+const timeLabel = new Intl.DateTimeFormat("zh-CN", {
+  month: "short",
+  day: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "UTC",
+  hourCycle: "h23",
+});
 
-const weeklyTicks = [4, 11, 18, 25];
-
-function formatWeek(value: number) {
-  const weekIndex = weeklyTicks.indexOf(value);
-
-  return weekIndex >= 0 ? `第 ${weekIndex + 1} 周` : "";
+function utcMidnight(day: Date) {
+  return Date.UTC(day.getFullYear(), day.getMonth(), day.getDate());
 }
 
-export function TrafficQuality() {
+export function TrafficQuality({ period }: { period: AnalyticsPeriod }) {
+  const start = firstDays[period];
+  const startTime = utcMidnight(start);
+  const samples = chartData.filter((sample) => sample.timestamp >= startTime);
+  const daySpan = differenceInCalendarDays(lastDay, start);
+  const ticks = Array.from({ length: 4 }, (_, index) => utcMidnight(addDays(start, Math.round((daySpan * index) / 3))));
   return (
     <Card className="h-full">
       <CardHeader>
         <CardTitle className="font-normal">流量质量</CardTitle>
+        <CardDescription>
+          {format(start, "yyyy年M月d日")} 至 {format(lastDay, "M月d日")} · {samples.length} 个样本
+        </CardDescription>
         <CardAction>
           <Ellipsis className="size-4" />
         </CardAction>
@@ -129,17 +151,17 @@ export function TrafficQuality() {
 
       <CardContent>
         <ChartContainer config={chartConfig} className="h-68 w-full">
-          <ComposedChart data={chartData} margin={{ bottom: 0, left: 0, right: 0, top: 0 }}>
+          <ComposedChart data={samples} margin={{ bottom: 0, left: 0, right: 0, top: 0 }}>
             <CartesianGrid vertical={false} />
             <XAxis
-              dataKey="dayIndex"
+              dataKey="timestamp"
               axisLine={false}
-              domain={[1, 28]}
-              interval={0}
-              tickFormatter={formatWeek}
+              domain={[startTime, Date.parse(lastSample.date)]}
+              interval="preserveStartEnd"
+              tickFormatter={(time: number) => dateLabel.format(time)}
               tickLine={false}
               tickMargin={14}
-              ticks={weeklyTicks}
+              ticks={ticks}
               type="number"
             />
             <YAxis
@@ -148,11 +170,18 @@ export function TrafficQuality() {
               tickFormatter={(value) => `${value}%`}
               tickLine={false}
               tickMargin={10}
-              width={34}
+              width={44}
             />
             <ChartTooltip
               cursor={false}
-              content={<ChartTooltipContent className="w-40" labelFormatter={() => "流量质量"} />}
+              content={({ active, payload }) => (
+                <ChartTooltipContent
+                  active={active}
+                  className="min-w-40"
+                  payload={payload?.map((point) => ({ ...point, value: `${point.value}%` }))}
+                  labelFormatter={(_, entries) => `${timeLabel.format(entries[0].payload.timestamp)} UTC`}
+                />
+              )}
             />
             <Line
               dataKey="baselineQuality"

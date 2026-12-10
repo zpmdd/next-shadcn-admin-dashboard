@@ -84,6 +84,14 @@ export function RecentOrders() {
           {orderCountDescription}
         </CardDescription>
         <CardAction className="flex items-center gap-1">
+          <Button
+            size="icon-sm"
+            variant="outline"
+            aria-label="按日期排序"
+            onClick={() => table.getColumn("date")?.toggleSorting(table.getColumn("date")?.getIsSorted() === "asc")}
+          >
+            <ArrowUpDown />
+          </Button>
           <Button aria-label="查看订单" size="icon-sm" variant="outline">
             <ArrowUpRight />
           </Button>
@@ -100,7 +108,7 @@ export function RecentOrders() {
         <div className="flex items-center justify-between px-4">
           <ToggleGroup
             aria-label="订单状态筛选"
-            className="bg-muted text-muted-foreground **:data-[slot=toggle-group-item]:text-foreground/60 **:data-[slot=toggle-group-item]:hover:text-foreground [&_[data-slot=toggle-group-item][data-state=on]]:bg-background [&_[data-slot=toggle-group-item][data-state=on]]:text-foreground dark:[&_[data-slot=toggle-group-item][data-state=on]]:border-input dark:[&_[data-slot=toggle-group-item][data-state=on]]:bg-input/30 p-0.75 **:data-[slot=toggle-group-item]:rounded-md **:data-[slot=toggle-group-item]:border **:data-[slot=toggle-group-item]:border-transparent [&_[data-slot=toggle-group-item][data-state=on]]:shadow-sm"
+            className="bg-muted text-muted-foreground max-w-full flex-wrap **:data-[slot=toggle-group-item]:text-foreground/60 **:data-[slot=toggle-group-item]:hover:text-foreground [&_[data-slot=toggle-group-item][data-state=on]]:bg-background [&_[data-slot=toggle-group-item][data-state=on]]:text-foreground dark:[&_[data-slot=toggle-group-item][data-state=on]]:border-input dark:[&_[data-slot=toggle-group-item][data-state=on]]:bg-input/30 p-0.75 **:data-[slot=toggle-group-item]:rounded-md **:data-[slot=toggle-group-item]:border **:data-[slot=toggle-group-item]:border-transparent [&_[data-slot=toggle-group-item][data-state=on]]:shadow-sm"
             onValueChange={(value) => {
               if (!value) return;
               table.getColumn("statusSummary")?.setFilterValue(value === "All" ? undefined : value);
@@ -117,15 +125,6 @@ export function RecentOrders() {
               </ToggleGroupItem>
             ))}
           </ToggleGroup>
-
-          <Button
-            size="icon-sm"
-            variant="outline"
-            aria-label="按日期排序"
-            onClick={() => table.getColumn("date")?.toggleSorting(table.getColumn("date")?.getIsSorted() === "asc")}
-          >
-            <ArrowUpDown />
-          </Button>
         </div>
 
         <div className="overflow-hidden">
@@ -163,7 +162,7 @@ export function RecentOrders() {
           </Table>
         </div>
 
-        <div className="flex items-center justify-between gap-4 px-4 pb-1">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 pb-1">
           <p className="text-muted-foreground text-sm">
             显示 {visibleOrderCount} 笔，共 {orderCount.toLocaleString("zh-CN")} 笔订单
           </p>

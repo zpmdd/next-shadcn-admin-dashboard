@@ -20,7 +20,7 @@ export interface ProfileRecord {
   pronouns: string;
   initials: string;
   avatar: string;
-  engagementStatus: "Active";
+  engagementStatus: "在职";
   jobTitle: string;
   jobLevel: string;
   department: string;
@@ -67,11 +67,11 @@ export const profile: ProfileRecord = {
   pronouns: "他",
   initials: "AK",
   avatar: "https://avatars.githubusercontent.com/u/43849669",
-  engagementStatus: "Active",
+  engagementStatus: "在职",
   jobTitle: "软件工程师",
   jobLevel: "高级",
-  department: "Product",
-  team: "Product",
+  department: "产品",
+  team: "产品",
   currentProject: "自动投标助手",
   workEmail: "hello@arhamkhnz.com",
   personalEmail: "arhamkhnz@gmail.com",

@@ -1,3 +1,7 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+
 import { Ellipsis, FileDown, FileUp, RefreshCw, Share2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -12,19 +16,30 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-export function AnalyticsToolbar() {
+import { type AnalyticsPeriod, analyticsPeriods } from "./analytics-period";
+
+export function AnalyticsToolbar({ period }: { period: AnalyticsPeriod }) {
+  const router = useRouter();
+
+  function changePeriod(value: string) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("period", value);
+    router.replace(url.pathname + url.search + url.hash, { scroll: false });
+  }
+
   return (
     <div className="flex items-center gap-2">
-      <Select defaultValue="last-4-weeks">
-        <SelectTrigger className="w-34">
+      <Select value={period} onValueChange={changePeriod}>
+        <SelectTrigger aria-label="流量质量时间范围" className="w-34">
           <SelectValue placeholder="选择时间范围" />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            <SelectItem value="last-7-days">最近 7 天</SelectItem>
-            <SelectItem value="last-4-weeks">最近 4 周</SelectItem>
-            <SelectItem value="last-3-months">最近 3 个月</SelectItem>
-            <SelectItem value="year-to-date">今年至今</SelectItem>
+            {analyticsPeriods.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
           </SelectGroup>
         </SelectContent>
       </Select>

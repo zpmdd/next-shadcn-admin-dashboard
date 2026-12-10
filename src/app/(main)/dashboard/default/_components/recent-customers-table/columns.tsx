@@ -68,16 +68,14 @@ export const recentCustomersColumns: ColumnDef<DataTableFeatures, RecentCustomer
     header: "客户",
     cell: ({ row }) => (
       <div className="flex items-center gap-2">
-        <span className="bg-muted flex size-8 items-center justify-center rounded-md border">
+        <span className="bg-muted flex size-8 shrink-0 items-center justify-center rounded-md border">
           <UserRound className="text-muted-foreground size-4" />
         </span>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-end justify-between gap-3">
-            <div className="grid min-w-0 gap-0.5">
-              <span className="truncate text-sm leading-none font-medium">{row.original.name}</span>
-              <span className="text-muted-foreground truncate text-xs leading-none">#{row.original.id}</span>
-            </div>
-          </div>
+        <div className="grid w-max max-w-64 shrink-0 gap-0.5">
+          <span className="truncate text-sm leading-tight font-medium" title={row.original.name}>
+            {row.original.name}
+          </span>
+          <span className="text-muted-foreground text-xs leading-tight">#{row.original.id}</span>
         </div>
       </div>
     ),

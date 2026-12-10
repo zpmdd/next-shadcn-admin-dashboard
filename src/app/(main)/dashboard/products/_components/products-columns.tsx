@@ -94,7 +94,12 @@ export function createProductsColumns(
       header: "SKU",
       cell: ({ row }) => <span className="text-muted-foreground font-mono text-xs">{row.original.sku}</span>,
     },
-    { accessorKey: "category", header: "分类", filterFn: "equalsString" },
+    {
+      accessorKey: "category",
+      header: "分类",
+      filterFn: "equalsString",
+      cell: ({ row }) => displayLabel(row.original.category),
+    },
     {
       accessorKey: "status",
       header: "状态",
@@ -118,11 +123,11 @@ export function createProductsColumns(
             "bg-sky-200 text-sky-800 dark:bg-sky-950 dark:text-sky-400": row.original.stock > 10,
           })}
         >
-          {row.original.stock === 0 && "Out of stock"}
+          {row.original.stock === 0 && "缺货"}
           {row.original.stock > 0 && (
             <>
               {number.format(row.original.stock)} 件有货
-              {row.original.stock <= 10 && " · Low stock"}
+              {row.original.stock <= 10 && " · 库存不足"}
             </>
           )}
         </Badge>

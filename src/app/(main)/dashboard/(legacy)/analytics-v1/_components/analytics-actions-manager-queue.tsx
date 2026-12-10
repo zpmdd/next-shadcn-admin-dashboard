@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { displayLabel } from "@/lib/display-labels";
 import { formatCurrency } from "@/lib/utils";
 
 const NEXT_INTERVENTIONS = [
@@ -8,21 +9,21 @@ const NEXT_INTERVENTIONS = [
     priority: "Escalate",
     owner: "Leila Zhang",
     risk: 81,
-    recommendation: "Join next customer call and reset close plan.",
+    recommendation: "参加下次客户电话会议，重新商定成交计划。",
   },
   {
     dealId: "OPP-475",
     priority: "Coach",
     owner: "Omar Ali",
     risk: 76,
-    recommendation: "Review deal strategy and unblock stage exit.",
+    recommendation: "复盘商机策略，解决阻碍阶段推进的问题。",
   },
   {
     dealId: "OPP-447",
     priority: "Coach",
     owner: "Sofia Bautista",
     risk: 75,
-    recommendation: "Review deal strategy and unblock stage exit.",
+    recommendation: "复盘商机策略，解决阻碍阶段推进的问题。",
   },
 ] as const;
 
@@ -104,11 +105,14 @@ export function ActionsManagerQueue() {
             <p className="text-muted-foreground text-xs">后续干预</p>
 
             {NEXT_INTERVENTIONS.map((item) => (
-              <div key={`${item.priority}-${item.dealId}`} className="space-y-1 rounded-md border px-3 py-2">
+              <div
+                key={`${displayLabel(item.priority)}-${item.dealId}`}
+                className="space-y-1 rounded-md border px-3 py-2"
+              >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-medium">{item.dealId}</span>
                   <Badge variant="outline" className="h-5 px-2 text-[11px]">
-                    {item.priority}
+                    {displayLabel(item.priority)}
                   </Badge>
                 </div>
                 <p className="text-muted-foreground text-xs">

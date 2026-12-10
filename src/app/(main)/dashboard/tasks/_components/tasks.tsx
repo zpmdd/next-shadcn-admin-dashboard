@@ -124,11 +124,11 @@ export function Tasks({ data }: TasksProps) {
           )}
         </TableBody>
       </Table>
-      <div className="flex flex-col gap-3 border-t px-4 py-4 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-3 border-t px-4 py-4 md:flex-row md:flex-wrap md:items-center md:justify-between">
         <div className="text-muted-foreground text-sm">
           已选中 {table.getFilteredSelectedRowModel().rows.length} 行，共 {table.getFilteredRowModel().rows.length} 行。
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end sm:gap-6 lg:gap-8">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5">
           <div className="flex items-center gap-2">
             <p className="text-muted-foreground text-sm font-medium">每页行数</p>
             <Select
@@ -151,7 +151,7 @@ export function Tasks({ data }: TasksProps) {
               </SelectContent>
             </Select>
           </div>
-          <div className="flex w-24 items-center justify-start text-sm font-medium sm:justify-center">
+          <div className="whitespace-nowrap text-sm font-medium tabular-nums">
             第 {currentPage} 页，共 {pageCount} 页
           </div>
           <Pagination aria-label="分页" className="mx-0 w-auto justify-start sm:justify-end">

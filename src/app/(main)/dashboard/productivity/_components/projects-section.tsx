@@ -16,7 +16,7 @@ const projects = [
     status: "In Progress",
     description: "提高交付的质量和效率。",
     progress: 68,
-    due: `Due ${format(addDays(today, 9), "M月d日")}`,
+    due: `截止 ${format(addDays(today, 9), "M月d日")}`,
     icon: Orbit,
   },
   {
@@ -24,7 +24,7 @@ const projects = [
     status: "Planning",
     description: "提升网站的清晰度、现代感和速度。",
     progress: 42,
-    due: `Due ${format(addDays(today, 21), "M月d日")}`,
+    due: `截止 ${format(addDays(today, 21), "M月d日")}`,
     icon: Globe,
   },
   {
@@ -32,7 +32,7 @@ const projects = [
     status: "Planning",
     description: "精简首次使用步骤。",
     progress: 31,
-    due: `Due ${format(addDays(today, 18), "M月d日")}`,
+    due: `截止 ${format(addDays(today, 18), "M月d日")}`,
     icon: ClipboardCheck,
   },
 ] as const;

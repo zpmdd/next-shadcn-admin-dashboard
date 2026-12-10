@@ -84,8 +84,8 @@ export function UsersTable({ table }: { table: ReactTable<DataTableFeatures, Use
 
       <Separator />
 
-      <div className="flex items-center justify-between px-4">
-        <div className="text-muted-foreground flex items-center gap-4 text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4">
+        <div className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
           <div className="flex items-center gap-2">
             <span>每页行数</span>
             <Select

@@ -74,7 +74,10 @@ export function ExchangeAllocation() {
             />
           </PieChart>
         </ChartContainer>
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-3" aria-label="交易所余额">
+        <ul
+          className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7.5rem),1fr))] gap-x-4 gap-y-3"
+          aria-label="交易所余额"
+        >
           {exchangeAllocations.map((exchange) => (
             <li key={exchange.key} className="flex min-w-0 items-start gap-2">
               <span
